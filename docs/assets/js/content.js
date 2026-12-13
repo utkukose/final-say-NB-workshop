@@ -27,6 +27,66 @@
       hint: L('Daire başkanı, fakülte sekreteri, şube müdürü ve diğer idari yöneticiler', 'Heads of administrative departments, faculty secretaries, branch managers and other administrators') }
   };
 
+  /* The cast: fictional people of Çınaraltı Üniversitesi and Kalem itself. Looks are fixed so
+     that the same person always appears the same way. */
+  const CAST = {
+    kalem: {
+      name: L('Kalem', 'Kalem'), role: L('Kurumun YZ aracı (simülasyon)', 'The institution\'s AI tool (simulation)'),
+      look: { skin: '8fb8ff', hair: 'mohawk', hairColor: 'f2c14e', eyes: 'sunglasses', beard: null, mouth: 'bigSmile', nose: 'smallRound', body: 'squared', cloth: 'd4a442', back: 'e9bd45' },
+      lines: {
+        hello: L('Merhaba, ben Kalem. Metni token token, olasılıklara bakarak yazarım. Çok hızlıyım ve her zaman kendimden eminim.', 'Hello, I am Kalem. I write text token by token, looking at probabilities. I am very fast and always sure of myself.'),
+        wheel: L('Sıradaki token\'ı ben seçerim. Bakalım tahmininiz tutacak mı?', 'I pick the next token. Let us see whether your guess comes true.'),
+        gen: L('Taslak birkaç saniyede hazır.', 'The draft will be ready in a few seconds.'),
+        reveal: L('Bana kalırsa metin kusursuzdu.', 'If you ask me, the text was flawless.')
+      }
+    },
+    s1: {
+      name: L('Doç. Dr. Selin Aras', 'Assoc. Prof. Selin Aras'), role: L('Enstitü Müdür Yardımcısı', 'Deputy Director, Graduate School'),
+      look: { skin: 'e7a391', hair: 'bobCut', hairColor: '362c47', eyes: 'glasses', beard: null, mouth: 'smile', nose: 'smallRound', body: 'rounded', cloth: '7555ca', back: 'a487ec' },
+      say: L('Uzatma kararını bölümlere bugün duyurmalıyız. Yazıyı Kalem hazırlasın, ben imzalarım.', 'We must announce the extension to the departments today. Let Kalem draft the letter, and I will sign it.')
+    },
+    s2: {
+      name: L('Ayşe Demir', 'Ayşe Demir'), role: L('Personel İşleri Uzmanı', 'Staff Affairs Specialist'),
+      look: { skin: 'd78774', hair: 'curlyBun', hairColor: '2a1f1d', eyes: 'open', beard: null, mouth: 'bigSmile', nose: 'mediumRound', body: 'squared', cloth: 'f3b63a', back: '8fc0f5' },
+      say: L('Nöbet duyurusunu Kalem yazsın. Personel tablosunu olduğu gibi verdim.', 'Let Kalem write the duty notice. I gave it the staff table as it is.')
+    },
+    s3: {
+      name: L('Prof. Dr. Kemal Yıldız', 'Prof. Kemal Yıldız'), role: L('Seçici Kurul Başkanı', 'Chair of the Selection Committee'),
+      look: { skin: 'eeb4a4', hair: 'balding', hairColor: 'dee1f5', eyes: 'glasses', beard: 'beardMustache', mouth: 'smirk', nose: 'wrinkles', body: 'checkered', cloth: '456dff', back: 'f6e7bd' },
+      say: L('Altı adayı Kalem sıralasın. Benim görüşüm belli, onu da isteme ekleyelim.', 'Let Kalem rank the six applicants. My view is clear, so let us add it to the prompt.')
+    },
+    s4: {
+      name: L('Murat Kaya', 'Murat Kaya'), role: L('Satın Alma Şube Müdürü', 'Head of Procurement'),
+      look: { skin: 'b16a5b', hair: 'fade', hairColor: '362c47', eyes: 'open', beard: 'goatee', mouth: 'smile', nose: 'mediumRound', body: 'squared', cloth: '2f6fe0', back: 'e9bd45' },
+      say: L('Tedarikçinin e-postası çok uzun. Kalem özetlesin, ödemeyi ona göre onaylarız.', 'The supplier\'s e-mail is far too long. Let Kalem summarise it, and we will approve the payment accordingly.')
+    },
+    s5: {
+      name: L('Elif Şahin', 'Elif Şahin'), role: L('Strateji Geliştirme Uzmanı', 'Strategy Development Specialist'),
+      look: { skin: 'f5d3c5', hair: 'long', hairColor: 'f27d65', eyes: 'open', beard: null, mouth: 'lips', nose: 'smallRound', body: 'rounded', cloth: '54d7c7', back: 'a487ec' },
+      say: L('Yönetim kurulu için bir paragraflık özet hazırlamalıyız. Tabloyu Kalem\'e verelim.', 'The board expects a one-paragraph summary. Let us give the table to Kalem.')
+    },
+    mask: {
+      name: L('Hakan Öz', 'Hakan Öz'), role: L('Dekanlık Sekreteri', 'Secretary of the Dean\'s Office'),
+      look: { skin: '92594b', hair: 'buzzcut', hairColor: '2a1f1d', eyes: 'glasses', beard: 'shadow', mouth: 'smile', nose: 'mediumRound', body: 'small', cloth: '6dbb58', back: 'f47230' },
+      say: L('Bu öğrenci e-postasını Kalem\'e özetletmeden önce kişisel verileri maskeleyelim.', 'Before Kalem summarises this student\'s e-mail, let us mask the personal data.')
+    },
+    c1: {
+      name: L('Deniz Acar', 'Deniz Acar'), role: L('Lisansüstü aday', 'Graduate applicant'),
+      look: { skin: 'e5a07e', hair: 'curly', hairColor: 'a06cd5', eyes: 'open', beard: null, mouth: 'surprise', nose: 'smallRound', body: 'squared', cloth: 'e24553', back: '8fc0f5' },
+      say: L('Yazıdaki madde yönergede yok, son tarih de yanlış. Başvurum ne olacak?', 'The article cited in the letter is not in the Directive, and the deadline is wrong. What happens to my application?')
+    },
+    c2: {
+      name: L('Nur Ertan', 'Nur Ertan'), role: L('İç Denetçi', 'Internal Auditor'),
+      look: { skin: '623d36', hair: 'straightBun', hairColor: '362c47', eyes: 'glasses', beard: null, mouth: 'lips', nose: 'mediumRound', body: 'rounded', cloth: '7555ca', back: 'd4a442' },
+      say: L('Muayene ve kabul tutanağı yok. E-postada gizli bir talimat da bulduk.', 'There is no inspection and acceptance report. We also found a hidden instruction in the e-mail.')
+    },
+    c3: {
+      name: L('Berk Ünal', 'Berk Ünal'), role: L('Yerel gazete muhabiri', 'Local newspaper reporter'),
+      look: { skin: 'eeb4a4', hair: 'cap', hairColor: '6c4545', eyes: 'sunglasses', beard: 'soulPatch', mouth: 'smirk', nose: 'smallRound', body: 'checkered', cloth: 'f55d81', back: '7fd1c7' },
+      say: L('Sıralama nasıl yapıldı? Öğrenciler bir açıklama talep etti.', 'How was the ranking made? The students have asked for an explanation.')
+    }
+  };
+
   /* Two mixed teams, filled at join time so that each role is split evenly between them. */
   const TEAMS = {
     m: { label: L('Mor Takım', 'Purple team'), short: L('Mor', 'Purple') },
@@ -526,7 +586,7 @@
   };
 
   root.KARAR_CONTENT = {
-    L: L, APP: APP, GROUPS: GROUPS, TEAMS: TEAMS, SECTIONS: SECTIONS, UI: UI, POLLS: POLLS, TRUST: TRUST, CARDS: CARDS,
+    L: L, APP: APP, GROUPS: GROUPS, TEAMS: TEAMS, CAST: CAST, SECTIONS: SECTIONS, UI: UI, POLLS: POLLS, TRUST: TRUST, CARDS: CARDS,
     MASK: MASK, CRISES: CRISES, ACTORS: ACTORS, ALLOC_REVEAL: ALLOC_REVEAL, PROFILES: PROFILES,
     BADGES: BADGES, RULES: RULES, PSEUDO: PSEUDO, LECTURES: LECTURES, STAGES: STAGES, SOURCES_KVKK: SOURCES_KVKK,
     WHEEL: WHEEL, QUIZ: QUIZ, TIMERS: TIMERS

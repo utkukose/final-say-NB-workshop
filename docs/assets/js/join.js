@@ -463,8 +463,10 @@
   };
 
   R.crisis = function (st) {
-    const cr = C.CRISES[(st.pub && st.pub.crisis) || 'c3'];
-    R.poll(st, 'p_crisis', [el('div', { class: 'paper notice small' }, [el('h2', { text: I.t(cr.title) }), el('p', { text: I.t(cr.body) })])]);
+    const cid = (st.pub && st.pub.crisis) || 'c3';
+    const cr = C.CRISES[cid];
+    R.poll(st, 'p_crisis', [el('div', { class: 'paper notice small' }, [el('h2', { text: I.t(cr.title) }), el('p', { text: I.t(cr.body) }),
+      C.CAST[cid] ? G.castCard(cid, C.CAST[cid].say, { cls: 'on-paper' }) : null])]);
   };
 
   R.slider = function (st) {
@@ -520,7 +522,9 @@
     const sc = K.get((st.pub && st.pub.sc) || 's1');
     const ph = st.phase;
     if (ph === 'brief') {
-      frame([el('p', { class: 'kicker', text: I.t(sc.kind) }), el('h1', { text: I.t(sc.title) }), el('p', { class: 'lead', text: I.t(sc.brief) }), ui.sourcesBox(sc, false)]);
+      frame([el('p', { class: 'kicker', text: I.t(sc.kind) }), el('h1', { text: I.t(sc.title) }),
+        C.CAST[sc.id] ? G.castCard(sc.id, C.CAST[sc.id].say) : null,
+        el('p', { class: 'lead', text: I.t(sc.brief) }), ui.sourcesBox(sc, false)]);
       return;
     }
     if (ph === 'vote') {

@@ -35,7 +35,7 @@ IEEE Senior Member, ACM Professional Member
 
 Final Say is a two-hour, in-person workshop for academic and administrative managers. It covers three questions about generative artificial intelligence (AI) in administrative work. Where can it be used? Where are its limits? Who is responsible for the result?
 
-The workshop runs entirely in this application and is played like a board game on a committee table. Participants join with their phones by scanning a QR code, choose their role (academic or administrative manager) and receive a pawn. The pawns take seats in two mixed teams, Purple and Yellow. Each role is split evenly between the teams as people join, so the competition stays fair whatever the mix of the room. They bet on the next token on Kalem's Wheel, sort administrative tasks by risk, vote on the instructions of a prompt and flag suspicious sentences in AI-written documents. For each document, they also choose one decision: sign, edit, reject or ask an expert.
+The workshop runs entirely in this application and is played like a board game on a committee table. Participants join with their phones by scanning a QR code, choose their role (academic or administrative manager) and receive a character of their own, generated from their pseudonym with a wide range of skin tones, hair styles and colours, glasses and beards, including some unusual, abstract characters. The characters take seats in two mixed teams, Purple and Yellow. Each role is split evenly between the teams as people join, so the competition stays fair whatever the mix of the room. They bet on the next token on Kalem's Wheel, sort administrative tasks by risk, vote on the instructions of a prompt and flag suspicious sentences in AI-written documents. For each document, they also choose one decision: sign, edit, reject or ask an expert. Fictional staff of the university bring the cases and the crises, and Kalem itself appears as a fast and always confident character.
 
 Every answer window has a countdown. Points, ranks and streaks appear on the phones after each activity, together with badges. Standings with a podium, the biggest climbers and a tug of war between the two teams follow the scored activities. A delayed crisis arrives as an event card, and the session ends with a quick final round, "Myth or fact?", and a final podium. The projector plays short sound effects, which the presenter can turn off.
 
@@ -53,7 +53,8 @@ The screens below come from a rehearsal with 60 synthetic participants. Syntheti
 
 | | |
 |---|---|
-| ![Joining](screenshots/en/presenter-join.jpg) **Taking a seat.** Each participant chooses a role and receives a pawn. The pawns drop into two mixed teams that split each role evenly. | ![Kalem's Wheel](screenshots/en/presenter-wheel.jpg) **Kalem's Wheel.** The room bets on the next token. The slices are Kalem's probabilities at the round's temperature, and the wheel decides. |
+| ![Joining](screenshots/en/presenter-join.jpg) **Taking a seat.** Each participant chooses a role and receives a character. The characters drop into two mixed teams that split each role evenly. | ![Kalem's Wheel](screenshots/en/presenter-wheel.jpg) **Kalem's Wheel.** The room bets on the next token. The slices are Kalem's probabilities at the round's temperature, and the wheel decides. |
+| ![Meet Kalem](screenshots/en/presenter-kalem-intro.jpg) **Meet Kalem.** The first lecture scene introduces Kalem, the institution's AI tool, which is fast and always sure of itself. | ![A case arrives](screenshots/en/presenter-case-brief.jpg) **A case arrives.** A fictional member of staff brings each case. Here the deputy director wants Kalem to draft the letter. |
 | ![Task map](screenshots/en/presenter-task-map.jpg) **Task map.** Twelve administrative tasks are sorted by risk. The reveal shows the reference zones and the tasks that split the room. | ![Standings](screenshots/en/presenter-standings.jpg) **Standings.** A podium, the biggest climbers and a tug of war between the two teams follow the scored activities. |
 | ![Prompt vote](screenshots/en/presenter-prompt-vote.jpg) **Building the prompt.** The room votes on instructions, tone and temperature before the countdown ends. | ![Kalem writing](screenshots/en/presenter-kalem-writing.jpg) **Kalem writes.** Tokens stream onto the page while a panel shows the candidates for the next token and their probabilities. |
 | ![Error hunt](screenshots/en/presenter-error-hunt.jpg) **Error hunt.** Every flag from a phone tints the sentence on the projector, so the room sees its own red pen. | ![Reveal](screenshots/en/presenter-reveal.jpg) **Reveal.** Errors are explained, catch rates are compared by group and the room's decision is stamped on the document. |
@@ -77,7 +78,7 @@ By the end of the workshop, participants are expected to explain how a generativ
 
 | Section | Activity | Live data on the projector | Minutes |
 |---|---|---|---|
-| Opening | Cover, joining by QR code, three polls, trust thermometer | Pawns on two team benches, poll bars by group, trust histogram | 12 |
+| Opening | Cover, joining by QR code, three polls, trust thermometer | Characters on two team benches, poll bars by group, trust histogram | 12 |
 | Use | How generative AI writes, Kalem's Wheel (three rounds), where it helps, task map, standings, risk-based view | Token probabilities, wheel slices and the room's guesses, task distribution, podium | 28 |
 | Limits | Five limits, Case 1 (official letter), standings, five seeds, break, data protection, masking, Case 2 (supplier e-mail), standings | Prompt votes, error heat map, decisions, catch rates, masking rates, podium and climbers | 54 |
 | Responsibility | Event card (delayed crisis), sharing responsibility, six questions before signing | Crisis poll, average responsibility by party | 15 |
@@ -141,7 +142,7 @@ Kose, U. (2026). *Final Say (Son Karar): A live, gamified workshop on generative
 
 ## License
 
-The code is released under the MIT License (`LICENSE`). The workshop content is released under the Creative Commons Attribution 4.0 International License (`LICENSE-CONTENT`). Third-party components and their licenses are listed in `THIRD_PARTY_NOTICES.md`.
+The characters are generated with DiceBear from the Personas designs by Draftbit, licensed under CC BY 4.0. The code is released under the MIT License (`LICENSE`). The workshop content is released under the Creative Commons Attribution 4.0 International License (`LICENSE-CONTENT`). Third-party components and their licenses are listed in `THIRD_PARTY_NOTICES.md`.
 
 ## References cited on this page
 

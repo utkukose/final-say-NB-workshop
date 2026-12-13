@@ -35,7 +35,7 @@ IEEE Senior Member, ACM Professional Member
 
 Son Karar, akademik ve idari yöneticiler için hazırlanmış iki saatlik, yüz yüze bir atölyedir. Atölye, üretken yapay zekânın (YZ) yönetsel işlerdeki yeri hakkında üç soruyu ele almaktadır: YZ nerede kullanılabilir? Sınırları nerededir? Sonucun sorumluluğu kimdedir?
 
-Atölyenin tamamı bu uygulama üzerinden yürür ve bir komisyon masasında oynanan masa oyunu gibi ilerler. Katılımcılar, telefonlarıyla QR kodu okutarak oturuma katılır, rollerini (akademik ya da idari yönetici) seçer ve bir piyon alır. Piyonlar iki karma takıma, Mor ve Sarı takımlara oturur. Her rol, katılım sırasında iki takıma dengeli olarak dağıtılır. Böylece salonun bileşimi ne olursa olsun rekabet adil kalır. Katılımcılar oturum boyunca Kalem'in Çarkı'nda sıradaki token için tahminde bulunur, yönetsel işleri risk düzeyine göre sınıflandırır, bir istemin talimatlarını oylar ve YZ'nin yazdığı belgelerde şüpheli cümleleri işaretler. Her belge için de imza, düzeltme, ret ve uzman görüşü seçeneklerinden biriyle kararlarını verir.
+Atölyenin tamamı bu uygulama üzerinden yürür ve bir komisyon masasında oynanan masa oyunu gibi ilerler. Katılımcılar, telefonlarıyla QR kodu okutarak oturuma katılır, rollerini (akademik ya da idari yönetici) seçer ve kendi karakterini alır. Karakter, takma addan üretilir; ten rengi, saç biçimi ve rengi, gözlük ve sakal bakımından geniş bir çeşitlilik sunar ve aralarında sıra dışı, soyut karakterler de bulunur. Karakterler iki karma takıma, Mor ve Sarı takımlara oturur. Her rol, katılım sırasında iki takıma dengeli olarak dağıtılır. Böylece salonun bileşimi ne olursa olsun rekabet adil kalır. Katılımcılar oturum boyunca Kalem'in Çarkı'nda sıradaki token için tahminde bulunur, yönetsel işleri risk düzeyine göre sınıflandırır, bir istemin talimatlarını oylar ve YZ'nin yazdığı belgelerde şüpheli cümleleri işaretler. Her belge için de imza, düzeltme, ret ve uzman görüşü seçeneklerinden biriyle kararlarını verir. Vakaları ve krizleri üniversitenin kurgusal çalışanları getirir. Kalem de hızlı ve her zaman kendinden emin bir karakter olarak sahneye çıkar.
 
 Her yanıt adımında bir geri sayım bulunur. Puan, sıra ve seri bilgisi her etkinlikten sonra telefonlarda rozetlerle birlikte görünür. Puanlı etkinliklerin ardından kürsü, en çok yükselenler ve iki takım arasındaki halat çekmeyle bir ara skor gelir. Gecikmeli kriz bir olay kartı olarak masaya düşer. Oturum, hızlı bir final turu ("Efsane mi, gerçek mi?") ve final kürsüsüyle sona erer. Projeksiyonda kısa ses efektleri çalınmaktadır. Eğitmen sesi dilediğinde kapatabilir.
 
@@ -53,7 +53,8 @@ Aşağıdaki ekranlar, 60 sentetik katılımcıyla yapılan bir provadan alınm�
 
 | | |
 |---|---|
-| ![Katılım](screenshots/tr/presenter-join.jpg) **Masaya oturma.** Her katılımcı rolünü seçer ve bir piyon alır. Piyonlar, her rolü dengeli olarak paylaşan iki karma takıma düşer. | ![Kalem'in Çarkı](screenshots/tr/presenter-wheel.jpg) **Kalem'in Çarkı.** Salon sıradaki token için tahminde bulunur. Dilimler, turun sıcaklığında Kalem'in olasılıklarıdır ve kararı çark verir. |
+| ![Katılım](screenshots/tr/presenter-join.jpg) **Masaya oturma.** Her katılımcı rolünü seçer ve kendi karakterini alır. Karakterler, her rolü dengeli olarak paylaşan iki karma takıma düşer. | ![Kalem'in Çarkı](screenshots/tr/presenter-wheel.jpg) **Kalem'in Çarkı.** Salon sıradaki token için tahminde bulunur. Dilimler, turun sıcaklığında Kalem'in olasılıklarıdır ve kararı çark verir. |
+| ![Kalem ile tanışma](screenshots/tr/presenter-kalem-intro.jpg) **Kalem ile tanışma.** İlk anlatım sahnesi, kurumun hızlı ve her zaman kendinden emin YZ aracı Kalem'i tanıtır. | ![Vaka gelir](screenshots/tr/presenter-case-brief.jpg) **Vaka gelir.** Her vakayı kurgusal bir çalışan getirir. Burada enstitü müdür yardımcısı yazıyı Kalem'e hazırlatmak ister. |
 | ![Görev haritası](screenshots/tr/presenter-task-map.jpg) **Görev haritası.** On iki yönetsel iş risk düzeyine göre sınıflandırılır. Açıklama ekranında kaynaklara dayalı risk bölgeleri ve salonun görüş ayrılığına düştüğü işler yer alır. | ![Ara skor](screenshots/tr/presenter-standings.jpg) **Ara skor.** Puanlı etkinliklerin ardından kürsü, en çok yükselenler ve iki takım arasında halat çekme gelir. |
 | ![İstem oylaması](screenshots/tr/presenter-prompt-vote.jpg) **İstemin kurulması.** Salon, geri sayım bitmeden talimatları, üslubu ve sıcaklığı oylar. | ![Kalem yazar](screenshots/tr/presenter-kalem-writing.jpg) **Kalem yazar.** Token'lar sayfaya akar, yandaki panel sıradaki token için adayları ve olasılıklarını gösterir. |
 | ![Hata avı](screenshots/tr/presenter-error-hunt.jpg) **Hata avı.** Telefonlardan gelen her işaretleme projeksiyondaki cümleyi renklendirir. Salon kendi kırmızı kalemini görür. | ![Açıklama](screenshots/tr/presenter-reveal.jpg) **Açıklama.** Hatalar açıklanır, yakalama oranları gruplara göre karşılaştırılır ve salonun kararı belgeye mühür olarak basılır. |
@@ -77,7 +78,7 @@ Atölyenin sonunda katılımcıların, üretken YZ modelinin metni nasıl ürett
 
 | Bölüm | Etkinlik | Projeksiyondaki canlı veri | Dakika |
 |---|---|---|---|
-| Açılış | Kapak, QR kodla katılım, üç anket, güven termometresi | Masanın iki tarafındaki piyonlar, gruplara göre anket çubukları, güven histogramı | 12 |
+| Açılış | Kapak, QR kodla katılım, üç anket, güven termometresi | Masanın iki tarafındaki karakterler, gruplara göre anket çubukları, güven histogramı | 12 |
 | Kullanım | Üretken YZ nasıl yazar, Kalem'in Çarkı (üç tur), nerede işe yarar, görev haritası, ara skor, risk temelli bakış | Token olasılıkları, çarkın dilimleri ve salonun tahminleri, görev dağılımı, kürsü | 28 |
 | Sınırlar | Beş sınır, Vaka 1 (resmî yazı), ara skor, beş seed değeri, ara, kişisel verilerin korunması, maskeleme, Vaka 2 (tedarikçi e-postası), ara skor | İstem oyları, hata ısı haritası, kararlar, yakalama ve maskeleme oranları, kürsü ve yükselenler | 54 |
 | Sorumluluk | Olay kartı (gecikmeli kriz), sorumluluğun paylaşımı, imzadan önce altı soru | Kriz anketi, taraflara göre ortalama sorumluluk puanı | 15 |
@@ -141,7 +142,7 @@ Kose, U. (2026). *Final Say (Son Karar): A live, gamified workshop on generative
 
 ## Lisans
 
-Kod MIT Lisansı (`LICENSE`), atölye içeriği ise Creative Commons Atıf 4.0 Uluslararası Lisansı (`LICENSE-CONTENT`) ile yayımlanmaktadır. Üçüncü taraf bileşenler ve lisansları `THIRD_PARTY_NOTICES.md` dosyasında listelenmiştir.
+Karakterler, DiceBear ile Draftbit'in CC BY 4.0 lisanslı Personas tasarımlarından üretilmektedir. Kod MIT Lisansı (`LICENSE`), atölye içeriği ise Creative Commons Atıf 4.0 Uluslararası Lisansı (`LICENSE-CONTENT`) ile yayımlanmaktadır. Üçüncü taraf bileşenler ve lisansları `THIRD_PARTY_NOTICES.md` dosyasında listelenmiştir.
 
 ## Bu sayfada atıf yapılan kaynaklar
 

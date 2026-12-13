@@ -34,13 +34,85 @@
   const TINTS = ['#2f6f8f', '#6d4fa3', '#9b4a44', '#3f7f4e', '#8a6b1f', '#26737a', '#7d4672', '#4a5f96'];
   const GROUP = { a: '#3d8eea', i: '#f47230' };
 
-  function pawn(p, cls) {
-    const s = svg('svg', { viewBox: '0 0 48 48', class: 'pawn ' + (cls || '') + ' g' + (p && p.group), 'aria-hidden': 'true' }, [
-      svg('circle', { cx: 24, cy: 24, r: 21, fill: TINTS[((p && p.adj) || 0) % TINTS.length], stroke: GROUP[p && p.group] || '#b9cbbf', 'stroke-width': 3.5 }),
-      svg('path', { d: ICONS[((p && p.noun) || 0) % ICONS.length], transform: 'translate(10.5 10.5) scale(1.125)', fill: 'none', stroke: '#fff',
-        'stroke-width': 1.75, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
+  /* Characters (Personas by Draftbit through DiceBear). Every pseudonym gets its own look:
+     a wide range of skin tones, hair styles and colours, glasses and beards, plus a share of
+     unusual, abstract characters. */
+  const LOOK = {
+    skin: ['f5d3c5', 'eeb4a4', 'e7a391', 'e5a07e', 'd78774', 'b16a5b', '92594b', '623d36'],
+    skinOdd: ['8fb8ff', '9fd8b5', 'c7a6f2', 'b9c4d6', '7fd1d6', 'f7a8c8'],
+    hair: ['long', 'sideShave', 'shortCombover', 'curlyHighTop', 'bobCut', 'curly', 'curlyBun', 'buzzcut', 'bobBangs',
+      'bunUndercut', 'fade', 'straightBun', 'extraLong', 'shortComboverChops'],
+    hairRare: ['bald', 'balding', 'cap', 'beanie', 'mohawk'],
+    hairColor: ['362c47', '2a1f1d', '6c4545', '8d5524', 'b5651d', 'f27d65', 'e8c07d', 'dee1f5', 'a7a7a7'],
+    hairOdd: ['5bc0eb', '9bc53d', 'a06cd5', 'ff8fab', 'f2c14e', 'ff6b6b'],
+    beard: ['beardMustache', 'pyramid', 'walrus', 'goatee', 'shadow', 'soulPatch'],
+    eyes: ['open', 'happy', 'open', 'happy', 'wink'],
+    mouth: ['smile', 'bigSmile', 'smirk', 'lips', 'smile', 'bigSmile', 'surprise'],
+    nose: ['mediumRound', 'smallRound', 'wrinkles'],
+    body: ['squared', 'rounded', 'small', 'checkered'],
+    cloth: ['456dff', '54d7c7', '7555ca', '6dbb58', 'e24553', 'f3b63a', 'f55d81', '2f6fe0', 'd4a442']
+  };
+  const BACKS = ['d4a442', 'a487ec', '4a9cf5', 'f47230', 'e9bd45', '8fc0f5', 'f6e7bd', '7fd1c7'];
+  function lookFor(p) {
+    const key = p ? (p.adj + '-' + p.noun + '-' + p.num) : 'guest';
+    const r = X.K.rng(X.seedFor('pawn', key));
+    const pick = function (a) { return a[Math.floor(r() * a.length) % a.length]; };
+    const odd = r() < 0.15;
+    const rareHair = r() < 0.22;
+    const g = r();
+    return {
+      skin: odd && r() < 0.6 ? pick(LOOK.skinOdd) : pick(LOOK.skin),
+      hair: rareHair ? pick(LOOK.hairRare) : pick(LOOK.hair),
+      hairColor: odd || r() < 0.08 ? pick(LOOK.hairOdd) : pick(LOOK.hairColor),
+      eyes: g < 0.28 ? 'glasses' : (g < 0.34 ? 'sunglasses' : pick(LOOK.eyes)),
+      beard: r() < 0.32 ? pick(LOOK.beard) : null,
+      mouth: pick(LOOK.mouth),
+      nose: pick(LOOK.nose),
+      body: pick(LOOK.body),
+      cloth: pick(LOOK.cloth),
+      back: BACKS[((p && p.adj) || 0) % BACKS.length]
+    };
+  }
+  const avatarCache = {};
+  function avatarURI(lk) {
+    const key = [lk.skin, lk.hair, lk.hairColor, lk.eyes, lk.beard, lk.mouth, lk.nose, lk.body, lk.cloth].join('|');
+    if (avatarCache[key]) return avatarCache[key];
+    const A = root.KARAR_AVATAR;
+    if (!A) return '';
+    const svgText = A.createAvatar(A.personas, {
+      seed: key, skinColor: [lk.skin], hair: [lk.hair], hairColor: [lk.hairColor], eyes: [lk.eyes],
+      facialHair: [lk.beard || 'shadow'], facialHairProbability: lk.beard ? 100 : 0, mouth: [lk.mouth],
+      nose: [lk.nose], body: [lk.body], clothingColor: [lk.cloth]
+    }).toString();
+    avatarCache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
+    return avatarCache[key];
+  }
+  let clipN = 0;
+  function face(lk, ring, cls) {
+    const id = 'kc' + (++clipN);
+    return svg('svg', { viewBox: '0 0 48 48', class: 'pawn ' + (cls || ''), 'aria-hidden': 'true' }, [
+      svg('defs', {}, [svg('clipPath', { id: id }, [svg('circle', { cx: 24, cy: 24, r: 21 })])]),
+      svg('circle', { cx: 24, cy: 24, r: 21, fill: '#' + (lk.back || 'd4a442') }),
+      svg('image', { href: avatarURI(lk), x: 3, y: 4, width: 42, height: 42, 'clip-path': 'url(#' + id + ')' }),
+      svg('circle', { cx: 24, cy: 24, r: 21, fill: 'none', stroke: ring, 'stroke-width': 3.5 })
     ]);
-    return s;
+  }
+  function pawn(p, cls) {
+    return face(lookFor(p), GROUP[p && p.group] || '#b9cbbf', (cls || '') + ' g' + (p && p.group));
+  }
+
+  /* A character of the story: portrait, name, role and an optional speech bubble. */
+  function castCard(id, line, opts) {
+    opts = opts || {};
+    const c = C.CAST[id];
+    if (!c) return null;
+    return el('div', { class: 'cast' + (opts.cls ? ' ' + opts.cls : '') }, [
+      face(c.look, '#d4a442', 'cast-face'),
+      el('div', { class: 'cast-body' }, [
+        el('div', { class: 'cast-name' }, [el('b', { text: I.t(c.name) }), el('span', { text: I.t(c.role) })]),
+        line ? el('p', { class: 'bubble', text: I.t(line) }) : null
+      ])
+    ]);
   }
 
   /* Medals for badges. */
@@ -132,7 +204,7 @@
   }
 
   /* Kalem's Wheel. Slices follow the probabilities; spin() lands on a given slice. */
-  const WHEEL_COLORS = ['#2448b8', '#6b47b5', '#b07d16', '#16806a'];
+  const WHEEL_COLORS = ['#2f6fe0', '#6b47b5', '#b07d16', '#16806a'];
   function Wheel(labels) {
     const R = 240;
     const g = svg('g', { class: 'wheel-rot' });
@@ -300,7 +372,7 @@
     requestAnimationFrame(step);
   }
 
-  X.game = { pawn: pawn, medal: medal, Ring: Ring, podium: podium, tug: tug, Wheel: Wheel, wheelProbs: wheelProbs,
+  X.game = { pawn: pawn, face: face, castCard: castCard, lookFor: lookFor, medal: medal, Ring: Ring, podium: podium, tug: tug, Wheel: Wheel, wheelProbs: wheelProbs,
     wheelDraw: wheelDraw, WHEEL_COLORS: WHEEL_COLORS, confetti: confetti, countUp: countUp, svg: svg };
   X.sfx = root.KARAR_SFX || { play: function () {}, toggle: function () { return true; }, muted: function () { return true; } };
 })(window);

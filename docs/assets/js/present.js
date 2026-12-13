@@ -612,7 +612,7 @@
     let drawn = 0, lastPop = 0;
     function size() {
       const n = S.pawns.length;
-      table.style.setProperty('--pw', (n <= 70 ? 50 : n <= 140 ? 40 : n <= 260 ? 30 : 22) + 'px');
+      table.style.setProperty('--pw', (n <= 40 ? 64 : n <= 80 ? 54 : n <= 140 ? 44 : n <= 260 ? 34 : 26) + 'px');
     }
     function roster() {
       count.textContent = X.fmt(S.roster.n);
@@ -700,6 +700,7 @@
     const root = el('section', { class: 'stage lecture' + (Lc.widget ? ' with-widget' : '') });
     const text = el('div', { class: 'lec-text' });
     text.appendChild(el('h1', { text: I.t(Lc.title) }));
+    if (st.id === 'l_how') text.appendChild(G.castCard('kalem', C.CAST.kalem.lines.hello));
     (Lc.body || []).forEach(function (b) { text.appendChild(el('p', { text: I.t(b) })); });
     if (Lc.tiles) {
       text.appendChild(el('div', { class: 'tiles' }, Lc.tiles.map(function (t) {
@@ -898,6 +899,7 @@
       if (phase === 'brief') {
         left.appendChild(el('div', { class: 'kind', text: I.t(s.kind) }));
         left.appendChild(el('h1', { text: I.t(s.title) }));
+        if (C.CAST[s.id]) left.appendChild(G.castCard(s.id, C.CAST[s.id].say, { cls: 'big' }));
         left.appendChild(el('p', { class: 'lead', text: I.t(s.brief) }));
         left.appendChild(el('p', { class: 'muted small', text: I.lang === 'en' ? 'Keys 1–5 change the scenario.' : '1–5 tuşları senaryoyu değiştirir.' }));
         right.appendChild(ui.sourcesBox(s, true));
@@ -913,6 +915,7 @@
         doc = new ui.DocView(rendered, { empty: phase === 'gen', compact: false });
         left.appendChild(doc.el);
         if (phase === 'gen') {
+          right.appendChild(G.castCard('kalem', C.CAST.kalem.lines.gen, { cls: 'small' }));
           const panel = new ui.ProbPanel(right);
           right.appendChild(paramsBox(true));
           streaming = true;
@@ -1044,6 +1047,7 @@
       const majorityD = rv && rv.majority ? rv.majority : S.manual[st.id + ':d'];
       if (majorityD) setTimeout(function () { doc.stamp(majorityD); sfx.play('stamp'); }, 350);
       X.clear(right);
+      right.appendChild(G.castCard('kalem', C.CAST.kalem.lines.reveal, { cls: 'small' }));
       const list = doc.explanations();
       if (!list.filter(function (x) { return x.flaw; }).length) {
         right.appendChild(el('div', { class: 'clean', text: I.ui('clean') }));
@@ -1235,6 +1239,7 @@
       });
       mail.appendChild(body);
       const side = el('div', { class: 'mask-side' });
+      if (!rv) side.appendChild(G.castCard('mask', C.CAST.mask.say, { cls: 'small' }));
       root.appendChild(el('div', { class: 'mask-body' }, [mail, side]));
       if (rv) {
         side.appendChild(el('h3', { text: I.lang === 'en' ? 'Masking rate by item' : 'Ögelere göre maskeleme oranı' }));
@@ -1281,7 +1286,8 @@
           el('div', { class: 'ev-face ev-front paper notice' }, [
             el('div', { class: 'notice-kicker', text: cid === 'c3' ? (I.lang === 'en' ? 'Meanwhile, next door' : 'Bu arada komşu birimde') : (I.lang === 'en' ? 'A consequence of the room\'s decision' : 'Salonun kararının sonucu') }),
             el('h1', { text: I.t(cr.title) }),
-            el('p', { text: I.t(cr.body) })
+            el('p', { text: I.t(cr.body) }),
+            C.CAST[cid] ? G.castCard(cid, C.CAST[cid].say, { cls: 'on-paper' }) : null
           ]),
           el('div', { class: 'ev-face ev-back' }, [
             G.svg('svg', { viewBox: '0 0 24 24', class: 'ev-icon' }, [G.svg('path', { d: 'M12 3v2 M4.5 6.5l1.5 1.5 M19.5 6.5L18 8 M6 18v-5a6 6 0 0 1 12 0v5 M4 18h16v3H4z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })]),
@@ -1437,6 +1443,7 @@
       const right = el('div', { class: 'wheel-right' });
       root.append(left, right);
       left.appendChild(el('div', { class: 'kind', text: I.ui('wheelTitle') + '   ' + I.ui('wheelRound') + ' ' + (r + 1) + ' / ' + C.WHEEL.length }));
+      left.appendChild(G.castCard('kalem', C.CAST.kalem.lines.wheel));
       left.appendChild(el('h1', { text: I.ui('wheelBet') }));
       let sent = sentence(W, spinPhase && !animate ? labels[d.landed] : null);
       left.appendChild(sent);
