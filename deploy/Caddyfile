@@ -1,0 +1,4 @@
+# Reverse proxy for the live server (Caddy obtains the certificate automatically).
+karar.utkukose.com {
+    reverse_proxy 127.0.0.1:8091
+}

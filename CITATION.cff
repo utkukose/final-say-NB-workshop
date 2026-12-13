@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+title: "Final Say (Son Karar): A live, gamified workshop on generative AI in administrative processes"
+type: software
+authors:
+  - family-names: Kose
+    given-names: Utku
+    orcid: "https://orcid.org/0000-0002-9652-6415"
+    affiliation: "Süleyman Demirel University"
+version: 1.2.0
+date-released: 2026-12-14
+repository-code: "https://github.com/utkukose/final-say-NB-workshop"
+url: "https://utkukose.github.io/final-say-NB-workshop/"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - generative artificial intelligence
+  - public administration
+  - higher education management
+  - responsible AI
+  - AI literacy
+  - gamification

@@ -1,0 +1,10 @@
+services:
+  final-say:
+    build: .
+    container_name: final-say
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8091:8091"
+    environment:
+      KARAR_ORIGINS: "https://karar.utkukose.com,https://utkukose.github.io"
+      KARAR_MAX_PARTICIPANTS: "400"
