@@ -1,4 +1,4 @@
-/* Landing page: what the application is, where to start, and a live Kalem sample. */
+/* Landing page: what the application is, where to start, and a live Yazman sample. */
 (function () {
   'use strict';
   const X = window.KARAR, C = X.C, K = X.K, I = X.I, el = X.el, ui = X.ui;
@@ -6,13 +6,13 @@
   I.init();
   const app = document.getElementById('app');
   const DESC = L(
-    'Son Karar, üretken yapay zekânın yönetsel süreçlerdeki katkısını, sınırlarını ve sorumluluk boyutunu ele alan canlı bir eğitim uygulamasıdır. Katılımcılar telefonlarıyla masaya oturur ve yönetim işlerini katkı ile risk açısından bir haritaya yerleştirir. Ardından Kalem adlı deterministik üretken YZ simülatörünün önerilerinin kararlarını nasıl etkilediğini kendi verileri üzerinden görürler. Bir krizde sorumluluğu paylaştırır, seçtikleri yönetişim önlemlerinin altı aylık sonuçlarını da projeksiyonda izlerler.',
-    'A live training application on the contribution, limits and accountability of generative AI in administrative processes. Participants take a seat at the table with their phones and place management tasks on a map of contribution and risk. They see in their own data how the suggestions of Kalem, a deterministic generative AI simulator, shape their decisions, share out responsibility in a crisis and watch the six-month consequences of the governance measures they choose on the projector.'
+    'Son Karar, üretken yapay zekânın yönetsel süreçlerdeki katkısını, sınırlarını ve sorumluluk boyutunu ele alan canlı bir eğitim uygulamasıdır. Katılımcılar telefonlarıyla masaya oturur ve yönetim işlerini katkı ile risk açısından bir haritaya yerleştirir. Ardından Yazman adlı deterministik üretken YZ simülatörünün önerilerinin kararlarını nasıl etkilediğini kendi verileri üzerinden görürler. Bir krizde sorumluluğu paylaştırır, seçtikleri yönetişim önlemlerinin altı aylık sonuçlarını da projeksiyonda izlerler.',
+    'A live training application on the contribution, limits and accountability of generative AI in administrative processes. Participants take a seat at the table with their phones and place management tasks on a map of contribution and risk. They see in their own data how the suggestions of Yazman, a deterministic generative AI simulator, shape their decisions, share out responsibility in a crisis and watch the six-month consequences of the governance measures they choose on the projector.'
   );
   const ACTIONS = [
     ['present.html', C.UI.present, L('Projeksiyon ekranında açılır ve canlı bir oda oluşturur', 'Projector screen; opens a live room')],
     ['join.html', C.UI.joinRoom, L('Telefonla katılım', 'Join from a phone')],
-    ['solo.html', C.UI.solo, L('Kalem atölyesi, görev haritası ve maskeleme', 'Kalem lab, task map and masking')]
+    ['solo.html', C.UI.solo, L('Yazman atölyesi, görev haritası ve maskeleme', 'Yazman lab, task map and masking')]
   ];
   let ctl = null;
   function render() {
@@ -27,6 +27,7 @@
       ]),
       el('section', { class: 'land-hero' }, [
         el('div', null, [
+          el('p', { class: 'land-host', text: I.t(C.APP.host) + ', ' + I.t(C.APP.date) }),
           el('h1', { text: I.t(C.APP.name) }),
           el('p', { class: 'lead', text: I.t(C.APP.title) + ': ' + I.t(C.APP.subtitle) }),
           el('p', { class: 'cover-tag', text: I.t(C.APP.tagline) }),
@@ -38,14 +39,14 @@
       ]),
       el('section', { class: 'land-sample lab' }, [
         el('div', null, [
-          el('h3', { class: 'kicker', text: I.lang === 'en' ? 'A draft written by Kalem' : 'Kalem\'in yazdığı bir taslak' }),
+          el('h3', { class: 'kicker', text: I.lang === 'en' ? 'A draft written by Yazman' : 'Yazman\'ın yazdığı bir taslak' }),
           el('pre', { class: 'prompt mono small', text: K.promptText({ sc: 's1', comp: ['cite'], tone: 'formal', temp: 0.7, seed: 1 }, I.lang) }),
           samplePanel
         ]),
         sampleDoc
       ]),
       el('footer', { class: 'land-foot' }, [
-        el('span', { text: C.APP.presenter }),
+        el('span', { text: C.APP.presenter + ', ' + I.t(C.APP.position) }),
         el('a', { href: 'https://orcid.org/' + C.APP.orcid, target: '_blank', rel: 'noopener', text: 'ORCID ' + C.APP.orcid }),
         el('a', { href: 'https://' + C.APP.web, target: '_blank', rel: 'noopener', text: C.APP.web }),
         el('a', { href: C.APP.repo, target: '_blank', rel: 'noopener', text: 'GitHub' }),

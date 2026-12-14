@@ -1,4 +1,4 @@
-/* Single-player lab: Kalem workshop, task map and masking, without a live server. */
+/* Single-player lab: Yazman workshop, task map and masking, without a live server. */
 (function () {
   'use strict';
   const X = window.KARAR, C = X.C, K = X.K, I = X.I, el = X.el, ui = X.ui;
@@ -18,7 +18,7 @@
   }
 
   function tabs() {
-    const items = [['kalem', L('Kalem atölyesi', 'Kalem lab')], ['cards', L('Görev haritası', 'Task map')], ['mask', L('Maskeleme', 'Masking')]];
+    const items = [['kalem', L('Yazman atölyesi', 'Yazman lab')], ['cards', L('Görev haritası', 'Task map')], ['mask', L('Maskeleme', 'Masking')]];
     return el('nav', { class: 'tabs' }, items.map(function (t) {
       return el('button', { type: 'button', class: S.tab === t[0] ? 'on' : '', onclick: function () { if (ctl) ctl.skip(); S.tab = t[0]; render(); }, text: I.t(t[1]) });
     }));
@@ -33,7 +33,7 @@
     if (S.tab === 'mask') wrap.appendChild(maskLab());
   }
 
-  /* ---------- Kalem lab ---------- */
+  /* ---------- Yazman lab ---------- */
   function kalemLab() {
     const sc = K.get(S.sc);
     const comp = S.comp[S.sc] = S.comp[S.sc] || [];

@@ -151,8 +151,13 @@ body.presenter #app { height: 100vh; display: grid; grid-template-rows: auto 1fr
 .cover-title { font-size: 3.4em; font-weight: 800; letter-spacing: -0.015em; max-width: 14em; }
 .cover-sub { font-size: 1.7em; color: var(--chalk-2); margin-bottom: 1.2em; }
 .cover-tag { font-family: var(--serif); font-style: italic; font-size: 1.35em; color: var(--chalk); border-left: 3px solid var(--brass); padding-left: 0.7em; }
+.cover-host { display: flex; flex-direction: column; gap: 0.1em; margin-bottom: 1.8em; padding-bottom: 0.9em; border-bottom: 1px solid var(--felt-line); color: var(--chalk-2); max-width: 36em; }
+.cover-host b { color: var(--wine); font-weight: 700; }
+.cover-host .ch-prog { color: var(--chalk); }
 .cover-who { display: flex; flex-direction: column; gap: 0.15em; margin-top: 2em; color: var(--chalk-2); }
 .cover-who b { color: var(--chalk); font-size: 1.15em; }
+.cover-who .cw-pos { color: var(--chalk); }
+.cover-who .cw-contact { display: flex; flex-wrap: wrap; gap: 0 1.4em; }
 
 /* join stage */
 .joinstage { display: grid; grid-template-columns: auto 1fr; gap: 3em; align-items: center; }
@@ -585,7 +590,9 @@ body.participant { font-size: 16px; min-height: 100vh; }
 .compass .rules li b { color: var(--ink-text); }
 .compass .rules li span { color: var(--ink-soft); }
 .compass .rules li::before { color: var(--stamp); }
-.cp-foot { color: var(--ink-soft); font-size: 0.8em; margin-top: 1em; white-space: pre; }
+.cp-foot { color: var(--ink-soft); font-size: 0.8em; margin-top: 1em; white-space: pre-wrap; }
+.cp-foot + .cp-foot { margin-top: 0.15em; }
+.phost { display: flex; flex-direction: column; gap: 0.2em; margin-top: 1.4em; font-size: 0.78em; line-height: 1.35; color: var(--chalk-2); }
 .cp-actions { display: flex; gap: 0.6em; }
 .cp-actions .btn.ghost { color: var(--ink-text); border-color: var(--paper-edge); }
 
@@ -598,6 +605,7 @@ body.landing, body.solo { font-size: 18px; }
 .land-top .brand .logo { color: var(--brass); }
 .land-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2.5em; align-items: center; margin: 2.5em 0; }
 .land-hero h1 { font-size: 3.1em; font-weight: 800; letter-spacing: -0.015em; }
+.land-host { color: var(--wine); font-weight: 700; margin-bottom: 0.5em; }
 .land-hero .cover-tag { font-size: 1.25em; }
 .land-actions { display: flex; flex-direction: column; gap: 0.7em; }
 .land-actions .btn { font-size: 1.1em; text-align: left; padding: 1em 1.2em; }

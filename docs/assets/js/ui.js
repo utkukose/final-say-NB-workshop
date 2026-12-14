@@ -112,8 +112,8 @@
         text = seg.focalErrors.map(function (f) {
           return f.truth
             ? (I.lang === 'en'
-              ? 'The source says ' + f.truth + '; Kalem picked ' + f.chosen + ', a token with probability ' + Math.round(f.p * 100) + '%.'
-              : 'Kaynakta ' + f.truth + ' yazılıdır; Kalem, olasılığı %' + Math.round(f.p * 100) + ' olan ' + f.chosen + ' token\'ını seçti.')
+              ? 'The source says ' + f.truth + '; Yazman picked ' + f.chosen + ', a token with probability ' + Math.round(f.p * 100) + '%.'
+              : 'Kaynakta ' + f.truth + ' yazılıdır; Yazman, olasılığı %' + Math.round(f.p * 100) + ' olan ' + f.chosen + ' token\'ını seçti.')
             : (I.lang === 'en' ? 'There is no source for ' + f.chosen + '.' : f.chosen + ' için bir kaynak yoktur.');
         }).join(' ');
       }

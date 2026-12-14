@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const C = root.KARAR_CONTENT;
-  const K = root.Kalem;
+  const K = root.Yazman;
 
   /* ---------- language ---------- */
   const I = {

@@ -131,6 +131,13 @@
   }
 
   /* ---------- entry ---------- */
+  function hostNote() {
+    return el('p', { class: 'phost' }, [
+      el('span', { text: I.t(C.APP.host) + ', ' + I.t(C.APP.date) }),
+      el('span', { text: C.APP.presenter + ', ' + I.t(C.APP.center) })
+    ]);
+  }
+
   function codeScreen() {
     const input = el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: '4', class: 'code-in', placeholder: '0000', 'aria-label': I.ui('enterCode') });
     const go = function () {
@@ -146,7 +153,8 @@
       input,
       el('button', { type: 'button', class: 'btn primary wide', onclick: go, text: I.ui('join') }),
       el('p', { class: 'muted', text: I.ui('noData') }),
-      el('a', { class: 'btn ghost wide', href: 'solo.html', text: I.ui('solo') })
+      el('a', { class: 'btn ghost wide', href: 'solo.html', text: I.ui('solo') }),
+      hostNote()
     ], { cls: 'center' });
     setTimeout(function () { input.focus(); }, 50);
   }
@@ -158,7 +166,8 @@
       el('h1', { text: I.ui('chooseGroup') }),
       el('button', { type: 'button', class: 'gbtn ga', onclick: function () { pick('a'); } }, [el('b', { text: I.t(C.GROUPS.a.label) }), el('span', { text: I.t(C.GROUPS.a.hint) })]),
       el('button', { type: 'button', class: 'gbtn gi', onclick: function () { pick('i'); } }, [el('b', { text: I.t(C.GROUPS.i.label) }), el('span', { text: I.t(C.GROUPS.i.hint) })]),
-      el('p', { class: 'muted', text: I.ui('noData') })
+      el('p', { class: 'muted', text: I.ui('noData') }),
+      hostNote()
     ], { cls: 'center' });
   }
 
@@ -402,7 +411,7 @@
     ]);
   };
 
-  /* ---------- Kalem's suggestion ---------- */
+  /* ---------- Yazman's suggestion ---------- */
   R.sug = function (st) {
     if (st.phase === 'intro') { watch(I.ui('sugTitle'), [el('p', { class: 'lead', text: I.ui('sugRules') })]); return; }
     if (st.phase === 'sum') { watch(I.ui('sugResult')); return; }
@@ -536,7 +545,8 @@
       el('h1', { text: I.ui('thanks') }),
       el('p', { class: 'lead', text: I.t(C.APP.tagline) }),
       P.final ? el('button', { type: 'button', class: 'btn primary wide', onclick: function () { P.showCompass = true; render(); }, text: I.ui('openCompass') }) : null,
-      el('a', { class: 'btn ghost wide', href: C.APP.repo, target: '_blank', rel: 'noopener', text: I.ui('sourceCode') })
+      el('a', { class: 'btn ghost wide', href: C.APP.repo, target: '_blank', rel: 'noopener', text: I.ui('sourceCode') }),
+      hostNote()
     ], { cls: 'center' });
   };
 
@@ -569,7 +579,8 @@
       el('h3', { text: I.t(C.LECTURES.l_check.title) }),
       el('ol', { class: 'rules' }, C.RULES.map(function (r) { const s = I.t(r); const k = s.indexOf(':'); return el('li', null, [el('b', { text: s.slice(0, k) }), el('span', { text: s.slice(k + 1) })]); })),
       (f.badges || []).length ? el('div', { class: 'badges' }, f.badges.filter(function (b) { return C.BADGES[b]; }).map(function (b) { return el('span', { class: 'badge', text: I.t(C.BADGES[b]) }); })) : null,
-      el('p', { class: 'cp-foot', text: I.t(C.APP.name) + '   ' + C.APP.repo.replace('https://', '') }),
+      el('p', { class: 'cp-foot', text: I.t(C.APP.name) + ', ' + I.t(C.APP.host) + ', ' + I.t(C.APP.date) }),
+      el('p', { class: 'cp-foot', text: C.APP.presenter + ', ' + I.t(C.APP.center) + '   ' + C.APP.repo.replace('https://', '') }),
       el('div', { class: 'cp-actions' }, [
         el('button', { type: 'button', class: 'btn primary', onclick: function () { window.print(); }, text: I.ui('print') }),
         el('button', { type: 'button', class: 'btn ghost', onclick: function () { P.showCompass = false; render(); }, text: '←' })

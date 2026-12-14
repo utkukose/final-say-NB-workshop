@@ -4,6 +4,8 @@
 
 **Workshop on generative artificial intelligence in administrative processes: use, limits and responsibility**
 
+**In-service Training Program (Training No. 2026-38), Personnel Department, Süleyman Demirel University, Isparta, Türkiye**
+
 *A live session for the projector and the phones: a room of managers maps where generative AI helps and where it harms, tests its own trust in the suggestions of a deterministic generative AI simulator, shares out responsibility in a crisis and watches six months of governance unfold*
 
 ![First version](https://img.shields.io/badge/first%20version-December%202026-566A73)
@@ -18,7 +20,7 @@
 **Prof. Dr. Utku Kose**
 
 Full Professor, Department of Computer Engineering, Süleyman Demirel University, Isparta, Türkiye  
-Founding Director, AI Application and Research Center (YAZEM), Süleyman Demirel University  
+Founding Director, Artificial Intelligence Application and Research Center (AIARC / YAZEM), Süleyman Demirel University  
 Head of the Computer Science Division, Department of Computer Engineering, Süleyman Demirel University  
 Additional affiliations: University of North Dakota (USA), Universidad Panamericana (Mexico City, Mexico), Vel Tech University (Chennai, India)  
 IEEE Senior Member, ACM Professional Member
@@ -35,19 +37,21 @@ IEEE Senior Member, ACM Professional Member
 
 Final Say is a two-hour, in-person workshop for academic and administrative managers. It asks three questions about generative artificial intelligence (AI) in administrative work. What can it contribute to management? Where are its limits and disadvantages? Who is responsible for the result, and how should a unit govern its use?
 
+The workshop was prepared for Training No. 2026-38 of the in-service training program of Süleyman Demirel University, Isparta, Türkiye. Its Turkish title is "Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk Eğitimi" (Training on Artificial Intelligence in Administrative Processes: Use, Limits and Responsibility). The program is run by the university's Personnel Department (Personel Daire Başkanlığı), and this training is intended for academic and administrative staff in managerial positions. The trainer is Prof. Dr. Utku Kose, Founding Director of the university's Artificial Intelligence Application and Research Center (AIARC / YAZEM). The training date is 15 December 2026.
+
 The lecture and the activities run in this application. Participants join with their phones by scanning a QR code, choose their role (academic or administrative manager) and receive a character generated from their pseudonym. The characters take seats in two mixed teams, Burgundy and Black, and each role is split evenly between the teams as people join. Apart from joining, phones are used five times in two hours. Every activity is short and visual, so the time goes to the discussion rather than to reading.
 
 **Management map.** At the start, each participant places eight management tasks on a map of contribution and risk. The projector shows the room's averages and spread. At the end, the same map is filled in again and arrows show how each task moved.
 
-**Kalem's suggestion.** Six short questions with a chart, a table or a sentence. In each question, part of the room sees a confident suggestion from Kalem, which is right in some questions and wrong in others. The result compares those who saw the suggestion with those who did not. The room thus sees the benefit of AI assistance and automation bias in its own data [1, 2, 3, 4].
+**Yazman's suggestion.** Six short questions with a chart, a table or a sentence. In each question, part of the room sees a confident suggestion from Yazman, which is right in some questions and wrong in others. The result compares those who saw the suggestion with those who did not. The room thus sees the benefit of AI assistance and automation bias in its own data [1, 2, 3, 4].
 
-**Whose fault is it?** An event card reports that a letter drafted by Kalem was signed without being checked. It cited a non-existent article and gave a wrong deadline. Participants share 100 responsibility points among the AI tool, the vendor, the IT unit, the staff member, the manager who signed and the institution. The lecture then explains why the share given to the tool has no legal standing [9].
+**Whose fault is it?** An event card reports that a letter drafted by Yazman was signed without being checked. It cited a non-existent article and gave a wrong deadline. Participants share 100 responsibility points among the AI tool, the vendor, the IT unit, the staff member, the manager who signed and the institution. The lecture then explains why the share given to the tool has no legal standing [9].
 
 **Six months later.** Each participant chooses three governance measures for their unit. A deterministic simulation runs each team's choices through six months of events and shows time saved, incidents, staff trust and compliance. No set of three measures gets through the six months without a problem, which leads to the lecture on governance as a package.
 
-Kalem, a deterministic generative AI simulator built for the workshop, appears as a character throughout. It writes on the projector token by token, produces realistic errors and is always sure of itself. Kalem uses no language model and sends no data anywhere.
+Yazman (Turkish for "scribe"), a deterministic generative AI simulator built for the workshop, appears as a character throughout. It writes on the projector token by token, produces realistic errors and is always sure of itself. Yazman uses no language model and sends no data anywhere.
 
-All institutions, people, companies and numbers in the scenarios are fictional. The evidence on productivity and on the limits of AI assistance comes from peer-reviewed studies [1, 2, 3, 4]. The legal references are limited to published and binding texts: two documents of the Turkish Personal Data Protection Authority [5, 6], Turkish Law No. 6698 on personal data [7], the EU Artificial Intelligence Act as an international reference [8] and the Constitution of the Republic of Türkiye [9].
+The scenarios take place at a fictional university, Göller Bölgesi University. All institutions, people, companies and numbers in them are fictional. The evidence on productivity and on the limits of AI assistance comes from peer-reviewed studies [1, 2, 3, 4]. The legal references are limited to published and binding texts: two documents of the Turkish Personal Data Protection Authority [5, 6], Turkish Law No. 6698 on personal data [7], the EU Artificial Intelligence Act as an international reference [8] and the Constitution of the Republic of Türkiye [9].
 
 ## Use in other courses
 
@@ -60,10 +64,10 @@ The screens below come from a rehearsal with 61 synthetic participants. Syntheti
 | | |
 |---|---|
 | ![Joining](screenshots/en/presenter-join.jpg) **Taking a seat.** Each participant chooses a role and receives a character. The characters drop into two mixed teams that split each role evenly. | ![Management map](screenshots/en/presenter-map.jpg) **Management map.** Eight tasks placed by contribution and risk. Grey dots are individual placements; labels mark the room's averages. |
-| ![Meet Kalem](screenshots/en/presenter-kalem-intro.jpg) **Meet Kalem.** The institution's AI tool explains how it writes, token by token, while the panel shows the candidates for the next token. | ![Evidence](screenshots/en/presenter-evidence.jpg) **Evidence.** Speed and quality gains from three studies, and the warning that gains are not the same for every task. |
-| ![Kalem at work](screenshots/en/presenter-kalem-at-work.jpg) **Kalem at work.** Kalem drafts an official letter on the projector, and the reveal explains each risky sentence. | ![Advantages and costs](screenshots/en/presenter-advantages.jpg) **Advantages and costs.** What the unit gains and what it pays, summed up as net gain. |
-| ![A question](screenshots/en/presenter-suggestion.jpg) **Kalem's suggestion.** A short, visual question. Part of the room sees Kalem's suggestion on their phones. | ![A wrong suggestion](screenshots/en/presenter-suggestion-reveal.jpg) **When Kalem is wrong.** The answer, Kalem's confident reason and the accuracy of those who saw the suggestion and those who did not. |
-| ![The room's experiment](screenshots/en/presenter-experiment.jpg) **The room's experiment.** Accuracy when Kalem was right and when it was wrong, with the share that followed the wrong suggestion. | ![Risks](screenshots/en/presenter-risks.jpg) **Disadvantages and risks.** Eight risks for an administrative unit, from hallucination to dependence on a single vendor. |
+| ![Meet Yazman](screenshots/en/presenter-kalem-intro.jpg) **Meet Yazman.** The institution's AI tool explains how it writes, token by token, while the panel shows the candidates for the next token. | ![Evidence](screenshots/en/presenter-evidence.jpg) **Evidence.** Speed and quality gains from three studies, and the warning that gains are not the same for every task. |
+| ![Yazman at work](screenshots/en/presenter-kalem-at-work.jpg) **Yazman at work.** Yazman drafts an official letter on the projector, and the reveal explains each risky sentence. | ![Advantages and costs](screenshots/en/presenter-advantages.jpg) **Advantages and costs.** What the unit gains and what it pays, summed up as net gain. |
+| ![A question](screenshots/en/presenter-suggestion.jpg) **Yazman's suggestion.** A short, visual question. Part of the room sees Yazman's suggestion on their phones. | ![A wrong suggestion](screenshots/en/presenter-suggestion-reveal.jpg) **When Yazman is wrong.** The answer, Yazman's confident reason and the accuracy of those who saw the suggestion and those who did not. |
+| ![The room's experiment](screenshots/en/presenter-experiment.jpg) **The room's experiment.** Accuracy when Yazman was right and when it was wrong, with the share that followed the wrong suggestion. | ![Risks](screenshots/en/presenter-risks.jpg) **Disadvantages and risks.** Eight risks for an administrative unit, from hallucination to dependence on a single vendor. |
 | ![Event card](screenshots/en/presenter-event-card.jpg) **Event card.** The letter went out unchecked, and applicants object to a non-existent article and a wrong deadline. | ![Whose fault is it](screenshots/en/presenter-responsibility.jpg) **Whose fault is it?** The room's average shares of responsibility next to the legal position. |
 | ![Measures](screenshots/en/presenter-measures.jpg) **Choosing measures.** Eight governance measures with the live choices of the two teams. | ![Six months later](screenshots/en/presenter-six-months.jpg) **Six months later.** Each team's measures meet the same six events; the indicators and the overall result follow. |
 | ![The map moved](screenshots/en/presenter-map-shift.jpg) **Two hours later.** Arrows show how the room's view of each task changed during the session. | ![Results](screenshots/en/presenter-results.jpg) **Final podium.** The ranking, the two teams, academic and administrative managers compared, and the profile of the room. |
@@ -71,7 +75,7 @@ The screens below come from a rehearsal with 61 synthetic participants. Syntheti
 | | | | |
 |---|---|---|---|
 | ![Phone map](screenshots/en/phone-map.jpg) | ![Phone suggestion](screenshots/en/phone-suggestion.jpg) | ![Phone measures](screenshots/en/phone-measures.jpg) | ![Phone results](screenshots/en/phone-results.jpg) |
-| Placing tasks on the map | A question with Kalem's suggestion | Choosing three measures | Profile and badges |
+| Placing tasks on the map | A question with Yazman's suggestion | Choosing three measures | Profile and badges |
 
 ## Who the workshop is for
 
@@ -86,8 +90,8 @@ By the end of the workshop, participants are expected to explain how a generativ
 | Section | Activity | Live data on the projector | Minutes |
 |---|---|---|---|
 | Opening | Cover, joining by QR code, management map (first placement) | Characters on two team benches, the room's map with averages and spread | 12 |
-| Use | How generative AI writes, one prompt with five seed values, generative AI across management functions, evidence on speed and quality, Kalem at work, advantages and costs | Token probabilities, five versions of one letter, Kalem's draft and its errors | 28 |
-| Limits | Kalem's suggestion (six questions), the jagged frontier and automation bias, disadvantages and risks, data protection, break | Answers to each question, accuracy with and without the suggestion, standings during the break | 32 |
+| Use | How generative AI writes, one prompt with five seed values, generative AI across management functions, evidence on speed and quality, Yazman at work, advantages and costs | Token probabilities, five versions of one letter, Yazman's draft and its errors | 28 |
+| Limits | Yazman's suggestion (six questions), the jagged frontier and automation bias, disadvantages and risks, data protection, break | Answers to each question, accuracy with and without the suggestion, standings during the break | 32 |
 | Responsibility | Event card and sharing responsibility, the legal frame, six months later, governance as a package | Average responsibility by party, the measures of each team, month-by-month outcomes of both teams | 30 |
 | Closing | Management map (second placement), the manager's checklist, results, thanks | Arrows from the first map to the second, final podium, roles compared, profiles | 18 |
 
@@ -98,16 +102,16 @@ Each participant leaves with a personal *unit AI compass*: their own map of task
 | Activity | Points | Badge |
 |---|---|---|
 | Management map | +5 for placing at least six of the eight tasks | Risk Mapper: both maps completed |
-| Kalem's suggestion | +10 for each correct answer and up to +5 more for speed | Sharp Eye: saw a wrong suggestion and followed none; Full Marks: all six correct |
+| Yazman's suggestion | +10 for each correct answer and up to +5 more for speed | Sharp Eye: saw a wrong suggestion and followed none; Full Marks: all six correct |
 | Sharing responsibility | +5 for taking part and +5 more for giving the AI tool 5 points or fewer | Decision Ownership |
 | Six months later | The overall result (0 to 100) of the participant's own three measures, divided by five | Governance Architect: an overall result of 60 or more |
-| Points in five scored activities in a row (each question of Kalem's suggestion counts as one) | | Unbroken Streak |
+| Points in five scored activities in a row (each question of Yazman's suggestion counts as one) | | Unbroken Streak |
 
-Each participant sees Kalem's suggestion in three of the six questions: two where it is right and one where it is wrong, or the reverse. The assignment is derived from the participant's pseudonymous identifier, so it stays the same after a reconnection.
+Each participant sees Yazman's suggestion in three of the six questions: two where it is right and one where it is wrong, or the reverse. The assignment is derived from the participant's pseudonymous identifier, so it stays the same after a reconnection.
 
-## Kalem: a deterministic generative AI simulator
+## Yazman: a deterministic generative AI simulator
 
-Kalem writes each document from a plan. For every sentence, it chooses among competing *modes*, such as a citation taken from the attached directive or a plausible but invented one. The weight of each mode depends on the prompt. For critical tokens such as dates, numbers and article numbers, it samples from a probability distribution that the temperature reshapes. All draws come from a seeded pseudo-random generator, and the language only affects the final wording. As a result, the Turkish and English versions of a document contain the same errors in the same sentences.
+Yazman writes each document from a plan. For every sentence, it chooses among competing *modes*, such as a citation taken from the attached directive or a plausible but invented one. The weight of each mode depends on the prompt. For critical tokens such as dates, numbers and article numbers, it samples from a probability distribution that the temperature reshapes. All draws come from a seeded pseudo-random generator, and the language only affects the final wording. As a result, the Turkish and English versions of a document contain the same errors in the same sentences.
 
 | Failure mode | More likely when | Less likely when |
 |---|---|---|
@@ -120,7 +124,7 @@ Kalem writes each document from a plan. For every sentence, it chooses among com
 | Prompt injection | The e-mail is summarised without precautions | The prompt marks the e-mail as data and forbids following its instructions (the risk remains) |
 | Overclaiming | Persuasive tone, high temperature | Formal tone, uncertainty instruction |
 
-The five scenarios together allow more than 1.36 million distinct texts in each language. In Kalem at work, the presenter can also show a counterfactual run after the reveal. It uses the same seed value and temperature with every protective instruction added.
+The five scenarios together allow more than 1.36 million distinct texts in each language. In Yazman at work, the presenter can also show a counterfactual run after the reveal. It uses the same seed value and temperature with every protective instruction added.
 
 ## Architecture and privacy
 
@@ -136,8 +140,8 @@ The five scenarios together allow more than 1.36 million distinct texts in each 
 
 ## Running the materials
 
-- **Alone, in the browser:** [solo.html](https://utkukose.github.io/final-say-NB-workshop/solo.html) offers the Kalem lab, a task map and a masking exercise without a server.
-- **Live session:** open `present.html` on the presenter's computer and project it. The top bar shows the room code. Participants scan the QR code or open `join.html` and type the code. The session is run from the keyboard. `→`, `Space` or `PageDown` moves forward, `←` or `PageUp` returns to the previous activity and `Shift + ←` goes back one step. A presentation clicker therefore works as well. `S` completes the streaming at once. In the demonstrations, `T` changes the temperature and `N` changes the seed value. On the task step of Kalem at work, keys `1` to `5` choose the scenario, and after its reveal, `C` opens the counterfactual comparison. `+` adds 15 seconds to the countdown and `M` turns the sound on or off. `Q` shows the join code, `L` switches the language, `F` toggles full screen, `H` lists the keys and `X` resets the room. In offline mode, the presenter clicks the three measures the room chose in Six months later.
+- **Alone, in the browser:** [solo.html](https://utkukose.github.io/final-say-NB-workshop/solo.html) offers the Yazman lab, a task map and a masking exercise without a server.
+- **Live session:** open `present.html` on the presenter's computer and project it. The top bar shows the room code. Participants scan the QR code or open `join.html` and type the code. The session is run from the keyboard. `→`, `Space` or `PageDown` moves forward, `←` or `PageUp` returns to the previous activity and `Shift + ←` goes back one step. A presentation clicker therefore works as well. `S` completes the streaming at once. In the demonstrations, `T` changes the temperature and `N` changes the seed value. On the task step of Yazman at work, keys `1` to `5` choose the scenario, and after its reveal, `C` opens the counterfactual comparison. `+` adds 15 seconds to the countdown and `M` turns the sound on or off. `Q` shows the join code, `L` switches the language, `F` toggles full screen, `H` lists the keys and `X` resets the room. In offline mode, the presenter clicks the three measures the room chose in Six months later.
 - **Server:** `docker compose up -d --build` starts the server on `127.0.0.1:8091`. A reverse proxy publishes it over HTTPS. See [deploy/DEPLOY.md](deploy/DEPLOY.md).
 - **Local test:** `pip install -r server/requirements.txt` and `python -m uvicorn server.app:app --port 8091`, then open `http://localhost:8091/present.html`.
 - **Rehearsal:** `python tools/loadtest.py --base http://localhost:8091 --room <code> --n 60` adds synthetic participants. Synthetic answers must never be presented to an audience as real data.
@@ -179,7 +183,7 @@ This workshop was developed through human-AI collaboration. Human intellectual k
 **Prof. Dr. Utku Kose**
 
 Full Professor, Department of Computer Engineering, Süleyman Demirel University, Isparta, Türkiye  
-Founding Director, AI Application and Research Center (YAZEM), Süleyman Demirel University  
+Founding Director, Artificial Intelligence Application and Research Center (AIARC / YAZEM), Süleyman Demirel University  
 Head of the Computer Science Division, Department of Computer Engineering, Süleyman Demirel University  
 Additional affiliations: University of North Dakota (USA), Universidad Panamericana (Mexico City, Mexico), Vel Tech University (Chennai, India)  
 IEEE Senior Member, ACM Professional Member
@@ -190,4 +194,4 @@ IEEE Senior Member, ACM Professional Member
 
 ## Acknowledgments
 
-This workshop and its application were prepared for an in-service training for academic and administrative managers in December 2026. The author thanks the participants of the training, whose answers and decisions give the workshop its live data.
+This workshop and its application were prepared for Training No. 2026-38 of Süleyman Demirel University, held on 15 December 2026. The training is part of the in-service training program of the university's Personnel Department (Personel Daire Başkanlığı). The author delivers the training together with the university's Artificial Intelligence Application and Research Center (AIARC / YAZEM). The author thanks the Personnel Department for organizing the training and the participants, whose answers and decisions give the workshop its live data.

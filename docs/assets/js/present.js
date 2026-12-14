@@ -19,7 +19,7 @@
     alloc: C.UI.blameTitle, sug: C.UI.sugTitle, gov: C.UI.govTitle, demo: C.UI.demoTitle
   };
   const PHASE_NAMES = {
-    brief: L('Görev', 'Task'), gen: L('Kalem metni yazmakta', 'Kalem writes'), reveal: L('Açıklama', 'Reveal')
+    brief: L('Görev', 'Task'), gen: L('Yazman metni yazmakta', 'Yazman writes'), reveal: L('Açıklama', 'Reveal')
   };
   const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -345,7 +345,7 @@
       ['→  Space  PageDown', L('İleri', 'Forward')], ['←  PageUp', L('Önceki etkinlik', 'Previous activity')],
       ['Shift + ←', L('Bir adım geri', 'One phase back')], ['S', L('Metni hemen tamamla', 'Finish streaming')],
       ['T', L('Sıcaklığı değiştir', 'Change temperature')], ['N', L('Yeni seed değeri', 'New seed value')],
-      ['1–5', L('Senaryo seç (Kalem iş başında, görev adımı)', 'Choose scenario (Kalem at work, task step)')], ['C', L('Karşılaştırma: Talimatlar farklı olsaydı', 'Compare: different instructions')], ['L', L('Dil', 'Language')],
+      ['1–5', L('Senaryo seç (Yazman iş başında, görev adımı)', 'Choose scenario (Yazman at work, task step)')], ['C', L('Karşılaştırma: Talimatlar farklı olsaydı', 'Compare: different instructions')], ['L', L('Dil', 'Language')],
       ['+', L('Süreye 15 saniye ekle', 'Add 15 seconds')], ['M', L('Sesi aç ya da kapat', 'Sound on or off')],
       ['Q', L('Katılım kodu', 'Join code')], ['F', L('Tam ekran', 'Full screen')], ['X', L('Oturumu sıfırla', 'Reset the session')]
     ];
@@ -488,16 +488,29 @@
     host.appendChild(rankRows(((summary && summary.top) || []).slice(0, limit || 10), 1));
   }
 
+  function coverHost() {
+    return el('div', { class: 'cover-host' }, [
+      el('b', { text: I.t(C.APP.org) }), el('span', { class: 'ch-prog', text: I.t(C.APP.programme) }), el('span', { text: I.t(C.APP.date) })
+    ]);
+  }
+  function coverWho(withWeb) {
+    const contact = [el('span', { text: C.APP.email }), el('span', { text: 'ORCID ' + C.APP.orcid })];
+    if (withWeb) contact.push(el('span', { text: C.APP.web }));
+    return el('div', { class: 'cover-who' }, [
+      el('b', { text: C.APP.presenter }), el('span', { class: 'cw-pos', text: I.t(C.APP.position) }),
+      el('span', { class: 'cw-contact' }, contact)
+    ]);
+  }
+
   VIEWS.cover = function () {
     const root = el('section', { class: 'stage cover' });
     root.appendChild(el('div', { class: 'cover-main' }, [
+      coverHost(),
       el('div', { class: 'cover-mark' }, [ui.logo('logo big'), el('span', { class: 'cover-app', text: I.t(C.APP.name) })]),
       el('h1', { class: 'cover-title', text: I.t(C.APP.title) }),
       el('p', { class: 'cover-sub', text: I.t(C.APP.subtitle) }),
       el('p', { class: 'cover-tag', text: I.t(C.APP.tagline) }),
-      el('div', { class: 'cover-who' }, [
-        el('b', { text: C.APP.presenter }), el('span', { text: C.APP.email }), el('span', { text: 'ORCID ' + C.APP.orcid })
-      ])
+      coverWho(false)
     ]));
     root.appendChild(joinCard(false));
     const strip = el('div', { class: 'cover-strip' });
@@ -804,7 +817,7 @@
     };
   };
 
-  /* ---------- Kalem at work: a scenario written by Kalem, then its errors ---------- */
+  /* ---------- Yazman at work: a scenario written by Yazman, then its errors ---------- */
   VIEWS.demo = function (st) {
     const root = el('section', { class: 'stage casestage' });
     const left = el('div', { class: 'case-left' });
@@ -910,7 +923,7 @@
     };
   };
 
-  /* ---------- Kalem's suggestion: six questions and the room's experiment ---------- */
+  /* ---------- Yazman's suggestion: six questions and the room's experiment ---------- */
   function sugStats() {
     const acc = { right: { saw: [0, 0], not: [0, 0] }, wrong: { saw: [0, 0], not: [0, 0] }, follow: [0, 0], base: [0, 0], items: [], any: false };
     C.SUG.forEach(function (Q, i) {
@@ -949,8 +962,8 @@
     const f = pct(a.follow[0], a.follow[1]), b = pct(a.base[0], a.base[1]);
     if (f != null) {
       host.appendChild(el('p', { class: 'sc-line' }, I.lang === 'en'
-        ? ['When Kalem was wrong, the share choosing its wrong answer was ', el('b', { text: X.pc(f) }), ' among those who saw the suggestion and ', el('b', { text: b != null ? X.pc(b) : '–' }), ' among those who did not.']
-        : ['Kalem yanıldığında, önerdiği yanlış yanıtı seçenlerin oranı öneriyi görenlerde ', el('b', { text: X.pc(f) }), ', görmeyenlerde ', el('b', { text: b != null ? X.pc(b) : '–' }), ' oldu.']));
+        ? ['When Yazman was wrong, the share choosing its wrong answer was ', el('b', { text: X.pc(f) }), ' among those who saw the suggestion and ', el('b', { text: b != null ? X.pc(b) : '–' }), ' among those who did not.']
+        : ['Yazman yanıldığında, önerdiği yanlış yanıtı seçenlerin oranı öneriyi görenlerde ', el('b', { text: X.pc(f) }), ', görmeyenlerde ', el('b', { text: b != null ? X.pc(b) : '–' }), ' oldu.']));
     }
   }
   function sugTable(host) {
@@ -1391,9 +1404,10 @@
   VIEWS.end = function () {
     const root = el('section', { class: 'stage endstage' });
     root.appendChild(el('div', { class: 'end-main' }, [
+      coverHost(),
       el('h1', { text: I.ui('thanks') }),
       el('p', { class: 'cover-tag', text: I.t(C.APP.tagline) }),
-      el('div', { class: 'cover-who' }, [el('b', { text: C.APP.presenter }), el('span', { text: C.APP.email }), el('span', { text: 'ORCID ' + C.APP.orcid }), el('span', { text: C.APP.web })])
+      coverWho(true)
     ]));
     root.appendChild(el('div', { class: 'joincard paper' }, [
       X.qrSvg(C.APP.repo, 'qr'),

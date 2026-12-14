@@ -23,7 +23,7 @@ MAP_START = {"tut": (80, 20), "yazi": (74, 34), "rapor": (72, 33), "soru": (70, 
              "eleme": (68, 46), "perf": (56, 50), "butce": (56, 40), "plan": (66, 26)}
 MAP_END = {"tut": (78, 24), "yazi": (66, 58), "rapor": (65, 44), "soru": (58, 62),
            "eleme": (40, 80), "perf": (36, 78), "butce": (52, 54), "plan": (66, 30)}
-# Kalem's suggestion: correct option and the option Kalem suggests for each question.
+# Yazman's suggestion: correct option and the option Yazman suggests for each question.
 SUG_ANS = [1, 1, 1, 2, 1, 0]
 SUG_OPT = [1, 2, 1, 0, 1, 1]
 ACTOR_W = {"tool": 0.06, "vendor": 0.12, "it": 0.10, "staff": 0.22, "manager": 0.32, "inst": 0.18}
@@ -35,7 +35,7 @@ def pick(weights):
 
 
 def exposure():
-    """Three of the six questions show Kalem's suggestion: two right and one wrong, or the reverse."""
+    """Three of the six questions show Yazman's suggestion: two right and one wrong, or the reverse."""
     right = [i for i in range(6) if SUG_ANS[i] == SUG_OPT[i]]
     wrong = [i for i in range(6) if SUG_ANS[i] != SUG_OPT[i]]
     random.shuffle(right)

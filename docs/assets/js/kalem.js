@@ -1,7 +1,7 @@
 /*
- * Kalem: a deterministic generative AI simulator.
+ * Yazman: a deterministic generative AI simulator.
  *
- * Kalem imitates how a large language model writes: every sentence is chosen
+ * Yazman imitates how a large language model writes: every sentence is chosen
  * among competing modes (for example a grounded citation or a plausible but
  * invented one) and every critical token (dates, numbers, article numbers) is
  * sampled from a probability distribution reshaped by the temperature value.
@@ -336,6 +336,6 @@
     TONES: TONES
   };
 
-  root.Kalem = api;
+  root.Yazman = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

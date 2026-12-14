@@ -1,5 +1,5 @@
 /* Game layer shared by the projector and the phones: pawns, medals, timer ring, podium,
-   tug of war, the visuals of Kalem's suggestion questions, the governance simulation and
+   tug of war, the visuals of Yazman's suggestion questions, the governance simulation and
    confetti. */
 (function (root) {
   'use strict';
@@ -240,7 +240,7 @@
     return box;
   }
 
-  /* Who sees Kalem's suggestion: every participant sees it in three of the six questions,
+  /* Who sees Yazman's suggestion: every participant sees it in three of the six questions,
      two where it is right and one where it is wrong, or the other way round. */
   const patternCache = {};
   function sugPattern(pid) {

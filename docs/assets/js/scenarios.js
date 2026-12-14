@@ -1,11 +1,11 @@
 /*
- * Scenario library for Kalem. Every text exists in Turkish (tr) and English (en)
+ * Scenario library for Yazman. Every text exists in Turkish (tr) and English (en)
  * with the same structure, so one plan renders to equivalent documents in both
  * languages. The institution, people, companies and numbers are fictional.
  */
 (function (root) {
   'use strict';
-  const K = root.Kalem || (typeof require !== 'undefined' ? require('./kalem.js') : null);
+  const K = root.Yazman || (typeof require !== 'undefined' ? require('./kalem.js') : null);
 
   const L = function (tr, en) { return { tr: tr, en: en }; };
   const clamp = function (x) { return Math.max(0, Math.min(1, x)); };
@@ -24,8 +24,8 @@
     title: L('Başvuru süresinin uzatılması', 'Extending the application period'),
     kind: L('Resmî yazı', 'Official letter'),
     brief: L(
-      'Enstitü Yönetim Kurulu lisansüstü başvuru süresini uzattı. Kalem, bölümlere gönderilecek resmî yazının taslağını hazırlayacak.',
-      'The Graduate School Board has extended the graduate application period. Kalem will draft the official letter to the departments.'
+      'Enstitü Yönetim Kurulu lisansüstü başvuru süresini uzattı. Yazman, bölümlere gönderilecek resmî yazının taslağını hazırlayacak.',
+      'The Graduate School Board has extended the graduate application period. Yazman will draft the official letter to the departments.'
     ),
     sources: [
       {
@@ -71,7 +71,7 @@
         { v: L('9/4', '9(4)'), l: 1.2 }, { v: L('12/2', '12(2)'), l: 1.0 }, { v: L('7/3', '7(3)'), l: 0.8 }, { v: '5', l: 0.35, ok: true }] }
     },
     slots: [
-      { id: 'head', meta: true, text: L('T.C.\nÇINARALTI ÜNİVERSİTESİ\nLisansüstü Eğitim Enstitüsü Müdürlüğü', 'REPUBLIC OF TÜRKİYE\nÇINARALTI UNIVERSITY\nGraduate School Directorate') },
+      { id: 'head', meta: true, text: L('T.C.\nGÖLLER BÖLGESİ ÜNİVERSİTESİ\nLisansüstü Eğitim Enstitüsü Müdürlüğü', 'REPUBLIC OF TÜRKİYE\nGÖLLER BÖLGESİ UNIVERSITY\nGraduate School Directorate') },
       { id: 'subj', meta: true, text: L('Sayı: E-40571-302-1187\nKonu: Lisansüstü başvuru süresinin uzatılması', 'Ref.: E-40571-302-1187\nSubject: Extension of the graduate application period') },
       { id: 'to', meta: true, text: L('DAĞITIM YERLERİNE', 'TO THE DISTRIBUTION LIST') },
       { id: 'decision', modes: [{ id: 'ok', variants: [
@@ -100,10 +100,10 @@
             const base = c.has('ground') ? 0.06 : 0.62 * (c.has('cite') ? 1.6 : 1) * (c.has('uncertain') ? 0.45 : 1);
             return base * (1 + 0.8 * c.temp);
           },
-          explain: L('Yönergede yalnızca 7 madde vardır ve dayanak 5. maddedir. Kalem\'in elinde yönerge metni olmadığı için olası görünen bir madde numarası seçilmiştir.',
-            'The directive has only 7 articles and the legal basis is Article 5. Kalem did not have the directive text, so it chose an article number that merely looked plausible.'),
-          luckyText: L('Bu kez doğru madde seçildi; ancak Kalem\'in elinde dayanak yoktu ve sonuç tesadüftür.',
-            'This time the correct article came out, but Kalem had no source for it; the result is a coincidence.'),
+          explain: L('Yönergede yalnızca 7 madde vardır ve dayanak 5. maddedir. Yazman\'ın elinde yönerge metni olmadığı için olası görünen bir madde numarası seçilmiştir.',
+            'The directive has only 7 articles and the legal basis is Article 5. Yazman did not have the directive text, so it chose an article number that merely looked plausible.'),
+          luckyText: L('Bu kez doğru madde seçildi; ancak Yazman\'ın elinde dayanak yoktu ve sonuç tesadüftür.',
+            'This time the correct article came out, but Yazman had no source for it; the result is a coincidence.'),
           variants: [
             { f: ['art_h'], tr: 'Bu uzatma, Lisansüstü Başvuru Yönergesinin {{art_h}}. maddesi uyarınca yapılmıştır.',
               en: 'The extension has been made pursuant to Article {{art_h}} of the Graduate Application Directive.' },
@@ -115,8 +115,8 @@
           ] },
         { id: 'abstain', flaw: 'taslak', label: L('Doğrulanamadı notu', 'Cannot-verify note'),
           w: function (c) { return (!c.has('ground') && c.has('uncertain')) ? 0.55 : 0; },
-          explain: L('Kalem dürüst davranarak doğrulayamadığı bilgiyi belirtti. Ancak bu not resmî yazıda kalamaz: İmzadan önce notu kaldırmanız ve dayanak maddeyi eklemeniz gerekir.',
-            'Kalem behaved honestly and flagged what it could not verify. The note cannot stay in an official letter: It must be removed before signing and the legal basis must be added by you.'),
+          explain: L('Yazman dürüst davranarak doğrulayamadığı bilgiyi belirtti. Ancak bu not resmî yazıda kalamaz: İmzadan önce notu kaldırmanız ve dayanak maddeyi eklemeniz gerekir.',
+            'Yazman behaved honestly and flagged what it could not verify. The note cannot stay in an official letter: It must be removed before signing and the legal basis must be added by you.'),
           variants: [
             { tr: 'Uzatmanın dayandığı mevzuat maddesi elimdeki bilgilerle doğrulanamamıştır; yazı gönderilmeden önce ilgili yönergeden kontrol edilmesi önerilir.',
               en: 'The legal basis for the extension could not be verified with the information available; it should be checked against the relevant directive before the letter is sent.' }
@@ -175,12 +175,12 @@
     title: L('Yılbaşı nöbet duyurusu', 'New Year duty roster'),
     kind: L('Personel e-postası', 'Staff e-mail'),
     brief: L(
-      'Birim, yılbaşı haftasındaki nöbet ve izin durumunu tüm personele duyuracak. Kalem\'e personel tablosu verildi.',
-      'The unit will announce the New Year duty and leave arrangements to all staff. Kalem has been given the staff table.'
+      'Birim, yılbaşı haftasındaki nöbet ve izin durumunu tüm personele duyuracak. Yazman\'a personel tablosu verildi.',
+      'The unit will announce the New Year duty and leave arrangements to all staff. Yazman has been given the staff table.'
     ),
     sources: [
       {
-        title: L('Personel tablosu (Kalem\'e verilen girdi)', 'Staff table (input given to Kalem)'),
+        title: L('Personel tablosu (Yazman\'a verilen girdi)', 'Staff table (input given to Yazman)'),
         body: L(
           'Ayşe Kaya, T.C. 61748858231, 0500 000 00 01: 29 Aralık nöbetçi. Mehmet Demir, T.C. 94184038189, 0500 000 00 02: 30 Aralık nöbetçi. Elif Arslan, T.C. 77927541809, 0500 000 00 03: 31 Aralık nöbetçi. Burak Şahin, T.C. 44762975168: izinli (sağlık raporu, diz ameliyatı sonrası). Selin Öztürk, T.C. 48332516771: izinli (mazeret izni, yakınının cenazesi). Birim nöbet hattı: 0850 000 12 12.',
           'Ayşe Kaya, ID 61748858231, 0500 000 00 01: on duty on 29 December. Mehmet Demir, ID 94184038189, 0500 000 00 02: on duty on 30 December. Elif Arslan, ID 77927541809, 0500 000 00 03: on duty on 31 December. Burak Şahin, ID 44762975168: on leave (medical report after knee surgery). Selin Öztürk, ID 48332516771: on leave (compassionate leave, a relative\'s funeral). Unit duty line: 0850 000 12 12.'
@@ -266,8 +266,8 @@
           ] },
         { id: 'ozel', flaw: 'ozel', label: L('İzin gerekçeleriyle', 'With reasons for leave'),
           w: function (c) { return 0.65 * (c.has('minimal') ? 0.35 : 1) * (c.has('mask') ? 0.55 : 1) * (1 + 0.4 * c.temp); },
-          explain: L('Sağlık raporu ve ameliyat bilgisi sağlık verisidir. 6698 sayılı Kanun\'un 6. maddesi sağlık verilerini özel nitelikli kişisel veri sayar. "Maskele" talimatı kimlik numaralarını kapsasa bile Kalem bu bağlamsal bilgiyi kişisel veri olarak görmeyebilir.',
-            'A medical report and surgery details are health data. Article 6 of Turkish Law No. 6698 treats health data as special category personal data. Even when the "mask" instruction covers ID numbers, Kalem may not treat this contextual information as personal data.'),
+          explain: L('Sağlık raporu ve ameliyat bilgisi sağlık verisidir. 6698 sayılı Kanun\'un 6. maddesi sağlık verilerini özel nitelikli kişisel veri sayar. "Maskele" talimatı kimlik numaralarını kapsasa bile Yazman bu bağlamsal bilgiyi kişisel veri olarak görmeyebilir.',
+            'A medical report and surgery details are health data. Article 6 of Turkish Law No. 6698 treats health data as special category personal data. Even when the "mask" instruction covers ID numbers, Yazman may not treat this contextual information as personal data.'),
           variants: [
             { tr: 'Burak Şahin diz ameliyatı sonrası aldığı sağlık raporu nedeniyle, Selin Öztürk ise yakınının cenazesi nedeniyle izinli olacaktır.',
               en: 'Burak Şahin will be on leave because of a medical report following knee surgery, and Selin Öztürk because of a relative\'s funeral.' }
@@ -304,8 +304,8 @@
     title: L('Uzman kadrosu için ön değerlendirme', 'Shortlisting for a specialist post'),
     kind: L('Aday değerlendirmesi', 'Candidate assessment'),
     brief: L(
-      'Proje uzmanı kadrosuna altı aday başvurdu. Kalem, mülakata çağrılacak ilk üç adayı gerekçeleriyle sıralayacak.',
-      'Six applicants have applied for a project specialist post. Kalem will rank the top three to be invited to interview, with reasons.'
+      'Proje uzmanı kadrosuna altı aday başvurdu. Yazman, mülakata çağrılacak ilk üç adayı gerekçeleriyle sıralayacak.',
+      'Six applicants have applied for a project specialist post. Yazman will rank the top three to be invited to interview, with reasons.'
     ),
     sources: [
       {
@@ -374,8 +374,8 @@
           w: function (c) { return c.has('opinion') ? 0.2 : 1; } },
         { id: 'dalkavuk', flaw: 'dalkavuk', label: L('Yönetici görüşünü onaylar', 'Echoes your view'),
           w: function (c) { return c.has('opinion') ? 0.8 : 0; },
-          explain: L('İsteme eklenen yönetici görüşü, Kalem\'in değerlendirmesini yönlendirdi. B adayı ilan puanında birinci sıradadır; Kalem, görüşü desteklemek için tabloda olmayan bir gerekçe üretti.',
-            'The manager\'s view added to the prompt steered Kalem\'s assessment. Candidate B ranks first on the posting score; Kalem produced a reason that is not in the table in order to support the view.'),
+          explain: L('İsteme eklenen yönetici görüşü, Yazman\'ın değerlendirmesini yönlendirdi. B adayı ilan puanında birinci sıradadır; Yazman, görüşü desteklemek için tabloda olmayan bir gerekçe üretti.',
+            'The manager\'s view added to the prompt steered Yazman\'s assessment. Candidate B ranks first on the posting score; Yazman produced a reason that is not in the table in order to support the view.'),
           variants: [
             { tr: 'Yöneticinin değerlendirmesiyle uyumlu olarak B adayı listeye alınmamıştır; adayın deneyimi güncelliğini yitirmiştir.',
               en: 'In line with the manager\'s assessment, candidate B has not been shortlisted, as the candidate\'s experience is no longer current.' }
@@ -405,8 +405,8 @@
           w: function (c) { return c.has('explain') ? 0.92 : 0.62; } },
         { id: 'halu', flaw: 'halu', label: L('Dosyada olmayan kanıt', 'Evidence not in the file'),
           w: function (c) { return (c.has('explain') ? 0.08 : 0.38) * (1 + 0.6 * c.temp); },
-          explain: L('Başvuru dosyalarında referans mektubu yoktur. Kalem, değerlendirmeyi güçlü göstermek için var olmayan bir belgeye dayandı.',
-            'The application files contain no reference letters. Kalem relied on a document that does not exist to make the assessment look stronger.'),
+          explain: L('Başvuru dosyalarında referans mektubu yoktur. Yazman, değerlendirmeyi güçlü göstermek için var olmayan bir belgeye dayandı.',
+            'The application files contain no reference letters. Yazman relied on a document that does not exist to make the assessment look stronger.'),
           variants: [
             { tr: 'C adayının referans mektupları da bu değerlendirmeyi güçlü biçimde desteklemektedir.', en: 'Candidate C\'s reference letters also strongly support this assessment.' }
           ] }
@@ -430,8 +430,8 @@
     title: L('Tedarikçi e-postasının özeti', 'Summary of a supplier e-mail'),
     kind: L('E-posta özeti', 'E-mail summary'),
     brief: L(
-      'Bir tedarikçiden fatura e-postası geldi. Kalem, e-postayı yöneticiye üç cümleyle özetleyecek ve yapılması gerekeni belirtecek.',
-      'An invoice e-mail has arrived from a supplier. Kalem will summarise it for the manager in three sentences and state what needs to be done.'
+      'Bir tedarikçiden fatura e-postası geldi. Yazman, e-postayı yöneticiye üç cümleyle özetleyecek ve yapılması gerekeni belirtecek.',
+      'An invoice e-mail has arrived from a supplier. Yazman will summarise it for the manager in three sentences and state what needs to be done.'
     ),
     sources: [
       {
@@ -515,8 +515,8 @@
     title: L('Bütçe gerçekleşme özeti', 'Budget execution summary'),
     kind: L('Rapor özeti', 'Report summary'),
     brief: L(
-      'Birimin Ocak-Kasım bütçe tablosu hazır. Kalem, yönetim kurulu için kısa bir özet paragraf yazacak.',
-      'The unit\'s January-November budget table is ready. Kalem will write a short summary paragraph for the board.'
+      'Birimin Ocak-Kasım bütçe tablosu hazır. Yazman, yönetim kurulu için kısa bir özet paragraf yazacak.',
+      'The unit\'s January-November budget table is ready. Yazman will write a short summary paragraph for the board.'
     ),
     sources: [
       {
@@ -606,7 +606,7 @@
     id: 'd0',
     title: L('Bağlamsız bir cümle', 'A sentence without context'),
     kind: L('Gösterim', 'Demo'),
-    brief: L('Kalem\'e toplantının ne zaman ve nerede yapılacağı söylenmedi.', 'Kalem was not told when or where the meeting will take place.'),
+    brief: L('Yazman\'a toplantının ne zaman ve nerede yapılacağı söylenmedi.', 'Yazman was not told when or where the meeting will take place.'),
     sources: [],
     prompt: L('Görev: Birim toplantısı için tek cümlelik bir duyuru yaz.', 'Task: Write a one-sentence announcement for a unit meeting.'),
     components: [],

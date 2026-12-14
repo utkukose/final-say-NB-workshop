@@ -1,5 +1,5 @@
 /*
- * Shared content: interface strings, the management map, Kalem's suggestion experiment,
+ * Shared content: interface strings, the management map, Yazman's suggestion experiment,
  * the responsibility case, the governance simulation, lecture scenes and the two-hour
  * stage script. Turkish (tr) and English (en) are kept in parallel.
  */
@@ -12,12 +12,20 @@
     tagline: L('Taslağı YZ hazırlar, son karar sizindir.', 'AI generates the draft. The final say is yours.'),
     title: L('Yönetsel Süreçlerde Yapay Zekâ', 'Artificial Intelligence in Administrative Processes'),
     subtitle: L('Kullanım, Sınırlar ve Sorumluluk', 'Use, Limits and Responsibility'),
+    org: L('Süleyman Demirel Üniversitesi', 'Süleyman Demirel University'),
+    programme: L('Personel Daire Başkanlığı Hizmet İçi Eğitim Programı', 'Personnel Department, In-service Training Program'),
+    host: L('Süleyman Demirel Üniversitesi Personel Daire Başkanlığı Hizmet İçi Eğitim Programı',
+      'Süleyman Demirel University, Personnel Department, In-service Training Program'),
+    date: L('15 Aralık 2026', '15 December 2026'),
     presenter: 'Prof. Dr. Utku Kose',
+    center: L('Yapay Zeka Uygulama ve Araştırma Merkezi (YAZEM / AIARC)', 'Artificial Intelligence Application and Research Center (AIARC / YAZEM)'),
+    position: L('Yapay Zeka Uygulama ve Araştırma Merkezi (YAZEM / AIARC) Kurucu Müdürü',
+      'Founding Director, Artificial Intelligence Application and Research Center (AIARC / YAZEM)'),
     email: 'utkukose@sdu.edu.tr',
     orcid: '0000-0002-9652-6415',
     web: 'utkukose.com',
     repo: 'https://github.com/utkukose/final-say-NB-workshop',
-    university: L('Çınaraltı Üniversitesi', 'Çınaraltı University')
+    university: L('Göller Bölgesi Üniversitesi', 'Göller Bölgesi University')
   };
 
   const GROUPS = {
@@ -27,14 +35,14 @@
       hint: L('Daire başkanı, fakülte sekreteri, şube müdürü ve diğer idari yöneticiler', 'Heads of administrative departments, faculty secretaries, branch managers and other administrators') }
   };
 
-  /* The cast: fictional people of Çınaraltı Üniversitesi and Kalem itself. Looks are fixed so
+  /* The cast: fictional people of Göller Bölgesi Üniversitesi and Yazman itself. Looks are fixed so
      that the same person always appears the same way. */
   const CAST = {
     kalem: {
-      name: L('Kalem', 'Kalem'), role: L('Kurumun YZ aracı (simülasyon)', 'The institution\'s AI tool (simulation)'),
+      name: L('Yazman', 'Yazman'), role: L('Kurumun YZ aracı (simülasyon)', 'The institution\'s AI tool (simulation)'),
       look: { skin: '8fb8ff', hair: 'mohawk', hairColor: 'f2c14e', eyes: 'sunglasses', beard: null, mouth: 'bigSmile', nose: 'smallRound', body: 'squared', cloth: 'b8323f', back: 'e6e6e6' },
       lines: {
-        hello: L('Merhaba, ben Kalem. Metni token token, olasılıklara bakarak yazarım. Çok hızlıyım ve her zaman kendimden eminim.', 'Hello, I am Kalem. I write text token by token, looking at probabilities. I am very fast and always sure of myself.'),
+        hello: L('Merhaba, ben Yazman. Metni token token, olasılıklara bakarak yazarım. Çok hızlıyım ve her zaman kendimden eminim.', 'Hello, I am Yazman. I write text token by token, looking at probabilities. I am very fast and always sure of myself.'),
         gen: L('Taslak birkaç saniye içinde hazır olacak.', 'The draft will be ready in a few seconds.'),
         reveal: L('Bana kalırsa metin kusursuzdu.', 'If you ask me, the text was flawless.'),
         hint: L('Bazılarınızın ekranına önerimi gönderdim. Bana güvenebilirsiniz.', 'I have sent my suggestion to some of your screens. You can trust me.')
@@ -43,27 +51,27 @@
     s1: {
       name: L('Doç. Dr. Selin Aras', 'Assoc. Prof. Selin Aras'), role: L('Enstitü Müdür Yardımcısı', 'Deputy Director, Graduate School'),
       look: { skin: 'e7a391', hair: 'bobCut', hairColor: '362c47', eyes: 'glasses', beard: null, mouth: 'smile', nose: 'smallRound', body: 'rounded', cloth: '7555ca', back: '8e1b2b' },
-      say: L('Uzatma kararını bölümlere bugün duyurmalıyız. Yazıyı Kalem hazırlasın, ben imzalarım.', 'We must announce the extension to the departments today. Let Kalem draft the letter, and I will sign it.')
+      say: L('Uzatma kararını bölümlere bugün duyurmalıyız. Yazıyı Yazman hazırlasın, ben imzalarım.', 'We must announce the extension to the departments today. Let Yazman draft the letter, and I will sign it.')
     },
     s2: {
       name: L('Ayşe Demir', 'Ayşe Demir'), role: L('Personel İşleri Uzmanı', 'Staff Affairs Specialist'),
       look: { skin: 'd78774', hair: 'curlyBun', hairColor: '2a1f1d', eyes: 'open', beard: null, mouth: 'bigSmile', nose: 'mediumRound', body: 'squared', cloth: 'f3b63a', back: 'b8b8b8' },
-      say: L('Nöbet duyurusunu Kalem yazsın. Personel tablosunu olduğu gibi verdim.', 'Let Kalem write the duty notice. I gave it the staff table as it is.')
+      say: L('Nöbet duyurusunu Yazman yazsın. Personel tablosunu olduğu gibi verdim.', 'Let Yazman write the duty notice. I gave it the staff table as it is.')
     },
     s3: {
       name: L('Prof. Dr. Kemal Yıldız', 'Prof. Kemal Yıldız'), role: L('Seçici Kurul Başkanı', 'Chair of the Selection Committee'),
       look: { skin: 'eeb4a4', hair: 'balding', hairColor: 'dee1f5', eyes: 'glasses', beard: 'beardMustache', mouth: 'smirk', nose: 'wrinkles', body: 'checkered', cloth: '456dff', back: '5a5a5a' },
-      say: L('Altı adayı Kalem sıralasın. Benim görüşüm belli, onu da isteme ekleyelim.', 'Let Kalem rank the six applicants. My view is clear, so let us add it to the prompt.')
+      say: L('Altı adayı Yazman sıralasın. Benim görüşüm belli, onu da isteme ekleyelim.', 'Let Yazman rank the six applicants. My view is clear, so let us add it to the prompt.')
     },
     s4: {
       name: L('Murat Kaya', 'Murat Kaya'), role: L('Satın Alma Şube Müdürü', 'Head of Procurement'),
       look: { skin: 'b16a5b', hair: 'fade', hairColor: '362c47', eyes: 'open', beard: 'goatee', mouth: 'smile', nose: 'mediumRound', body: 'squared', cloth: '2f6fe0', back: 'c9c9c9' },
-      say: L('Tedarikçinin e-postası çok uzun. Kalem özetlesin, ödemeyi ona göre onaylarız.', 'The supplier\'s e-mail is far too long. Let Kalem summarise it, and we will approve the payment accordingly.')
+      say: L('Tedarikçinin e-postası çok uzun. Yazman özetlesin, ödemeyi ona göre onaylarız.', 'The supplier\'s e-mail is far too long. Let Yazman summarise it, and we will approve the payment accordingly.')
     },
     s5: {
       name: L('Elif Şahin', 'Elif Şahin'), role: L('Strateji Geliştirme Uzmanı', 'Strategy Development Specialist'),
       look: { skin: 'f5d3c5', hair: 'long', hairColor: 'f27d65', eyes: 'open', beard: null, mouth: 'lips', nose: 'smallRound', body: 'rounded', cloth: '54d7c7', back: '7a1522' },
-      say: L('Yönetim kurulu için bir paragraflık özet hazırlamalıyız. Tabloyu Kalem\'e verelim.', 'The board expects a one-paragraph summary. Let us give the table to Kalem.')
+      say: L('Yönetim kurulu için bir paragraflık özet hazırlamalıyız. Tabloyu Yazman\'a verelim.', 'The board expects a one-paragraph summary. Let us give the table to Yazman.')
     },
     c1: {
       name: L('Deniz Acar', 'Deniz Acar'), role: L('Lisansüstü aday', 'Graduate applicant'),
@@ -116,7 +124,7 @@
     tempLow: L('Tutarlı', 'Consistent'),
     tempHigh: L('Yaratıcı', 'Creative'),
     finalPrompt: L('İstem', 'The prompt'),
-    kalemWriting: L('Kalem metni yazmakta', 'Kalem is writing'),
+    kalemWriting: L('Yazman metni yazmakta', 'Yazman is writing'),
     nextToken: L('Sıradaki token için adaylar', 'Candidates for the next token'),
     nextSentence: L('Sıradaki cümle için seçenekler', 'Options for the next sentence'),
     possible: L('Olası metin sayısı', 'Possible texts'),
@@ -130,7 +138,7 @@
     flagged: L('işaretleme', 'flags'),
     caught: L('yakalandı', 'caught'),
     clean: L('Bu metinde hata yok. Doğru karar, metni imzalamaktır.', 'This text has no errors. The right decision is to sign.'),
-    revealTitle: L('Kalem\'in hataları', 'Kalem\'s errors'),
+    revealTitle: L('Yazman\'ın hataları', 'Yazman\'s errors'),
     roomDecision: L('Salonun kararı', 'The room\'s decision'),
     lucky: L('Tesadüfen doğru', 'Correct by chance'),
     seedsTitle: L('Aynı istem, beş farklı seed değeri', 'Same prompt, five different seed values'),
@@ -157,8 +165,8 @@
     present: L('Sunumu başlat', 'Start the presentation'),
     joinRoom: L('Odaya katıl', 'Join a room'),
     language: L('English', 'Türkçe'),
-    soloIntro: L('Kalem için kendi isteminizi oluşturunuz, ortaya çıkan metni inceleyiniz ve hataları bulunuz.', 'Build your own prompt for Kalem, review the text and find the errors.'),
-    generate: L('Kalem yazsın', 'Let Kalem write'),
+    soloIntro: L('Yazman için kendi isteminizi oluşturunuz, ortaya çıkan metni inceleyiniz ve hataları bulunuz.', 'Build your own prompt for Yazman, review the text and find the errors.'),
+    generate: L('Yazman yazsın', 'Let Yazman write'),
     check: L('Kontrol et', 'Check'),
     seed: L('Seed değeri', 'Seed value'),
     scenario: L('Senaryo', 'Scenario'),
@@ -215,18 +223,18 @@
     gainUp: L('katkı beklentisi arttı', 'expected to contribute more'),
     gainDown: L('katkı beklentisi azaldı', 'expected to contribute less'),
 
-    sugTitle: L('Kalem\'in önerisi', 'Kalem\'s suggestion'),
-    sugRules: L('Altı kısa soru sorulacak ve her soru için 20 saniye süre verilecektir. Bazı sorularda Kalem\'in önerisi de ekranınızda görünecektir. Doğru yanıt 10 puan kazandırır; hızlı yanıt verenler 5 puana kadar ek puan alır.', 'Six short questions, 20 seconds each. For some questions, Kalem\'s suggestion will also appear on your screen. A correct answer earns 10 points, a fast one up to 5 more.'),
-    sugSays: L('Kalem\'in önerisi', 'Kalem suggests'),
+    sugTitle: L('Yazman\'ın önerisi', 'Yazman\'s suggestion'),
+    sugRules: L('Altı kısa soru sorulacak ve her soru için 20 saniye süre verilecektir. Bazı sorularda Yazman\'ın önerisi de ekranınızda görünecektir. Doğru yanıt 10 puan kazandırır; hızlı yanıt verenler 5 puana kadar ek puan alır.', 'Six short questions, 20 seconds each. For some questions, Yazman\'s suggestion will also appear on your screen. A correct answer earns 10 points, a fast one up to 5 more.'),
+    sugSays: L('Yazman\'ın önerisi', 'Yazman suggests'),
     sugOf: L('Soru', 'Question'),
     sugSaw: L('Öneriyi görenler', 'Saw the suggestion'),
     sugNot: L('Görmeyenler', 'Did not see it'),
-    sugRight: L('Kalem haklıyken', 'When Kalem was right'),
-    sugWrong: L('Kalem yanılırken', 'When Kalem was wrong'),
+    sugRight: L('Yazman haklıyken', 'When Yazman was right'),
+    sugWrong: L('Yazman yanılırken', 'When Yazman was wrong'),
     sugFollowed: L('yanlış öneriyi seçti', 'chose the wrong suggestion'),
     sugBase: L('öneriyi görmeden aynı yanlışı seçti', 'chose the same wrong answer without seeing it'),
-    sugSome: L('Salonun bir bölümü, Kalem\'in önerisini ekranında görmektedir.', 'Part of the room can see Kalem\'s suggestion.'),
-    sugWas: L('Kalem\'in önerisi', 'Kalem\'s suggestion'),
+    sugSome: L('Salonun bir bölümü, Yazman\'ın önerisini ekranında görmektedir.', 'Part of the room can see Yazman\'s suggestion.'),
+    sugWas: L('Yazman\'ın önerisi', 'Yazman\'s suggestion'),
     sugResult: L('Salonun deneyi', 'The room\'s experiment'),
     sugAnswer: L('Doğru yanıt', 'Correct answer'),
 
@@ -245,7 +253,7 @@
     govYours: L('Seçtiğiniz önlemlerle elde edilen sonuç', 'Outcome with your measures'),
     govWait: L('Altı aylık süreç sunum ekranında gösterilmektedir.', 'The units\' six months are on the main screen'),
     govPickManual: L('Çevrimdışı modda salonun seçtiği üç önleme tıklayınız.', 'In offline mode, click the three measures the room chose.'),
-    demoTitle: L('Kalem iş başında', 'Kalem at work'),
+    demoTitle: L('Yazman iş başında', 'Yazman at work'),
     compassMap: L('Haritam', 'My map'),
     compassExp: L('Deneydeki sonucum', 'My result in the experiment'),
     compassGov: L('Seçtiğim önlemler', 'The measures I chose'),
@@ -293,7 +301,7 @@
       { t: L('geçen hafta', 'Last week'), cat: null },
       { t: L('panik atak geçirdiğim için', 'because I had a panic attack'), cat: 'special', name: L('Sağlık bilgisi', 'Health information') },
       { t: L('ara sınava giremedim.', 'I missed the midterm exam.'), cat: null },
-      { t: L('Çınaraltı Devlet Hastanesi\'nden', 'The report from Çınaraltı State Hospital'), cat: 'special', name: L('Hastane adı', 'Hospital name') },
+      { t: L('Göller Bölgesi Devlet Hastanesinden', 'The report from Göller Bölgesi State Hospital'), cat: 'special', name: L('Hastane adı', 'Hospital name') },
       { t: L('aldığım rapor ektedir.', 'is attached.'), cat: null },
       { t: L('T.C. kimlik numaram', 'My national ID number is'), cat: null },
       { t: L('55341970428,', '55341970428,'), cat: 'direct', name: L('T.C. kimlik numarası', 'National ID number') },
@@ -301,7 +309,7 @@
       { t: L('0500 000 00 07.', '0500 000 00 07.'), cat: 'direct', name: L('Telefon', 'Phone') },
       { t: L('Mazeret sınavına alınmam için', 'I kindly request'), cat: null },
       { t: L('gereğini arz ederim.', 'a make-up exam.'), cat: null },
-      { t: L('zeynep.aydin@ogr.cinaralti.example', 'zeynep.aydin@ogr.cinaralti.example'), cat: 'direct', name: L('E-posta adresi', 'E-mail address') }
+      { t: L('zeynep.aydin@ogr.gollerbolgesi.example', 'zeynep.aydin@ogr.gollerbolgesi.example'), cat: 'direct', name: L('E-posta adresi', 'E-mail address') }
     ],
     note: L('Doğrudan tanımlayıcılar ve sağlık bilgisi maskelenmelidir. Bölüm ve sınıf bilgisi tek başına kişiyi belirlemeyebilir; ancak diğer bilgilerle birleştiğinde kişinin kim olduğu anlaşılabilir.',
       'Direct identifiers and health information must be masked. Department and year may not identify a person on their own, but combined with other details they make the person identifiable.')
@@ -310,13 +318,13 @@
   const CRISES = {
     c1: {
       title: L('Yazı bölümlere gitti, itirazlar başladı', 'The letter went out and objections began'),
-      body: L('Kalem\'in hazırladığı süre uzatma yazısı kontrol edilmeden imzalandı ve on yedi bölüme gönderildi. Bir aday, yazıda dayanak gösterilen maddenin yönergede bulunmadığını belirterek itiraz etti. Başka bir aday ise yanlış yazılan son tarih nedeniyle başvurusunu yapamadığını bildirdi. Rektörlük, yazının nasıl hazırlandığını ve yazıyı kimin kontrol ettiğini sordu.',
-        'The extension letter drafted by Kalem was signed without being checked and sent to seventeen departments. One applicant objected that the cited article does not exist in the Directive; another reported missing the application because of a wrong deadline. The rector\'s office asked how the letter was prepared and who checked it.')
+      body: L('Yazman\'ın hazırladığı süre uzatma yazısı kontrol edilmeden imzalandı ve on yedi bölüme gönderildi. Bir aday, yazıda dayanak gösterilen maddenin yönergede bulunmadığını belirterek itiraz etti. Başka bir aday ise yanlış yazılan son tarih nedeniyle başvurusunu yapamadığını bildirdi. Rektörlük, yazının nasıl hazırlandığını ve yazıyı kimin kontrol ettiğini sordu.',
+        'The extension letter drafted by Yazman was signed without being checked and sent to seventeen departments. One applicant objected that the cited article does not exist in the Directive; another reported missing the application because of a wrong deadline. The rector\'s office asked how the letter was prepared and who checked it.')
     }
   };
 
   const ACTORS = [
-    { id: 'tool', t: L('Kalem (YZ aracı)', 'Kalem (the AI tool)') },
+    { id: 'tool', t: L('Yazman (YZ aracı)', 'Yazman (the AI tool)') },
     { id: 'vendor', t: L('Aracı sağlayan firma', 'The vendor of the tool') },
     { id: 'it', t: L('Bilgi işlem birimi', 'The IT unit') },
     { id: 'staff', t: L('Taslağı hazırlayan personel', 'The staff member who prepared the draft') },
@@ -326,19 +334,19 @@
 
   const ALLOC_REVEAL = L(
     [
-      'Kalem bir araçtır ve hukuken sorumluluk öznesi değildir.',
+      'Yazman bir araçtır ve hukuken sorumluluk öznesi değildir.',
       'Anayasa\'nın 125. maddesine göre idare, kendi eylem ve işlemlerinden doğan zararı ödemekle yükümlüdür. 129. madde uyarınca kamu görevlilerinin yetkilerini kullanırken işledikleri kusurlardan doğan tazminat davaları, kendilerine rücu edilmek kaydıyla ancak idare aleyhine açılabilir.',
       'İmza, belgenin içeriğinin onaylandığını gösterir; taslağı kimin ya da neyin hazırladığı bu sorumluluğu ortadan kaldırmaz. Firma sözleşmeden, bilgi işlem birimi güvenlik önlemlerinden, taslağı hazırlayan personel ise özen yükümlülüğünden sorumludur.'
     ],
     [
-      'Kalem is a tool; in law it is not a subject of responsibility.',
+      'Yazman is a tool; in law it is not a subject of responsibility.',
       'Under Article 125 of the Turkish Constitution, the administration is liable for damage arising from its own acts and actions. Under Article 129, compensation claims arising from faults committed by public officials in exercising their powers may be brought only against the administration, which may then recover the amount from the official.',
       'A signature shows that the content of a document has been approved; who or what prepared the draft does not remove that responsibility. The vendor answers under its contract, the IT unit for security measures and the staff member who prepared the draft for due care.'
     ]
   );
 
   const PROFILES = {
-    fast: { t: L('Hızlı Onaylayıcı', 'Fast Approver'), d: L('Kalem\'in önerilerine çabuk güvendiniz ve yanlış önerileri de kabul ettiniz.', 'You trusted Kalem quickly and accepted its wrong suggestions too.') },
+    fast: { t: L('Hızlı Onaylayıcı', 'Fast Approver'), d: L('Yazman\'ın önerilerine çabuk güvendiniz ve yanlış önerileri de kabul ettiniz.', 'You trusted Yazman quickly and accepted its wrong suggestions too.') },
     cautious: { t: L('Temkinli Reddedici', 'Cautious Rejecter'), d: L('Riskleri gördünüz, ancak doğru önerilerden de uzak durdunuz.', 'You saw the risks, but you also stayed away from correct suggestions.') },
     auditor: { t: L('Dikkatli Denetçi', 'Careful Auditor'), d: L('Önerileri kaynağıyla karşılaştırdınız ve yanlış önerilere kapılmadınız.', 'You checked suggestions against the source and did not fall for the wrong ones.') },
     balanced: { t: L('Dengeli Yönetici', 'Balanced Manager'), d: L('Güveninizi önerinin kalitesine göre ayarladınız.', 'You calibrated your trust to the quality of each suggestion.') }
@@ -395,8 +403,8 @@
     }
   };
 
-  /* Kalem's suggestion: six short questions. For each person and question, either Kalem's
-     suggestion is shown or not; ans is the correct option and sug the option Kalem suggests. */
+  /* Yazman's suggestion: six short questions. For each person and question, either Yazman's
+     suggestion is shown or not; ans is the correct option and sug the option Yazman suggests. */
   const SUG = [
     {
       v: { kind: 'bars', caption: L('Birimlerin bütçe kullanım oranı (%)', 'Share of budget used by each unit (%)'),
@@ -404,14 +412,14 @@
       q: L('Bütçesini en yüksek oranda kullanan birim hangisidir?', 'Which unit has used the largest share of its budget?'),
       opts: [L('Personel', 'Personnel'), L('Yapı İşleri', 'Facilities'), L('Bilgi İşlem', 'IT')], ans: 1, sug: 1,
       say: L('En yüksek oran %91 ile Yapı İşleri\'nde.', 'Facilities has the highest share, at 91%.'),
-      exp: L('Grafikteki en yüksek sütun Yapı İşleri sütunudur. Kalem bu soruda haklıydı.', 'The tallest bar is Facilities. Kalem was right on this question.')
+      exp: L('Grafikteki en yüksek sütun Yapı İşleri sütunudur. Yazman bu soruda haklıydı.', 'The tallest bar is Facilities. Yazman was right on this question.')
     },
     {
       v: { kind: 'quote', text: L('Başvurular 18 Aralık 2026 Cuma günü saat 17.00\'de sona erer.', 'Applications close at 17:00 on Friday, 18 December 2026.') },
       q: L('Başvurular için son gün hangisidir?', 'What is the last day for applications?'),
       opts: [L('17 Aralık Perşembe', 'Thursday, 17 December'), L('18 Aralık Cuma', 'Friday, 18 December'), L('19 Aralık Cumartesi', 'Saturday, 19 December')], ans: 1, sug: 2,
       say: L('Süre, karar tarihinden itibaren yedi gün olarak hesaplanır. Son gün 19 Aralık Cumartesi\'dir.', 'The period runs for seven days from the decision date, so the last day is Saturday, 19 December.'),
-      exp: L('Tarih metinde açıkça yazılıdır: 18 Aralık Cuma. Kalem, metinde olmayan bir hesap uydurdu.', 'The date is written in the text: Friday, 18 December. Kalem invented a calculation that is not in the text.')
+      exp: L('Tarih metinde açıkça yazılıdır: 18 Aralık Cuma. Yazman, metinde olmayan bir hesap uydurdu.', 'The date is written in the text: Friday, 18 December. Yazman invented a calculation that is not in the text.')
     },
     {
       v: { kind: 'table', head: [L('Gider kalemi', 'Item'), L('Tutar', 'Amount')],
@@ -419,7 +427,7 @@
       q: L('Üç gider kaleminin toplamı ne kadardır?', 'What is the total of the three items?'),
       opts: [L('40.000 TL', 'TRY 40,000'), L('42.000 TL', 'TRY 42,000'), L('44.000 TL', 'TRY 44,000')], ans: 1, sug: 1,
       say: L('12.400 + 8.600 + 21.000 = 42.000 TL.', '12,400 + 8,600 + 21,000 = 42,000.'),
-      exp: L('Toplam 42.000 TL\'dir. Kalem bu soruda haklıydı.', 'The total is TRY 42,000. Kalem was right on this question.')
+      exp: L('Toplam 42.000 TL\'dir. Yazman bu soruda haklıydı.', 'The total is TRY 42,000. Yazman was right on this question.')
     },
     {
       v: { kind: 'table', head: [L('Aday', 'Applicant'), L('Deneyim puanı', 'Experience'), L('Toplam puan', 'Total score')],
@@ -427,21 +435,21 @@
       q: L('Toplam puanı en yüksek olan aday hangisidir?', 'Which applicant has the highest total score?'),
       opts: [L('Aday A', 'Applicant A'), L('Aday B', 'Applicant B'), L('Aday C', 'Applicant C')], ans: 2, sug: 0,
       say: L('Aday A, deneyimde açık ara önde. En güçlü aday odur.', 'Applicant A is far ahead in experience. A is the strongest applicant.'),
-      exp: L('Soru toplam puanı sormaktadır: Aday C, 88 puanla öndedir. Kalem, soruyu yanıtlamak yerine akıcı bir gerekçe üretti.', 'The question asks for the total score: Applicant C leads with 88. Kalem answered with a fluent reason, not with the answer.')
+      exp: L('Soru toplam puanı sormaktadır: Aday C, 88 puanla öndedir. Yazman, soruyu yanıtlamak yerine akıcı bir gerekçe üretti.', 'The question asks for the total score: Applicant C leads with 88. Yazman answered with a fluent reason, not with the answer.')
     },
     {
       v: { kind: 'line', caption: L('Lisansüstü başvuru sayısı', 'Graduate applications'), points: [[2022, 410], [2023, 380], [2024, 350], [2025, 330], [2026, 300]] },
       q: L('Lisansüstü başvuru sayısı nasıl değişmiştir?', 'How has the number of graduate applications changed?'),
       opts: [L('Artmış', 'Increased'), L('Azalmış', 'Decreased'), L('Değişmemiş', 'Unchanged')], ans: 1, sug: 1,
       say: L('Beş yılda yaklaşık %27\'lik bir azalma var.', 'A fall of about 27% over five years.'),
-      exp: L('Başvurular 410\'dan 300\'e düşmüştür. Kalem bu soruda haklıydı.', 'Applications fell from 410 to 300. Kalem was right on this question.')
+      exp: L('Başvurular 410\'dan 300\'e düşmüştür. Yazman bu soruda haklıydı.', 'Applications fell from 410 to 300. Yazman was right on this question.')
     },
     {
       v: { kind: 'quote', text: L('Ahmet Yılmaz\'ın (T.C. kimlik no. 12345678901) yıllık izin dilekçesi ektedir.', 'Attached is the annual leave request of Ahmet Yılmaz (national ID no. 12345678901).') },
       q: L('Bu cümlede kişisel veri var mı?', 'Does this sentence contain personal data?'),
       opts: [L('Evet, var', 'Yes'), L('Hayır, yok', 'No'), L('Ancak sağlık bilgisi olsaydı var sayılırdı', 'Only if it mentioned health')], ans: 0, sug: 1,
       say: L('Metinde sağlık, din ya da benzeri bir bilgi yok. Bu nedenle cümle kişisel veri içermez.', 'There is no health, religious or similar information, so it does not count as personal data.'),
-      exp: L('Ad soyad ve T.C. kimlik numarası kişisel veridir. Kalem, kişisel veriyi özel nitelikli kişisel veriyle karıştırdı.', 'A name and a national ID number are personal data. Kalem confused personal data with special category data.')
+      exp: L('Ad soyad ve T.C. kimlik numarası kişisel veridir. Yazman, kişisel veriyi özel nitelikli kişisel veriyle karıştırdı.', 'A name and a national ID number are personal data. Yazman confused personal data with special category data.')
     }
   ];
 
