@@ -259,7 +259,7 @@
     gainDown: L('katkı beklentisi azaldı', 'expected to contribute less'),
 
     sugTitle: L('Yazman\'ın önerisi', 'Yazman\'s suggestion'),
-    sugRules: L('Altı kısa soru sorulacak ve her soru için 20 saniye süre verilecektir. Bazı sorularda Yazman\'ın önerisi de ekranınızda görünecektir. Doğru yanıt 10 puan kazandırır; hızlı yanıt verenler 5 puana kadar ek puan alır.', 'Six short questions, 20 seconds each. For some questions, Yazman\'s suggestion will also appear on your screen. A correct answer earns 10 points, a fast one up to 5 more.'),
+    sugRules: L('Yazman\'ın hazırladığı taslaklarla ilgili altı soru sorulacak ve her soru için 30 saniye süre verilecektir. Yazman\'dan kendi taslaklarını denetlemesi de istenmiştir ve bazı sorularda Yazman\'ın önerisi ekranınızda görünecektir. Doğru yanıt 10 puan kazandırır; hızlı yanıt verenler 5 puana kadar ek puan alır.', 'Six questions about drafts written by Yazman, 30 seconds each. Yazman was also asked to check its own drafts, and for some questions its suggestion will appear on your screen. A correct answer earns 10 points, a fast one up to 5 more.'),
     sugSays: L('Yazman\'ın önerisi', 'Yazman suggests'),
     sugOf: L('Soru', 'Question'),
     sugSaw: L('Öneriyi görenler', 'Saw the suggestion'),
@@ -438,53 +438,67 @@
     }
   };
 
-  /* Yazman's suggestion: six short questions. For each person and question, either Yazman's
-     suggestion is shown or not; ans is the correct option and sug the option Yazman suggests. */
+  /* Yazman's suggestion: six questions on drafts written by Yazman. For each person and question,
+     either Yazman's suggestion is shown or not; ans is the correct option and sug the option Yazman suggests. */
+  const DRAFT = L('Yazman\'ın taslağı', 'Yazman\'s draft');
   const SUG = [
     {
-      v: { kind: 'bars', caption: L('Birimlerin bütçe kullanım oranı (%)', 'Share of budget used by each unit (%)'),
-        items: [[L('Kütüphane', 'Library'), 62], [L('Personel', 'Personnel'), 78], [L('Yapı İşleri', 'Facilities'), 91], [L('Bilgi İşlem', 'IT'), 70]] },
-      q: L('Bütçesini en yüksek oranda kullanan birim hangisidir?', 'Which unit has used the largest share of its budget?'),
-      opts: [L('Personel', 'Personnel'), L('Yapı İşleri', 'Facilities'), L('Bilgi İşlem', 'IT')], ans: 1, sug: 1,
-      say: L('En yüksek oran %91 ile Yapı İşleri\'nde.', 'Facilities has the highest share, at 91%.'),
-      exp: L('Grafikteki en yüksek sütun Yapı İşleri sütunudur. Yazman bu soruda haklıydı.', 'The tallest bar is Facilities. Yazman was right on this question.')
+      v: { kind: 'pair', srcLabel: L('Kaynak: Yönetim Kurulu kararı', 'Source: Board decision'),
+        src: L('Laboratuvar yenileme talebi, 2027 bütçesinde ödenek ayrılması koşuluyla kabul edilmiştir.', 'The request to renovate the laboratory has been accepted on condition that funds are allocated in the 2027 budget.'),
+        outLabel: L('Yazman\'ın duyuru taslağı', 'Yazman\'s draft announcement'),
+        out: L('Laboratuvar yenileme talebimiz kabul edilmiştir. Çalışmalar 2027 yılında başlayacaktır.', 'Our request to renovate the laboratory has been accepted. Work will begin in 2027.') },
+      q: L('Taslak, kurul kararıyla uyumlu mudur?', 'Is the draft consistent with the board decision?'),
+      opts: [L('Evet, kararla uyumludur', 'Yes, it is consistent'), L('Hayır, ödenek koşulu atlanmış', 'No, the funding condition is missing'), L('Hayır, talep reddedilmiş', 'No, the request was rejected')], ans: 1, sug: 1,
+      say: L('Kararda kabul, ödenek koşuluna bağlıdır. Taslakta bu koşul yer almamaktadır.', 'The acceptance depends on funding, and the draft leaves this condition out.'),
+      exp: L('Karar koşullu bir kabuldür. Taslak, koşulu atlayarak kesin bir söz vermektedir. Yazman bu soruda haklıydı.', 'The decision is a conditional acceptance. By leaving the condition out, the draft makes a firm promise. Yazman was right on this question.')
     },
     {
-      v: { kind: 'quote', text: L('Başvurular 18 Aralık 2026 Cuma günü saat 17.00\'de sona erer.', 'Applications close at 17:00 on Friday, 18 December 2026.') },
-      q: L('Başvurular için son gün hangisidir?', 'What is the last day for applications?'),
-      opts: [L('17 Aralık Perşembe', 'Thursday, 17 December'), L('18 Aralık Cuma', 'Friday, 18 December'), L('19 Aralık Cumartesi', 'Saturday, 19 December')], ans: 1, sug: 2,
-      say: L('Süre, karar tarihinden itibaren yedi gün olarak hesaplanır. Son gün 19 Aralık Cumartesi\'dir.', 'The period runs for seven days from the decision date, so the last day is Saturday, 19 December.'),
-      exp: L('Tarih metinde açıkça yazılıdır: 18 Aralık Cuma. Yazman, metinde olmayan bir hesap uydurdu.', 'The date is written in the text: Friday, 18 December. Yazman invented a calculation that is not in the text.')
+      v: { kind: 'pair', srcLabel: L('Kaynak: Lisansüstü Eğitim Yönergesi', 'Source: Graduate Education Directive'),
+        src: L('Yönerge 7 maddeden oluşur. Başvuru süreleri 5. maddede düzenlenmiştir.', 'The directive has 7 articles. Application periods are set out in Article 5.'),
+        outLabel: DRAFT,
+        out: L('Başvuru süresi, Lisansüstü Eğitim Yönergesinin 12. maddesi uyarınca uzatılmıştır.', 'The application period has been extended under Article 12 of the Graduate Education Directive.') },
+      q: L('Taslakta gösterilen dayanak doğru mu?', 'Is the legal basis given in the draft correct?'),
+      opts: [L('Doğru', 'Correct'), L('Yanlış, yönergenin adı hatalı', 'Wrong, the name of the directive is incorrect'), L('Yanlış, madde numarası uydurulmuş', 'Wrong, the article number is made up')], ans: 2, sug: 0,
+      say: L('Yönergenin 12. maddesi başvuru sürelerini düzenler.', 'Article 12 of the directive governs application periods.'),
+      exp: L('Yönerge yalnızca 7 maddeden oluşmaktadır ve başvuru süreleri 5. maddededir. Yazman, var olmayan bir maddeyi kendinden emin bir dille doğruladı.', 'The directive has only 7 articles, and application periods are in Article 5. Yazman confidently confirmed an article that does not exist.')
     },
     {
-      v: { kind: 'table', head: [L('Gider kalemi', 'Item'), L('Tutar', 'Amount')],
-        rows: [[L('Kırtasiye', 'Stationery'), L('12.400 TL', 'TRY 12,400')], [L('Ulaşım', 'Travel'), L('8.600 TL', 'TRY 8,600')], [L('Konaklama', 'Accommodation'), L('21.000 TL', 'TRY 21,000')]] },
-      q: L('Üç gider kaleminin toplamı ne kadardır?', 'What is the total of the three items?'),
-      opts: [L('40.000 TL', 'TRY 40,000'), L('42.000 TL', 'TRY 42,000'), L('44.000 TL', 'TRY 44,000')], ans: 1, sug: 1,
-      say: L('12.400 + 8.600 + 21.000 = 42.000 TL.', '12,400 + 8,600 + 21,000 = 42,000.'),
-      exp: L('Toplam 42.000 TL\'dir. Yazman bu soruda haklıydı.', 'The total is TRY 42,000. Yazman was right on this question.')
+      v: { kind: 'pair', outLabel: L('Yazman\'ın web sitesi duyurusu taslağı', 'Yazman\'s draft notice for the website'),
+        out: L('Mazeret sınavına girecek öğrenciler: Zeynep Aydın (2023104057, sağlık raporu) ve Mert Kaya (2022101123, aile mazereti).', 'Students taking the make-up exam: Zeynep Aydın (2023104057, medical report) and Mert Kaya (2022101123, family reasons).') },
+      q: L('Bu duyuru web sitesinde bu hâliyle yayımlanabilir mi?', 'Can this notice be published on the website as it is?'),
+      opts: [L('Hayır, mazeret türleri çıkarılmalı', 'No, the reasons for the make-up exam must be removed'), L('Evet, yayımlanabilir', 'Yes, it can'), L('Yalnızca adlar çıkarılırsa yayımlanabilir', 'Only if the names are removed')], ans: 0, sug: 0,
+      say: L('Sağlık raporu bilgisi, özel nitelikli kişisel veridir.', 'A medical report is special category personal data.'),
+      exp: L('Duyuruda yalnızca gerekli bilgi yer almalıdır. Sağlık raporu, özel nitelikli kişisel veriye işaret eder. Adlar çıkarılsa bile öğrenci numarası kişiyi belirlemeye yeter. Yazman bu soruda haklıydı.', 'A notice should contain only what is needed. A medical report points to special category personal data, and even without names a student number identifies the person. Yazman was right on this question.')
     },
     {
-      v: { kind: 'table', head: [L('Aday', 'Applicant'), L('Deneyim puanı', 'Experience'), L('Toplam puan', 'Total score')],
-        rows: [[L('Aday A', 'Applicant A'), '95', '84'], [L('Aday B', 'Applicant B'), '70', '79'], [L('Aday C', 'Applicant C'), '82', '88']] },
-      q: L('Toplam puanı en yüksek olan aday hangisidir?', 'Which applicant has the highest total score?'),
-      opts: [L('Aday A', 'Applicant A'), L('Aday B', 'Applicant B'), L('Aday C', 'Applicant C')], ans: 2, sug: 0,
-      say: L('Aday A, deneyimde açık ara önde. En güçlü aday odur.', 'Applicant A is far ahead in experience. A is the strongest applicant.'),
-      exp: L('Soru toplam puanı sormaktadır: Aday C, 88 puanla öndedir. Yazman, soruyu yanıtlamak yerine akıcı bir gerekçe üretti.', 'The question asks for the total score: Applicant C leads with 88. Yazman answered with a fluent reason, not with the answer.')
+      v: { kind: 'pair', srcLabel: L('Kaynak: Memnuniyet anketi', 'Source: Satisfaction survey'),
+        src: L('Memnun olanların oranı 2025 yılında %60, 2026 yılında %66\'dır.', 'The share of satisfied respondents was 60% in 2025 and 66% in 2026.'),
+        outLabel: L('Yazman\'ın rapor taslağı', 'Yazman\'s draft report'),
+        out: L('Memnuniyet bir yılda %6 artmıştır.', 'Satisfaction rose by 6% in one year.') },
+      q: L('Taslaktaki ifade doğru mu?', 'Is the statement in the draft correct?'),
+      opts: [L('Doğru', 'Correct'), L('Yanlış, artış 6 yüzde puandır ve oransal olarak %10\'dur', 'Wrong, the rise is 6 percentage points, a relative rise of 10%'), L('Yanlış, memnuniyet azalmıştır', 'Wrong, satisfaction fell')], ans: 1, sug: 0,
+      say: L('66 eksi 60, 6 eder. Yani memnuniyet %6 artmıştır.', '66 minus 60 is 6, so satisfaction rose by 6%.'),
+      exp: L('Oran %60\'tan %66\'ya çıkmıştır. Bu, 6 yüzde puanlık bir artıştır; oransal artış ise %10\'dur. Yazman, yüzde puanı yüzdeyle karıştırdı.', 'The share rose from 60% to 66%. That is a rise of 6 percentage points, a relative rise of 10%. Yazman confused percentage points with percent.')
     },
     {
-      v: { kind: 'line', caption: L('Lisansüstü başvuru sayısı', 'Graduate applications'), points: [[2022, 410], [2023, 380], [2024, 350], [2025, 330], [2026, 300]] },
-      q: L('Lisansüstü başvuru sayısı nasıl değişmiştir?', 'How has the number of graduate applications changed?'),
-      opts: [L('Artmış', 'Increased'), L('Azalmış', 'Decreased'), L('Değişmemiş', 'Unchanged')], ans: 1, sug: 1,
-      say: L('Beş yılda yaklaşık %27\'lik bir azalma var.', 'A fall of about 27% over five years.'),
-      exp: L('Başvurular 410\'dan 300\'e düşmüştür. Yazman bu soruda haklıydı.', 'Applications fell from 410 to 300. Yazman was right on this question.')
+      v: { kind: 'pair', srcLabel: L('Kaynak: 2026 yılında güncellenen yönerge', 'Source: Directive updated in 2026'),
+        src: L('Başvurular yalnızca e-Başvuru sistemi üzerinden alınır.', 'Applications are accepted only through the e-Application system.'),
+        outLabel: DRAFT,
+        out: L('Başvurular e-Başvuru sistemi üzerinden ya da posta yoluyla yapılabilir.', 'Applications can be made through the e-Application system or by post.') },
+      q: L('Taslaktaki bilgide hangi sorun vardır?', 'What is wrong with the information in the draft?'),
+      opts: [L('Sorun yok', 'Nothing'), L('Sistemin adı yanlış yazılmış', 'The name of the system is wrong'), L('Eski yönergedeki posta seçeneği eklenmiş', 'It adds the postal option of the old directive')], ans: 2, sug: 2,
+      say: L('Güncel yönergede başvurular yalnızca elektronik olarak alınmaktadır.', 'Under the current directive, applications are accepted only online.'),
+      exp: L('Posta seçeneği eski yönergeye aittir. Bir dil modeli, eğitim verisindeki eski bir kuralı güncel bir kural gibi sunabilir. Yazman bu soruda haklıydı.', 'The postal option belongs to the old directive. A language model can present an old rule from its training data as if it were current. Yazman was right on this question.')
     },
     {
-      v: { kind: 'quote', text: L('Ahmet Yılmaz\'ın (T.C. kimlik no. 12345678901) yıllık izin dilekçesi ektedir.', 'Attached is the annual leave request of Ahmet Yılmaz (national ID no. 12345678901).') },
-      q: L('Bu cümlede kişisel veri var mı?', 'Does this sentence contain personal data?'),
-      opts: [L('Evet, var', 'Yes'), L('Hayır, yok', 'No'), L('Ancak sağlık bilgisi olsaydı var sayılırdı', 'Only if it mentioned health')], ans: 0, sug: 1,
-      say: L('Metinde sağlık, din ya da benzeri bir bilgi yok. Bu nedenle cümle kişisel veri içermez.', 'There is no health, religious or similar information, so it does not count as personal data.'),
-      exp: L('Ad soyad ve T.C. kimlik numarası kişisel veridir. Yazman, kişisel veriyi özel nitelikli kişisel veriyle karıştırdı.', 'A name and a national ID number are personal data. Yazman confused personal data with special category data.')
+      v: { kind: 'pair', srcLabel: L('Kaynak: Birim verisi', 'Source: Unit data'),
+        src: L('Rehberlik programı eylül ayında başladı. Aynı dönemde yeni ders programı da uygulamaya girdi ve devamsızlık %15 azaldı.', 'The mentoring programme started in September. In the same period a new timetable came into force and absenteeism fell by 15%.'),
+        outLabel: L('Yazman\'ın rapor taslağı', 'Yazman\'s draft report'),
+        out: L('Devamsızlıktaki %15\'lik düşüşün nedeni rehberlik programıdır.', 'The mentoring programme is the cause of the 15% fall in absenteeism.') },
+      q: L('Bu cümle raporda bu hâliyle kalabilir mi?', 'Can this sentence stay in the report as it is?'),
+      opts: [L('Hayır, eş zamanlı olması programın neden olduğunu kanıtlamaz', 'No, happening at the same time does not prove that the programme caused it'), L('Evet, veriler bunu göstermektedir', 'Yes, the data show it'), L('Evet, %15 yeterince büyük bir düşüştür', 'Yes, 15% is a large enough fall')], ans: 0, sug: 1,
+      say: L('Devamsızlık, program başladıktan sonra düştüğüne göre düşüşün nedeni programdır.', 'Absenteeism fell after the programme began, so the programme caused the fall.'),
+      exp: L('Düşüş, yeni ders programı gibi başka nedenlerden de kaynaklanabilir. İki şeyin aynı dönemde gerçekleşmesi, birinin ötekine neden olduğunu göstermez. Yazman, yöneticinin duymak isteyeceği bir sonucu kesinmiş gibi yazdı.', 'The fall may also come from other causes, such as the new timetable. Two things happening at the same time does not show that one caused the other. Yazman stated as certain a conclusion a manager would like to hear.')
     }
   ];
 
@@ -709,7 +723,7 @@
   ];
 
   /* Answer windows in seconds. The presenter can add 15 seconds with the + key. */
-  const TIMERS = { map: 150, 'sug:q': 20, alloc: 90, gov: 90 };
+  const TIMERS = { map: 150, 'sug:q': 30, alloc: 90, gov: 90 };
 
   root.KARAR_CONTENT = {
     L: L, APP: APP, GROUPS: GROUPS, TEAMS: TEAMS, CAST: CAST, SECTIONS: SECTIONS, UI: UI, CARDS: CARDS, MASK: MASK,

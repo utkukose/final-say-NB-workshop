@@ -24,8 +24,8 @@ MAP_START = {"tut": (80, 20), "yazi": (74, 34), "rapor": (72, 33), "soru": (70, 
 MAP_END = {"tut": (78, 24), "yazi": (66, 58), "rapor": (65, 44), "soru": (58, 62),
            "eleme": (40, 80), "perf": (36, 78), "butce": (52, 54), "plan": (66, 30)}
 # Yazman's suggestion: correct option and the option Yazman suggests for each question.
-SUG_ANS = [1, 1, 1, 2, 1, 0]
-SUG_OPT = [1, 2, 1, 0, 1, 1]
+SUG_ANS = [1, 2, 0, 1, 2, 0]
+SUG_OPT = [1, 0, 0, 0, 2, 1]
 ACTOR_W = {"tool": 0.06, "vendor": 0.12, "it": 0.10, "staff": 0.22, "manager": 0.32, "inst": 0.18}
 GOV_W = {"arac": 0.35, "veri": 0.45, "onay": 0.55, "egitim": 0.5, "pilot": 0.35, "olcum": 0.2, "seffaf": 0.2, "kanal": 0.2}
 

@@ -197,7 +197,7 @@
     return box;
   }
 
-  /* Visuals of the suggestion questions, drawn on paper: bars, a line, a table or a quotation. */
+  /* Visuals of the suggestion questions, drawn on paper: bars, a line, a table, a quotation, or a source with Yazman's draft. */
   function sugVisual(v, cls) {
     const box = el('figure', { class: 'viz paper ' + (cls || '') });
     if (v.caption) box.appendChild(el('figcaption', { text: I.t(v.caption) }));
@@ -236,6 +236,9 @@
       box.appendChild(tb);
     } else if (v.kind === 'quote') {
       box.appendChild(el('blockquote', { class: 'viz-quote', text: I.t(v.text) }));
+    } else if (v.kind === 'pair') {
+      if (v.src) box.appendChild(el('div', { class: 'viz-part' }, [el('span', { class: 'viz-k', text: I.t(v.srcLabel) }), el('p', { class: 'viz-src', text: I.t(v.src) })]));
+      box.appendChild(el('div', { class: 'viz-part draft' }, [el('span', { class: 'viz-k', text: I.t(v.outLabel) }), el('p', { class: 'viz-out', text: I.t(v.out) })]));
     }
     return box;
   }

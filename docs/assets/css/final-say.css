@@ -86,7 +86,7 @@ p { margin: 0 0 0.7em; line-height: 1.45; }
 /* =================================================================== */
 /* presenter                                                           */
 /* =================================================================== */
-body.presenter { font-size: clamp(13px, 1.12vw, 28px); overflow: hidden; }
+body.presenter { font-size: clamp(11px, min(1.12vw, 1.99vh), 28px); overflow: hidden; }
 body.presenter #app { height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
 
 .bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.2em; padding: 0.55em 1.2em; border-bottom: 1px solid rgba(255, 255, 255, 0.14); background: var(--wine); color: #fff; }
@@ -106,7 +106,7 @@ body.presenter #app { height: 100vh; display: grid; grid-template-rows: auto 1fr
 .st-count { color: #fff; font-weight: 700; }
 .st-room { color: #fff; font-weight: 700; }
 
-.stage-host { position: relative; overflow: hidden; padding: 1.4em 2em 0.8em; }
+.stage-host { position: relative; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-gutter: stable; padding: 1.4em 2em 0.8em; }
 .stage { height: 100%; }
 
 .prog { display: flex; gap: 0.5em; padding: 0.45em 1.2em 0.6em; border-top: 1px solid var(--felt-line); }
@@ -144,7 +144,7 @@ body.presenter #app { height: 100vh; display: grid; grid-template-rows: auto 1fr
 .jc-off { font-weight: 700; }
 
 /* cover */
-.cover { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3em; padding: 0 1em; }
+.cover { display: grid; grid-template-columns: 1fr auto; grid-template-rows: minmax(0, 1fr) auto; align-items: center; gap: 0.6em 3em; padding: 0 1em; }
 .cover-mark { display: flex; align-items: center; gap: 0.6em; color: var(--brass); margin-bottom: 1.6em; }
 .cover-mark .logo { width: 5.6em; height: 2.3em; }
 .cover-app { font-weight: 800; font-size: 1.6em; color: var(--chalk); }
@@ -831,7 +831,8 @@ svg.pawn { display: block; flex: none; }
 
 /* cover: pawns of the people already seated */
 .cover { position: relative; }
-.cover-strip { position: absolute; left: 1em; right: 1em; bottom: 0.6em; display: flex; align-items: center; gap: 1em; }
+.cover-strip { grid-column: 1 / -1; display: flex; align-items: center; gap: 1em; min-width: 0; padding-bottom: 0.4em; }
+.cover-strip:empty { display: none; }
 .cs-pawns { display: flex; gap: 5px; flex-wrap: nowrap; overflow: hidden; }
 .cs-pawns svg.pawn { width: 2.3em; height: 2.3em; }
 .cs-n { color: var(--chalk-2); white-space: nowrap; font-weight: 700; }
@@ -951,6 +952,13 @@ svg.pawn { display: block; flex: none; }
 .viz.small { padding: 0.7em 0.8em; }
 .viz.small .viz-quote { font-size: 1.05em; }
 .viz.small .viz-table { font-size: 0.92em; }
+.viz-part { margin: 0 0 0.75em; padding-left: 0.8em; border-left: 4px solid var(--paper-edge); }
+.viz-part:last-child { margin-bottom: 0; }
+.viz-part.draft { border-left-color: var(--brass); }
+.viz-k { display: block; font-size: 0.72em; font-weight: 700; color: var(--ink-soft); margin-bottom: 0.2em; }
+.viz-part.draft .viz-k { color: var(--brass); }
+.viz-src, .viz-out { margin: 0; font-family: var(--serif); font-size: 1.22em; line-height: 1.45; color: var(--ink-text); }
+.viz.small .viz-src, .viz.small .viz-out { font-size: 1em; }
 
 .sugstage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.6em; align-items: start; }
 .sug-left h1 { font-size: 2.05em; max-width: 22em; }
@@ -994,7 +1002,7 @@ svg.pawn { display: block; flex: none; }
 .sugtable td { padding: 0.5em; border-bottom: 1px solid var(--felt-line); }
 .sugtable tr.wrong td:nth-child(2) { color: var(--lose); font-weight: 700; }
 .sugtable tr.right td:nth-child(2) { color: var(--win); font-weight: 700; }
-.sugstage.ph-intro, .sugstage.ph-sum { display: block; }
+.sugstage.ph-intro, .sugstage.ph-sum { display: flow-root; }
 .sug-intro { max-width: 50em; margin: 5vh auto 0; }
 .sug-intro h1 { font-size: 3.2em; }
 .sug-intro .lead { font-size: 1.35em; color: var(--chalk); }
