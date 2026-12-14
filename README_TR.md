@@ -4,7 +4,7 @@
 
 **Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk atölyesi**
 
-*Projeksiyon ve telefonlarla oynanan canlı bir masa oyunu: Yöneticilerden oluşan salon sıradaki token için tahminde bulunur, istemi birlikte kurar, deterministik bir üretken YZ simülatörünün yazdığı belgelerde hata arar ve kararlarının sonuçlarını izler*
+*Projeksiyon ve telefonlarla yürütülen canlı bir oturum: Yöneticilerden oluşan salon, üretken YZ'nin nerede katkı sağladığını ve nerede zarar verebileceğini haritalar, deterministik bir üretken YZ simülatörünün önerilerine duyduğu güveni kendi verisiyle sınar, bir krizde sorumluluğu paylaştırır ve altı aylık yönetişim sürecini izler*
 
 ![İlk sürüm](https://img.shields.io/badge/ilk%20s%C3%BCr%C3%BCm-Aral%C4%B1k%202026-566A73)
 ![Biçim](https://img.shields.io/badge/bi%C3%A7im-2%20saatlik%20canl%C4%B1%20at%C3%B6lye-1F5F8B)
@@ -33,15 +33,21 @@ IEEE Senior Member, ACM Professional Member
 
 ## Atölye hakkında
 
-Son Karar, akademik ve idari yöneticiler için hazırlanmış iki saatlik, yüz yüze bir atölyedir. Atölye, üretken yapay zekânın (YZ) yönetsel işlerdeki yeri hakkında üç soruyu ele almaktadır: YZ nerede kullanılabilir? Sınırları nerededir? Sonucun sorumluluğu kimdedir?
+Son Karar, akademik ve idari yöneticiler için hazırlanmış iki saatlik, yüz yüze bir atölyedir. Atölye, üretken yapay zekânın (YZ) yönetsel işlerdeki yeri hakkında üç soruyu ele almaktadır: Üretken YZ yönetime ne katkı sağlar? Sınırları ve dezavantajları nelerdir? Sonucun sorumluluğu kimdedir ve bir birim bu kullanımı nasıl yönetmelidir?
 
-Atölyenin tamamı bu uygulama üzerinden yürür ve bir komisyon masasında oynanan masa oyunu gibi ilerler. Katılımcılar, telefonlarıyla QR kodu okutarak oturuma katılır, rollerini (akademik ya da idari yönetici) seçer ve kendi karakterini alır. Karakter, takma addan üretilir; ten rengi, saç biçimi ve rengi, gözlük ve sakal bakımından geniş bir çeşitlilik sunar ve aralarında sıra dışı, soyut karakterler de bulunur. Karakterler iki karma takıma, Mor ve Sarı takımlara oturur. Her rol, katılım sırasında iki takıma dengeli olarak dağıtılır. Böylece salonun bileşimi ne olursa olsun rekabet adil kalır. Katılımcılar oturum boyunca Kalem'in Çarkı'nda sıradaki token için tahminde bulunur, yönetsel işleri risk düzeyine göre sınıflandırır, bir istemin talimatlarını oylar ve YZ'nin yazdığı belgelerde şüpheli cümleleri işaretler. Her belge için de imza, düzeltme, ret ve uzman görüşü seçeneklerinden biriyle kararlarını verir. Vakaları ve krizleri üniversitenin kurgusal çalışanları getirir. Kalem de hızlı ve her zaman kendinden emin bir karakter olarak sahneye çıkar.
+Konu anlatımı ve etkinlikler bu uygulama üzerinden yürütülür. Katılımcılar telefonlarıyla QR kodu okutarak oturuma katılır, rollerini (akademik ya da idari yönetici) seçer ve takma adlarından üretilen bir karakter alır. Karakterler, Kırmızı ve Beyaz adlı iki karma takıma yerleşir. Her rol, katılım sırasında iki takıma dengeli olarak dağıtılır. Katılım dışında telefonlar iki saat içinde yalnızca beş kez kullanılır. Her etkinlik kısa ve görseldir; böylece zaman okumaya değil, tartışmaya ayrılır.
 
-Her yanıt adımında bir geri sayım bulunur. Puan, sıra ve seri bilgisi her etkinlikten sonra telefonlarda rozetlerle birlikte görünür. Puanlı etkinliklerin ardından kürsü, en çok yükselenler ve iki takım arasındaki halat çekmeyle bir ara skor gelir. Gecikmeli kriz bir olay kartı olarak masaya düşer. Oturum, hızlı bir final turu ("Efsane mi, gerçek mi?") ve final kürsüsüyle sona erer. Projeksiyonda kısa ses efektleri çalınmaktadır. Eğitmen sesi dilediğinde kapatabilir.
+**Yönetim haritası.** Oturumun başında her katılımcı sekiz yönetim işini katkı ve risk eksenli bir haritaya yerleştirir. Projeksiyon, salonun ortalamalarını ve dağılımını gösterir. Oturumun sonunda aynı harita yeniden doldurulur ve her işin nereye kaydığı oklarla görünür.
 
-Belgeleri, atölye için geliştirilen deterministik üretken YZ simülatörü **Kalem** yazmaktadır. Kalem bir dil modeli kullanmaz ve hiçbir veriyi dışarıya göndermez. Simülatör, bir dil modelinin metni token token üretme biçimini taklit eder ve istem buna elverişli olduğunda gerçekçi hatalar üretir. Aynı istem, sıcaklık ve seed değeri her zaman aynı metni verir. Bu nedenle salondaki her telefon, projeksiyondaki belgenin birebir aynısını üretir.
+**Kalem'in önerisi.** Bir grafik, tablo ya da cümle içeren altı kısa soru sorulur. Her soruda salonun bir bölümü Kalem'in kendinden emin önerisini görür. Öneri bazı sorularda doğru, bazılarında yanlıştır. Sonuç ekranı, öneriyi görenlerle görmeyenleri karşılaştırır. Böylece salon, YZ desteğinin yararını ve otomasyon yanlılığını kendi verisinde görür [1, 2, 3, 4].
 
-Senaryolardaki kurum, kişi, firma ve numaraların tamamı kurgusaldır. Hukuki dayanaklar yalnızca yayımlanmış ve bağlayıcı metinlerle sınırlıdır: 6698 sayılı Kişisel Verilerin Korunması Kanunu [3], Kişisel Verileri Koruma Kurumunun yayımladığı iki belge [1, 2], Türkiye Cumhuriyeti Anayasası [5] ve uluslararası bir başvuru metni olarak AB Yapay Zekâ Yasası [4].
+**Hata kimin?** Bir olay kartı, Kalem'in hazırladığı bir yazının kontrol edilmeden imzalandığını bildirir. Yazıda var olmayan bir madde ve yanlış bir son tarih bulunmaktadır. Katılımcılar 100 sorumluluk puanını YZ aracı, firma, bilgi işlem birimi, personel, imzalayan yönetici ve kurum arasında paylaştırır. Ardından konu anlatımında, YZ aracına verilen payın hukukta neden karşılığı olmadığı açıklanır [9].
+
+**Altı ay sonra.** Her katılımcı, birimi için üç yönetişim önlemi seçer. Deterministik bir simülasyon, her takımın seçimlerini altı aylık olaylardan geçirir ve kazanılan zamanı, olayları, personel güvenini ve mevzuat uyumunu gösterir. Üç önlemle hiçbir birim altı ayı sorunsuz tamamlayamaz. Bu sonuç, yönetişimin bir paket olduğunu anlatan bölüme geçişi sağlar.
+
+Atölye için geliştirilen deterministik üretken YZ simülatörü **Kalem**, oturum boyunca bir karakter olarak sahnededir. Kalem metni projeksiyonda token token yazar, gerçekçi hatalar üretir ve her zaman kendinden emindir. Kalem bir dil modeli kullanmaz ve hiçbir veriyi dışarıya göndermez.
+
+Senaryolardaki kurum, kişi, firma ve numaraların tamamı kurgusaldır. Verimlilik ve YZ desteğinin sınırlarıyla ilgili kanıtlar hakemli çalışmalardan alınmıştır [1, 2, 3, 4]. Hukuki dayanaklar yalnızca yayımlanmış ve bağlayıcı metinlerle sınırlıdır: Kişisel Verileri Koruma Kurumunun yayımladığı iki belge [5, 6], 6698 sayılı Kişisel Verilerin Korunması Kanunu [7], uluslararası bir başvuru metni olarak AB Yapay Zekâ Yasası [8] ve Türkiye Cumhuriyeti Anayasası [9].
 
 ## Başka derslerde ve eğitimlerde kullanım
 
@@ -49,22 +55,23 @@ Uygulama ve içeriği, kaynak gösterilerek her düzeyde, her derste ve hizmet i
 
 ## Ekranlardan örnekler
 
-Aşağıdaki ekranlar, 60 sentetik katılımcıyla yapılan bir provadan alınmıştır. Sentetik yanıtlar yalnızca prova ve test için kullanılmaktadır.
+Aşağıdaki ekranlar, 61 sentetik katılımcıyla yapılan bir provadan alınmıştır. Sentetik yanıtlar yalnızca prova ve test amacıyla kullanılır.
 
 | | |
 |---|---|
-| ![Katılım](screenshots/tr/presenter-join.jpg) **Masaya oturma.** Her katılımcı rolünü seçer ve kendi karakterini alır. Karakterler, her rolü dengeli olarak paylaşan iki karma takıma düşer. | ![Kalem'in Çarkı](screenshots/tr/presenter-wheel.jpg) **Kalem'in Çarkı.** Salon sıradaki token için tahminde bulunur. Dilimler, turun sıcaklığında Kalem'in olasılıklarıdır ve kararı çark verir. |
-| ![Kalem ile tanışma](screenshots/tr/presenter-kalem-intro.jpg) **Kalem ile tanışma.** İlk anlatım sahnesi, kurumun hızlı ve her zaman kendinden emin YZ aracı Kalem'i tanıtır. | ![Vaka gelir](screenshots/tr/presenter-case-brief.jpg) **Vaka gelir.** Her vakayı kurgusal bir çalışan getirir. Burada enstitü müdür yardımcısı yazıyı Kalem'e hazırlatmak ister. |
-| ![Görev haritası](screenshots/tr/presenter-task-map.jpg) **Görev haritası.** On iki yönetsel iş risk düzeyine göre sınıflandırılır. Açıklama ekranında kaynaklara dayalı risk bölgeleri ve salonun görüş ayrılığına düştüğü işler yer alır. | ![Ara skor](screenshots/tr/presenter-standings.jpg) **Ara skor.** Puanlı etkinliklerin ardından kürsü, en çok yükselenler ve iki takım arasında halat çekme gelir. |
-| ![İstem oylaması](screenshots/tr/presenter-prompt-vote.jpg) **İstemin kurulması.** Salon, geri sayım bitmeden talimatları, üslubu ve sıcaklığı oylar. | ![Kalem yazar](screenshots/tr/presenter-kalem-writing.jpg) **Kalem yazar.** Token'lar sayfaya akar, yandaki panel sıradaki token için adayları ve olasılıklarını gösterir. |
-| ![Hata avı](screenshots/tr/presenter-error-hunt.jpg) **Hata avı.** Telefonlardan gelen her işaretleme projeksiyondaki cümleyi renklendirir. Salon kendi kırmızı kalemini görür. | ![Açıklama](screenshots/tr/presenter-reveal.jpg) **Açıklama.** Hatalar açıklanır, yakalama oranları gruplara göre karşılaştırılır ve salonun kararı belgeye mühür olarak basılır. |
-| ![Maskeleme](screenshots/tr/presenter-masking.jpg) **Göndermeden önce maskeleme.** Açıklama ekranı, doğrudan tanımlayıcıların ve özel nitelikli kişisel verilerin ne oranda maskelendiğini gösterir. | ![Olay kartı](screenshots/tr/presenter-event-card.jpg) **Olay kartı.** Masada bir kriz kartı açılır. Hangi krizin geleceği, salonun hatalı bir belgeyi imzalayıp imzalamadığına bağlıdır. |
-| ![Final turu](screenshots/tr/presenter-final-round.jpg) **Final turu.** Geri sayımla gelen "Efsane mi, gerçek mi?" ifadeleri, mühür, açıklama ve en hızlı doğru yanıt. | ![Sonuçlar](screenshots/tr/presenter-results.jpg) **Final kürsüsü.** Son sıralama, halat çekme, akademik ve idari yöneticilerin karşılaştırması ve salonun profili oturumu kapatır. |
+| ![Katılım](screenshots/tr/presenter-join.jpg) **Masaya oturma.** Her katılımcı rolünü seçer ve bir karakter alır. Karakterler, her rolü dengeli dağıtan iki karma takıma oturur. | ![Yönetim haritası](screenshots/tr/presenter-map.jpg) **Yönetim haritası.** Sekiz iş, katkı ve riske göre yerleştirilir. Gri noktalar tek tek yerleştirmeleri, etiketler salonun ortalamalarını gösterir. |
+| ![Kalem ile tanışma](screenshots/tr/presenter-kalem-intro.jpg) **Kalem ile tanışma.** Kurumun YZ aracı metni token token nasıl yazdığını anlatır; panel sıradaki token için adayları gösterir. | ![Kanıtlar](screenshots/tr/presenter-evidence.jpg) **Kanıtlar.** Üç çalışmadan hız ve kalite kazanımları ile kazancın her işte aynı olmadığı uyarısı. |
+| ![Kalem iş başında](screenshots/tr/presenter-kalem-at-work.jpg) **Kalem iş başında.** Kalem projeksiyonda resmî bir yazı taslağı hazırlar ve açıklama adımında riskli her cümle açıklanır. | ![Avantajlar ve bedeller](screenshots/tr/presenter-advantages.jpg) **Avantajlar ve bedeller.** Birimin kazandıkları ve ödedikleri, net kazanç formülüyle özetlenir. |
+| ![Bir soru](screenshots/tr/presenter-suggestion.jpg) **Kalem'in önerisi.** Kısa ve görsel bir soru. Salonun bir bölümü Kalem'in önerisini telefonunda görür. | ![Yanlış bir öneri](screenshots/tr/presenter-suggestion-reveal.jpg) **Kalem yanıldığında.** Doğru yanıt, Kalem'in kendinden emin gerekçesi ve öneriyi görenlerle görmeyenlerin doğru yanıt oranları. |
+| ![Salonun deneyi](screenshots/tr/presenter-experiment.jpg) **Salonun deneyi.** Kalem haklıyken ve yanılırken doğru yanıt oranları ile yanlış öneriye uyanların payı. | ![Riskler](screenshots/tr/presenter-risks.jpg) **Dezavantajlar ve riskler.** Halüsinasyondan tek bir firmaya bağımlılığa kadar bir yönetim birimi için sekiz risk. |
+| ![Olay kartı](screenshots/tr/presenter-event-card.jpg) **Olay kartı.** Yazı kontrol edilmeden gönderilmiştir. Adaylar, var olmayan bir maddeye ve yanlış son tarihe itiraz eder. | ![Hata kimin](screenshots/tr/presenter-responsibility.jpg) **Hata kimin?** Salonun ortalama sorumluluk payları ve hukuki durum yan yana. |
+| ![Önlemler](screenshots/tr/presenter-measures.jpg) **Önlem seçimi.** Sekiz yönetişim önlemi ve iki takımın canlı seçimleri. | ![Altı ay sonra](screenshots/tr/presenter-six-months.jpg) **Altı ay sonra.** Her takımın önlemleri aynı altı olayla karşılaşır; göstergeler ve genel sonuç ardından gelir. |
+| ![Harita kaydı](screenshots/tr/presenter-map-shift.jpg) **İki saat sonra.** Oklar, salonun her işe bakışının oturum boyunca nasıl değiştiğini gösterir. | ![Sonuçlar](screenshots/tr/presenter-results.jpg) **Final kürsüsü.** Sıralama, iki takım, akademik ve idari yöneticilerin karşılaştırması ve salonun profili. |
 
 | | | | |
 |---|---|---|---|
-| ![Telefonda tahmin](screenshots/tr/phone-wheel-bet.jpg) | ![Telefonda puan](screenshots/tr/phone-points.jpg) | ![Telefonda hata avı](screenshots/tr/phone-error-hunt.jpg) | ![Telefonda sonuç](screenshots/tr/phone-results.jpg) |
-| Sıradaki token için tahmin | Puan, sıra ve seri | Hata avı | Profil ve rozetler |
+| ![Telefonda harita](screenshots/tr/phone-map.jpg) | ![Telefonda öneri](screenshots/tr/phone-suggestion.jpg) | ![Telefonda önlemler](screenshots/tr/phone-measures.jpg) | ![Telefonda sonuç](screenshots/tr/phone-results.jpg) |
+| Haritaya iş yerleştirme | Kalem'in önerisiyle bir soru | Üç önlemin seçimi | Profil ve rozetler |
 
 ## Atölye kimler için
 
@@ -72,33 +79,31 @@ Atölye, akademik yöneticiler (dekan, enstitü ve yüksekokul müdürleri, böl
 
 ## Öğrenme çıktıları
 
-Atölyenin sonunda katılımcıların, üretken YZ modelinin metni nasıl ürettiğini ve akıcı bir metnin neden yine de yanlış olabileceğini açıklaması beklenmektedir. Katılımcılar, YZ'nin taslak hazırlayabileceği işleri, yalnızca insan kararını destekleyebileceği işleri ve hiç kullanılmaması gereken işleri ayırt edebilmelidir. Katılımcılar ayrıca YZ'nin yazdığı bir belgede halüsinasyonu, önyargıyı, kişisel veri ifşasını, dalkavukluğu ve istem enjeksiyonunu tanıyabilmelidir. Son olarak katılımcılar, imzalanan bir belgenin sorumluluğunun neden insanlarda ve kurumda kaldığını açıklayabilmelidir.
+Atölyenin sonunda katılımcıların, üretken YZ modelinin metni nasıl ürettiğini ve akıcı bir metnin neden yine de yanlış olabileceğini açıklaması beklenmektedir. Katılımcılar, yönetsel işleri üretken YZ'nin katkısına ve taşıdığı riske göre konumlandırabilmeli ve bu konumu gerekçelendirebilmelidir. Katılımcılar ayrıca kendi kararlarında otomasyon yanlılığını ve YZ desteğinin pürüzlü sınırını tanıyabilmelidir. Son olarak katılımcılar, sorumluluğun neden insanlarda ve kurumda kaldığını açıklayabilmeli, kazanç ile riski dengeleyen yönetişim önlemlerini seçebilmelidir.
 
 ## Oturumun akışı
 
 | Bölüm | Etkinlik | Projeksiyondaki canlı veri | Dakika |
 |---|---|---|---|
-| Açılış | Kapak, QR kodla katılım, üç anket, güven termometresi | Masanın iki tarafındaki karakterler, gruplara göre anket çubukları, güven histogramı | 12 |
-| Kullanım | Üretken YZ nasıl yazar, Kalem'in Çarkı (üç tur), nerede işe yarar, görev haritası, ara skor, risk temelli bakış | Token olasılıkları, çarkın dilimleri ve salonun tahminleri, görev dağılımı, kürsü | 28 |
-| Sınırlar | Beş sınır, Vaka 1 (resmî yazı), ara skor, beş seed değeri, ara, kişisel verilerin korunması, maskeleme, Vaka 2 (tedarikçi e-postası), ara skor | İstem oyları, hata ısı haritası, kararlar, yakalama ve maskeleme oranları, kürsü ve yükselenler | 54 |
-| Sorumluluk | Olay kartı (gecikmeli kriz), sorumluluğun paylaşımı, imzadan önce altı soru | Kriz anketi, taraflara göre ortalama sorumluluk puanı | 15 |
-| Kapanış | Final turu "Efsane mi, gerçek mi?", güven termometresinin tekrarı, sonuçlar, teşekkür | Yanıtlar ve en hızlı doğru yanıtlar, eğitim öncesi ve sonrası güven, final kürsüsü, rollerin karşılaştırması, profiller | 11 |
+| Açılış | Kapak, QR kodla katılım, yönetim haritası (ilk yerleştirme) | İki takım sırasındaki karakterler, salonun ortalamaları ve dağılımıyla harita | 12 |
+| Kullanım | Üretken YZ nasıl yazar, tek istem ve beş seed değeri, yönetimin işlevlerinde üretken YZ, hız ve kalite kanıtları, Kalem iş başında, avantajlar ve bedeller | Token olasılıkları, bir yazının beş sürümü, Kalem'in taslağı ve hataları | 28 |
+| Sınırlar | Kalem'in önerisi (altı soru), pürüzlü sınır ve otomasyon yanlılığı, dezavantajlar ve riskler, kişisel verilerin korunması, ara | Her soruya verilen yanıtlar, öneriyle ve önerisiz doğru yanıt oranları, aradaki skor tablosu | 32 |
+| Sorumluluk | Olay kartı ve sorumluluğun paylaşımı, hukuki çerçeve, altı ay sonra, bir paket olarak yönetişim | Taraflara göre ortalama sorumluluk, her takımın önlemleri, iki takımın aydan aya sonuçları | 30 |
+| Kapanış | Yönetim haritası (ikinci yerleştirme), yöneticinin kontrol listesi, sonuçlar, teşekkür | İlk haritadan ikinciye oklar, final kürsüsü, rollerin karşılaştırması, profiller | 18 |
 
-Her katılımcı, oturumun sonunda kişisel bir *Birim YZ Pusulası* alır. Pusulada katılımcının görev haritası, profili, rozetleri ve imzadan önce sorulacak altı soru yer alır. Pusula telefondan yazdırılabilir ya da PDF olarak kaydedilebilir.
+Her katılımcı, oturumun sonunda kişisel bir *Birim YZ Pusulası* alır. Pusulada katılımcının iş haritası, öneri deneyindeki sonucu, seçtiği önlemler, profili, rozetleri ve yöneticinin kontrol listesi yer alır. Pusula telefondan yazdırılabilir ya da PDF olarak kaydedilebilir.
 
 ## Puanlar nasıl kazanılır
 
 | Etkinlik | Puan | Rozet |
 |---|---|---|
-| Kalem'in Çarkı | Çark seçilen token'da durursa +10, en olası token seçildiyse +5 | Olasılık Okuru: İki turda en olası token'ın seçilmesi |
-| Görev haritası | Kaynak görüşteki bölgeye yerleştirilen her iş için +10 | Risk Haritacısı: On iki işin en az onunun doğru yerleştirilmesi |
-| Hata avı | Yakalanan her hata için +20, her hatalı işaretleme için −5 ve karar puanı (hatalı metinde düzeltme ya da uzman görüşü +15, ret +5, imza −20) | Yakalanan her hata türü için bir rozet, örneğin Halüsinasyon Avcısı |
-| Maskeleme | Maskelenmesi gereken her öge için +5, özel nitelikli veride ek +5, gereksiz her maskeleme için −3 | KVKK Kalkanı: Gerekenlerin tamamı, fazlası olmadan |
-| Sorumluluğun paylaşımı | YZ aracına 5 ya da daha az puan verilmesi durumunda +10 | Karar Sahipliği |
-| Final turu | Doğru yanıt için +10, hızlı yanıt için en fazla +10 | Efsane Avcısı: Altı ifadenin en az beşi |
-| Üst üste puan getiren beş etkinlik | | Kesintisiz Seri |
+| Yönetim haritası | Sekiz işin en az altısının yerleştirilmesi için +5 | Risk Haritacısı: İki haritanın da tamamlanması |
+| Kalem'in önerisi | Her doğru yanıt için +10, hızlı yanıt için en fazla +5 | Dikkatli Göz: Yanlış bir öneri görüp hiçbir yanlış öneriye uyulmaması; Tam İsabet: Altı sorunun tamamına doğru yanıt |
+| Sorumluluğun paylaşımı | Katılım için +5, YZ aracına 5 ya da daha az puan verilmesi durumunda ek +5 | Karar Sahipliği |
+| Altı ay sonra | Katılımcının kendi üç önleminin genel sonucunun (0 ile 100 arası) beşte biri | Yönetişim Mimarı: En az 60 genel sonuç |
+| Üst üste beş puanlı etkinlikte puan alınması (Kalem'in önerisindeki her soru bir etkinlik sayılır) | | Kesintisiz Seri |
 
-Hız yalnızca final turunda puan kazandırır. Hata avında ve diğer etkinliklerde özenli çalışma ödüllendirilmektedir. Bu tercih, atölyenin ana mesajıyla örtüşmektedir.
+Her katılımcı, Kalem'in önerisini altı sorunun üçünde görür: Kalem'in haklı olduğu iki soruda ve yanıldığı bir soruda ya da bunun tersi. Dağılım, katılımcının oturum kimliğinden türetilir. Bu nedenle bağlantı yenilendiğinde değişmez.
 
 ## Kalem: deterministik üretken YZ simülatörü
 
@@ -115,23 +120,24 @@ Kalem her belgeyi bir plandan yazar. Simülatör, her cümle için birbiriyle ya
 | İstem enjeksiyonu | E-postanın önlem alınmadan özetlenmesi | E-postanın veri olarak işaretlenmesi ve içindeki talimatların yasaklanması (risk yine sürer) |
 | Dayanaksız kesinlik | İkna edici üslup, yüksek sıcaklık | Resmî üslup, emin olunmayan bilginin belirtilmesinin istenmesi |
 
-Beş senaryo birlikte, her dilde 1,36 milyonu aşkın farklı metne olanak vermektedir. Kalem'in Çarkı aynı softmax ve sıcaklık hesabını tek bir token'a uygular. Böylece salon, olasılıkların çarkın dilimlerine nasıl dönüştüğünü görür. Eğitmen, bir vakanın açıklama adımında karşı olgusal bir çalıştırmayı da gösterebilir. Bu çalıştırmada aynı seed değeri, bütün talimatlar eklenmiş bir istemle kullanılır. Salon bütün talimatları zaten seçmişse istem talimatsız olarak çalıştırılır.
+Beş senaryo birlikte, her dilde 1,36 milyonu aşkın farklı metne olanak vermektedir. Eğitmen, Kalem iş başında bölümünün açıklama adımında karşı olgusal bir çalıştırmayı da gösterebilir. Bu çalıştırmada aynı seed değeri ve sıcaklık, koruyucu talimatların tamamı eklenmiş bir istemle kullanılır.
 
 ## Mimari ve gizlilik
 
 - `docs/` klasörü web uygulamasını içerir. Uygulama düz HTML, CSS ve JavaScript ile yazılmıştır ve GitHub Pages üzerinden yayımlanır.
 - `server/` klasörü küçük bir FastAPI uygulamasını içerir. Bu uygulama, projeksiyonu ve telefonları WebSocket ile birbirine bağlar ve aynı web uygulamasını sunar.
-- Telefonlar bir belge için yalnızca parametrelere (senaryo, talimatlar, üslup, sıcaklık ve seed değeri) ihtiyaç duyar. Her telefon belgeyi kendisi üretir ve bir özet değeriyle projeksiyondaki sürümle karşılaştırır.
+- Sorular, görseller ve altı aylık simülasyonun kuralları tek bir içerik dosyasında tutulur. Projeksiyon kuralları açıklama adımında sunucuya gönderir. Sunucu ve tarayıcı aynı değerlendirme işlevini çalıştırır ve bu eşitlik, üç önlemin 56 olası seçiminin tamamında sınanmıştır.
 - Akademik ve idari yöneticilerin karşılaştırması, iki grupta da en az beş katılımcı olduğunda gösterilir. Böylece hiç kimse tek başına öne çıkarılmaz.
+- Salonun haritası yanıt süresi kapandıktan sonra açılır. Böylece erken yerleştirmeler diğer katılımcıları yönlendirmez.
 - Ad, e-posta ya da parola istenmez. Katılımcılara *Dikkatli Mühür 27* gibi rastgele takma adlar verilir. Canlı sunucu yanıtları yalnızca bellekte tutar ve bir odayı oluşturulmasından on saat sonra siler.
 - Sunucu, geri sayım bittiğinde kısa bir tolerans süresinin ardından yanıt adımını kapatır.
 - Ses efektleri tarayıcıda sentezlenir. Herhangi bir ses dosyası yüklenmez.
-- Canlı sunucuya erişilemezse projeksiyon çevrimdışı salon moduna geçer ve oylama el kaldırarak sürer.
+- Canlı sunucuya erişilemezse projeksiyon çevrimdışı salon moduna geçer ve salon el kaldırarak yanıt verir.
 
 ## Uygulamanın çalıştırılması
 
-- **Tarayıcıda tek başına:** [solo.html](https://utkukose.github.io/final-say-NB-workshop/solo.html) sayfası, sunucu gerektirmeden Kalem atölyesini, görev haritasını ve maskeleme alıştırmasını sunar.
-- **Canlı oturum:** Sunum bilgisayarında `present.html` sayfasını açınız ve projeksiyona yansıtınız. Üst çubukta oda kodu yer alır. Katılımcılar QR kodu okutur ya da `join.html` sayfasını açıp kodu yazar. Oturum klavyeyle yönetilir. `→`, `Boşluk` ya da `PageDown` tuşu bir sonraki adıma geçer. `←` ya da `PageUp` tuşu önceki etkinliğe, `Shift + ←` ise bir adım geriye döner. Bu nedenle sunum kumandası da kullanılabilir. `S` tuşu yazım akışını hemen tamamlar. Gösterimlerde `T` tuşu sıcaklığı, `N` tuşu seed değerini değiştirir. Bir vakanın tanıtım adımında `1` ile `5` arasındaki tuşlar senaryoyu seçer. Açıklama adımında `C` tuşu karşı olgusal karşılaştırmayı açar. `+` tuşu geri sayıma 15 saniye ekler, `M` tuşu sesi açar ya da kapatır. `Q` tuşu katılım kodunu gösterir, `L` tuşu dili değiştirir, `F` tuşu tam ekrana geçer, `H` tuşu tuşların listesini açar ve `X` tuşu odayı sıfırlar.
+- **Tarayıcıda tek başına:** [solo.html](https://utkukose.github.io/final-say-NB-workshop/solo.html) sayfası, sunucu gerektirmeden Kalem atölyesini, bir görev haritasını ve maskeleme alıştırmasını sunar.
+- **Canlı oturum:** Sunum bilgisayarında `present.html` sayfasını açınız ve projeksiyona yansıtınız. Üst çubukta oda kodu yer alır. Katılımcılar QR kodu okutur ya da `join.html` sayfasını açıp kodu yazar. Oturum klavyeyle yönetilir. `→`, `Boşluk` ya da `PageDown` tuşu bir sonraki adıma geçer. `←` ya da `PageUp` tuşu önceki etkinliğe, `Shift + ←` ise bir adım geriye döner. Bu nedenle sunum kumandası da kullanılabilir. `S` tuşu yazım akışını hemen tamamlar. Gösterimlerde `T` tuşu sıcaklığı, `N` tuşu seed değerini değiştirir. Kalem iş başında bölümünün görev adımında `1` ile `5` arasındaki tuşlar senaryoyu seçer; açıklama adımında ise `C` tuşu karşı olgusal karşılaştırmayı açar. `+` tuşu geri sayıma 15 saniye ekler, `M` tuşu sesi açar ya da kapatır. `Q` tuşu katılım kodunu gösterir, `L` tuşu dili değiştirir, `F` tuşu tam ekrana geçer, `H` tuşu tuşların listesini açar ve `X` tuşu odayı sıfırlar. Çevrimdışı modda eğitmen, Altı ay sonra bölümünde salonun seçtiği üç önleme tıklar.
 - **Sunucu:** `docker compose up -d --build` komutu sunucuyu `127.0.0.1:8091` adresinde başlatır. Ters vekil sunucu (reverse proxy) bunu HTTPS ile yayımlar. Ayrıntılar için [deploy/DEPLOY.md](deploy/DEPLOY.md) dosyasına bakınız.
 - **Yerel deneme:** `pip install -r server/requirements.txt` ve `python -m uvicorn server.app:app --port 8091` komutlarından sonra `http://localhost:8091/present.html` adresini açınız.
 - **Prova:** `python tools/loadtest.py --base http://localhost:8091 --room <kod> --n 60` komutu sentetik katılımcılar ekler. Sentetik yanıtlar hiçbir zaman gerçek veri olarak bir dinleyiciye sunulmamalıdır.
@@ -146,15 +152,23 @@ Karakterler, DiceBear ile Draftbit'in CC BY 4.0 lisanslı Personas tasarımları
 
 ## Bu sayfada atıf yapılan kaynaklar
 
-[1] Kişisel Verileri Koruma Kurumu. (24 Kasım 2025). *Üretken Yapay Zekâ ve Kişisel Verilerin Korunması Rehberi (15 Soruda)*. https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda
+[1] Noy, S., & Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. *Science*, *381*(6654), 187–192. https://doi.org/10.1126/science.adh2586
 
-[2] Kişisel Verileri Koruma Kurumu. (5 Mart 2026). *İş Yerlerinde Üretken Yapay Zekâ Araçlarının Kullanımı*. https://www.kvkk.gov.tr/Icerik/8674/is-yerlerinde-uretken-yapay-zeka-araclarinin-kullanimi
+[2] Brynjolfsson, E., Li, D., & Raymond, L. (2025). Generative AI at work. *The Quarterly Journal of Economics*, *140*(2), 889–942. https://doi.org/10.1093/qje/qjae044
 
-[3] 6698 sayılı Kişisel Verilerin Korunması Kanunu. *Resmî Gazete*, Sayı 29677, 7 Nisan 2016. https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5
+[3] Dell'Acqua, F., McFowland, E., III, Mollick, E., Lifshitz, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. *Organization Science*, *37*(2), 403–423. https://doi.org/10.1287/orsc.2025.21838
 
-[4] Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). *Official Journal of the European Union*, 12 Temmuz 2024. http://data.europa.eu/eli/reg/2024/1689/oj
+[4] Parasuraman, R., & Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. *Human Factors*, *52*(3), 381–410. https://doi.org/10.1177/0018720810376055
 
-[5] Türkiye Cumhuriyeti Anayasası, 2709 sayılı Kanun, 125. ve 129. maddeler. https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5
+[5] Kişisel Verileri Koruma Kurumu. (24 Kasım 2025). *Üretken Yapay Zekâ ve Kişisel Verilerin Korunması Rehberi (15 Soruda)*. https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda
+
+[6] Kişisel Verileri Koruma Kurumu. (5 Mart 2026). *İş Yerlerinde Üretken Yapay Zekâ Araçlarının Kullanımı*. https://www.kvkk.gov.tr/Icerik/8674/is-yerlerinde-uretken-yapay-zeka-araclarinin-kullanimi
+
+[7] 6698 sayılı Kişisel Verilerin Korunması Kanunu. *Resmî Gazete*, Sayı 29677, 7 Nisan 2016. https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5
+
+[8] Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). *Official Journal of the European Union*, 12 Temmuz 2024. http://data.europa.eu/eli/reg/2024/1689/oj
+
+[9] Türkiye Cumhuriyeti Anayasası, 2709 sayılı Kanun, 125. ve 129. maddeler. https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5
 
 ## İnsan-yapay zekâ işbirliği
 

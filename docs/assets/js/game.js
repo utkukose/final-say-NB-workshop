@@ -1,5 +1,6 @@
 /* Game layer shared by the projector and the phones: pawns, medals, timer ring, podium,
-   tug of war, Kalem's Wheel and confetti. */
+   tug of war, the visuals of Kalem's suggestion questions, the governance simulation and
+   confetti. */
 (function (root) {
   'use strict';
   const X = root.KARAR, C = X.C, I = X.I, el = X.el;
@@ -32,7 +33,7 @@
     'M9 3h6l-1.2 5.5L17 12H7l3.2-3.5z M12 12v9'
   ];
   const TINTS = ['#2f6f8f', '#6d4fa3', '#9b4a44', '#3f7f4e', '#8a6b1f', '#26737a', '#7d4672', '#4a5f96'];
-  const GROUP = { a: '#3d8eea', i: '#f47230' };
+  const TEAM_RING = { m: '#d23a48', s: '#f2f2f2' };
 
   /* Characters (Personas by Draftbit through DiceBear). Every pseudonym gets its own look:
      a wide range of skin tones, hair styles and colours, glasses and beards, plus a share of
@@ -52,7 +53,7 @@
     body: ['squared', 'rounded', 'small', 'checkered'],
     cloth: ['456dff', '54d7c7', '7555ca', '6dbb58', 'e24553', 'f3b63a', 'f55d81', '2f6fe0', 'd4a442']
   };
-  const BACKS = ['d4a442', 'a487ec', '4a9cf5', 'f47230', 'e9bd45', '8fc0f5', 'f6e7bd', '7fd1c7'];
+  const BACKS = ['8e1b2b', 'b8323f', '3d3d3d', '5c5c5c', '7f7f7f', 'a6a6a6', 'cfcfcf', '6b1420'];
   function lookFor(p) {
     const key = p ? (p.adj + '-' + p.noun + '-' + p.num) : 'guest';
     const r = X.K.rng(X.seedFor('pawn', key));
@@ -92,13 +93,13 @@
     const id = 'kc' + (++clipN);
     return svg('svg', { viewBox: '0 0 48 48', class: 'pawn ' + (cls || ''), 'aria-hidden': 'true' }, [
       svg('defs', {}, [svg('clipPath', { id: id }, [svg('circle', { cx: 24, cy: 24, r: 21 })])]),
-      svg('circle', { cx: 24, cy: 24, r: 21, fill: '#' + (lk.back || 'd4a442') }),
+      svg('circle', { cx: 24, cy: 24, r: 21, fill: '#' + (lk.back || '7f7f7f') }),
       svg('image', { href: avatarURI(lk), x: 3, y: 4, width: 42, height: 42, 'clip-path': 'url(#' + id + ')' }),
       svg('circle', { cx: 24, cy: 24, r: 21, fill: 'none', stroke: ring, 'stroke-width': 3.5 })
     ]);
   }
   function pawn(p, cls) {
-    return face(lookFor(p), GROUP[p && p.group] || '#b9cbbf', (cls || '') + ' g' + (p && p.group));
+    return face(lookFor(p), TEAM_RING[p && p.team] || '#8a8a8a', (cls || '') + ' t' + (p && p.team));
   }
 
   /* A character of the story: portrait, name, role and an optional speech bubble. */
@@ -107,7 +108,7 @@
     const c = C.CAST[id];
     if (!c) return null;
     return el('div', { class: 'cast' + (opts.cls ? ' ' + opts.cls : '') }, [
-      face(c.look, '#d4a442', 'cast-face'),
+      face(c.look, '#bdbdbd', 'cast-face'),
       el('div', { class: 'cast-body' }, [
         el('div', { class: 'cast-name' }, [el('b', { text: I.t(c.name) }), el('span', { text: I.t(c.role) })]),
         line ? el('p', { class: 'bubble', text: I.t(line) }) : null
@@ -117,27 +118,20 @@
 
   /* Medals for badges. */
   const MEDAL_ICONS = {
-    halu: 'M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z M12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',
-    enjeksiyon: 'M3 6.5h18v11H3z M3.4 7l8.6 6.2L20.6 7 M12 1.5v3',
-    sayi: 'M9 4L7 20 M17 4l-2 16 M4.5 9h16 M3.5 15h16',
-    veri: 'M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z',
-    maske: 'M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z M9 12l2 2 4-4',
-    onyargi: 'M12 4v16 M7 20h10 M4 8h16 M6 8l-3 6h6z M18 8l-3 6h6z',
-    dalkavuk: 'M12 12m-8 0a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M12 12m-4 0a4 4 0 1 0 8 0 4 4 0 1 0-8 0 M12 12l6-6',
-    titiz: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13z M15.3 15.3L20 20',
+    dikkat: 'M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z M12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',
+    tam: 'M5 12l4.5 4.5L19 7',
     harita: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14',
     sahip: 'M4 20l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8 4 20z M3 22h18',
-    olasilik: 'M4.5 4.5h15v15h-15z M9 9h.01 M15 9h.01 M12 12h.01 M9 15h.01 M15 15h.01',
-    efsane: 'M5 12l4.5 4.5L19 7',
+    mimar: 'M3 20h18 M5 20V10 M9.5 20V10 M14.5 20V10 M19 20V10 M2.5 10L12 4l9.5 6z',
     seri: 'M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5.5.3 2 1.2 3 2.5 3.5-.8-2.6-.6-5.4 0-8z'
   };
   function medal(id, cls) {
     return svg('svg', { viewBox: '0 0 64 76', class: 'medal ' + (cls || ''), 'aria-hidden': 'true' }, [
-      svg('path', { d: 'M20 2h10l-6 24h-10z', fill: '#257de0' }),
-      svg('path', { d: 'M44 2h-10l6 24h10z', fill: '#f47230' }),
-      svg('circle', { cx: 32, cy: 46, r: 26, fill: '#d4a442', stroke: '#9a7213', 'stroke-width': 3 }),
-      svg('circle', { cx: 32, cy: 46, r: 19, fill: 'none', stroke: '#f3d68b', 'stroke-width': 1.5 }),
-      svg('path', { d: MEDAL_ICONS[id] || MEDAL_ICONS.titiz, transform: 'translate(20 34)', fill: 'none', stroke: '#3b2a05',
+      svg('path', { d: 'M20 2h10l-6 24h-10z', fill: '#b8323f' }),
+      svg('path', { d: 'M44 2h-10l6 24h10z', fill: '#e6e6e6' }),
+      svg('circle', { cx: 32, cy: 46, r: 26, fill: '#cfcfcf', stroke: '#6f6f6f', 'stroke-width': 3 }),
+      svg('circle', { cx: 32, cy: 46, r: 19, fill: 'none', stroke: '#f5f5f5', 'stroke-width': 1.5 }),
+      svg('path', { d: MEDAL_ICONS[id] || MEDAL_ICONS.tam, transform: 'translate(20 34)', fill: 'none', stroke: '#7a1522',
         'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
     ]);
   }
@@ -203,131 +197,95 @@
     return box;
   }
 
-  /* Kalem's Wheel. Slices follow the probabilities; spin() lands on a given slice. */
-  const WHEEL_COLORS = ['#2f6fe0', '#6b47b5', '#b07d16', '#16806a'];
-  function Wheel(labels) {
-    const R = 240;
-    const g = svg('g', { class: 'wheel-rot' });
-    const lg = svg('g', { class: 'wheel-labels' });
-    const pegs = svg('g', { class: 'wheel-pegs' });
-    for (let i = 0; i < 24; i++) {
-      const a = (i / 24) * 2 * Math.PI;
-      pegs.appendChild(svg('circle', { cx: (Math.sin(a) * (R - 9)).toFixed(1), cy: (-Math.cos(a) * (R - 9)).toFixed(1), r: 4.2 }));
-    }
-    const root_ = svg('svg', { viewBox: '-260 -275 520 540', class: 'wheel' }, [
-      svg('circle', { cx: 0, cy: 0, r: R + 8, class: 'wheel-rim' }), g, lg,
-      svg('circle', { cx: 0, cy: 0, r: 34, class: 'wheel-hub' }),
-      svg('path', { d: 'M-20 -268 L20 -268 L0 -226 Z', class: 'wheel-pointer' })
-    ]);
-    let probs = labels.map(function () { return 1 / labels.length; });
-    let angle = 0;
-    let fast = false;
-    let marks = [];
-    function arc(a0, a1) {
-      const p = function (a) { return [(Math.sin(a) * R).toFixed(2), (-Math.cos(a) * R).toFixed(2)]; };
-      const s = p(a0), e = p(a1);
-      const large = a1 - a0 > Math.PI ? 1 : 0;
-      return 'M0 0 L' + s[0] + ' ' + s[1] + ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + e[0] + ' ' + e[1] + ' Z';
-    }
-    function place() {
-      const rot = angle * Math.PI / 180;
-      marks.forEach(function (m) {
-        const a = m.mid + rot;
-        const x = Math.sin(a) * R * 0.6, y = -Math.cos(a) * R * 0.6;
-        m.t.setAttribute('x', x.toFixed(1));
-        m.t.setAttribute('y', y.toFixed(1));
-        if (m.p) { m.p.setAttribute('x', x.toFixed(1)); m.p.setAttribute('y', (y + m.fs * 0.95).toFixed(1)); }
+  /* Visuals of the suggestion questions, drawn on paper: bars, a line, a table or a quotation. */
+  function sugVisual(v, cls) {
+    const box = el('figure', { class: 'viz paper ' + (cls || '') });
+    if (v.caption) box.appendChild(el('figcaption', { text: I.t(v.caption) }));
+    if (v.kind === 'bars') {
+      const W = 420, H = 210, n = v.items.length, bw = 54, gap = (W - n * bw) / (n + 1);
+      const max = Math.max.apply(null, v.items.map(function (x) { return x[1]; }));
+      const g = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'viz-svg', role: 'img' });
+      g.appendChild(svg('line', { x1: 0, x2: W, y1: H - 34, y2: H - 34, class: 'viz-axis' }));
+      v.items.forEach(function (it, i) {
+        const x = gap + i * (bw + gap), h = (H - 70) * it[1] / max, y = H - 34 - h;
+        g.appendChild(svg('rect', { x: x, y: y, width: bw, height: h, rx: 3, class: 'viz-bar' }));
+        const t = svg('text', { x: x + bw / 2, y: y - 8, 'text-anchor': 'middle', class: 'viz-val' }); t.textContent = String(it[1]); g.appendChild(t);
+        const l = svg('text', { x: x + bw / 2, y: H - 10, 'text-anchor': 'middle', class: 'viz-lab' }); l.textContent = typeof it[0] === 'string' ? it[0] : I.t(it[0]); g.appendChild(l);
       });
-    }
-    function draw(showPct) {
-      while (g.firstChild) g.removeChild(g.firstChild);
-      while (lg.firstChild) lg.removeChild(lg.firstChild);
-      marks = [];
-      let a = 0;
-      const longest = Math.max.apply(null, labels.map(function (l) { return l.length; }));
-      const fs = Math.max(15, Math.min(28, 168 / (0.62 * Math.max(1, longest))));
-      probs.forEach(function (p, i) {
-        const a1 = a + p * 2 * Math.PI;
-        g.appendChild(svg('path', { d: arc(a, Math.max(a + 0.0001, a1)), fill: WHEEL_COLORS[i % 4], class: 'wslice' }));
-        if (p > 0.035) {
-          const t = svg('text', { class: 'wlabel', 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': fs.toFixed(1) });
-          t.textContent = labels[i];
-          lg.appendChild(t);
-          let tp = null;
-          if (showPct && p > 0.06) {
-            tp = svg('text', { class: 'wpct', 'text-anchor': 'middle', 'dominant-baseline': 'middle' });
-            tp.textContent = X.pc(Math.round(p * 100));
-            lg.appendChild(tp);
-          }
-          marks.push({ mid: (a + a1) / 2, t: t, p: tp, fs: fs });
-        }
-        a = a1;
+      box.appendChild(g);
+    } else if (v.kind === 'line') {
+      const W = 420, H = 210, pts = v.points, n = pts.length;
+      const ys = pts.map(function (p) { return p[1]; });
+      const lo = Math.min.apply(null, ys) * 0.8, hi = Math.max.apply(null, ys) * 1.08;
+      const X0 = 34, X1 = W - 34, Y0 = H - 36, Y1 = 26;
+      const px = function (i) { return X0 + (X1 - X0) * i / (n - 1); };
+      const py = function (val) { return Y0 - (Y0 - Y1) * (val - lo) / (hi - lo); };
+      const g = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'viz-svg', role: 'img' });
+      g.appendChild(svg('line', { x1: X0 - 14, x2: X1 + 14, y1: Y0, y2: Y0, class: 'viz-axis' }));
+      g.appendChild(svg('polyline', { points: pts.map(function (p, i) { return px(i).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' '), class: 'viz-line' }));
+      pts.forEach(function (p, i) {
+        g.appendChild(svg('circle', { cx: px(i), cy: py(p[1]), r: 5, class: 'viz-dot' }));
+        const t = svg('text', { x: px(i), y: py(p[1]) - 12, 'text-anchor': 'middle', class: 'viz-val' }); t.textContent = String(p[1]); g.appendChild(t);
+        const l = svg('text', { x: px(i), y: H - 12, 'text-anchor': 'middle', class: 'viz-lab' }); l.textContent = String(p[0]); g.appendChild(l);
       });
-      g.appendChild(pegs);
-      place();
+      box.appendChild(g);
+    } else if (v.kind === 'table') {
+      const tb = el('table', { class: 'viz-table' });
+      tb.appendChild(el('tr', null, v.head.map(function (h) { return el('th', { text: I.t(h) }); })));
+      v.rows.forEach(function (r) { tb.appendChild(el('tr', null, r.map(function (c) { return el('td', { text: typeof c === 'string' ? c : I.t(c) }); }))); });
+      box.appendChild(tb);
+    } else if (v.kind === 'quote') {
+      box.appendChild(el('blockquote', { class: 'viz-quote', text: I.t(v.text) }));
     }
-    function setAngle(deg) { angle = deg; g.setAttribute('transform', 'rotate(' + deg.toFixed(2) + ')'); place(); }
-    draw(false);
-    return {
-      el: root_,
-      show: function (target, ms) {
-        const from = probs.slice();
-        const t0 = performance.now();
-        return new Promise(function (resolve) {
-          function step(now) {
-            const k = fast ? 1 : Math.min(1, (now - t0) / (ms || 900));
-            const e = 1 - Math.pow(1 - k, 3);
-            probs = from.map(function (p, i) { return p + (target[i] - p) * e; });
-            draw(k >= 1);
-            if (k < 1) requestAnimationFrame(step); else resolve();
-          }
-          requestAnimationFrame(step);
-        });
-      },
-      set: function (target, pct) { probs = target.slice(); draw(pct); },
-      finish: function () { fast = true; },
-      spin: function (idx, frac, ms, onPeg) {
-        let a0 = 0;
-        for (let i = 0; i < idx; i++) a0 += probs[i];
-        const theta = 360 * (a0 + probs[idx] * (0.2 + 0.6 * frac));
-        const start = angle;
-        const end = start - (start % 360) + 360 * 6 + (360 - theta);
-        const t0 = performance.now();
-        let lastPeg = Math.floor(start / 15);
-        return new Promise(function (resolve) {
-          function step(now) {
-            const k = fast ? 1 : Math.min(1, (now - t0) / ms);
-            const e = 1 - Math.pow(1 - k, 4);
-            const cur = start + (end - start) * e;
-            setAngle(cur);
-            const peg = Math.floor(cur / 15);
-            if (peg !== lastPeg) { lastPeg = peg; if (onPeg && !fast) onPeg(); }
-            if (k < 1) requestAnimationFrame(step); else resolve();
-          }
-          requestAnimationFrame(step);
-        });
-      }
-    };
+    return box;
   }
 
-  /* Probabilities of the wheel: Kalem's softmax with the effective temperature. */
-  function wheelProbs(round, temp) {
-    const T = 0.15 + 0.85 * temp;
-    const ls = round.cands.map(function (c) { return c.logit; });
-    const m = Math.max.apply(null, ls);
-    const ex = ls.map(function (l) { return Math.exp((l - m) / T); });
-    const s = ex.reduce(function (a, b) { return a + b; }, 0);
-    return ex.map(function (e) { return e / s; });
+  /* Who sees Kalem's suggestion: every participant sees it in three of the six questions,
+     two where it is right and one where it is wrong, or the other way round. */
+  const patternCache = {};
+  function sugPattern(pid) {
+    const key = pid || 'guest';
+    if (patternCache[key]) return patternCache[key];
+    const r = X.K.rng(X.seedFor('sug', key));
+    const right = [], wrong = [];
+    C.SUG.forEach(function (q, i) { (q.sug === q.ans ? right : wrong).push(i); });
+    const shuffle = function (a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    shuffle(right); shuffle(wrong);
+    const twoRight = r() < 0.5;
+    patternCache[key] = right.slice(0, twoRight ? 2 : 1).concat(wrong.slice(0, twoRight ? 1 : 2));
+    return patternCache[key];
   }
-  function wheelDraw(room, r) {
-    const rnd = X.K.rng(X.seedFor(room, 'wheel:' + r));
-    const u = rnd(), v = rnd();
-    const probs = wheelProbs(C.WHEEL[r], C.WHEEL[r].temp);
-    let acc = 0, idx = probs.length - 1;
-    for (let i = 0; i < probs.length; i++) { acc += probs[i]; if (u < acc) { idx = i; break; } }
-    let top = 0;
-    probs.forEach(function (p, i) { if (p > probs[top]) top = i; });
-    return { probs: probs, landed: idx, top: top, frac: v };
+  function sawFor(pid, i) { return sugPattern(pid).indexOf(i) >= 0; }
+
+  /* Six months later: the same evaluator runs on the server for the points. */
+  function govRun(picks) {
+    const R = C.GOV, s = Object.assign({}, R.start), tl = [];
+    R.events.forEach(function (ev) {
+      for (let ci = 0; ci < ev.cases.length; ci++) {
+        const c = ev.cases[ci];
+        if (c.all.every(function (a) { return picks.indexOf(a) >= 0; })) {
+          Object.keys(c.d).forEach(function (k) { s[k] += c.d[k]; });
+          tl.push(ci);
+          break;
+        }
+      }
+    });
+    const cl = function (x) { return Math.max(0, Math.min(100, x)); };
+    const parts = [cl(Math.round(100 * s.z / R.scale.z)), cl(Math.round(100 - R.scale.o * s.o)), cl(Math.round(s.g)), cl(Math.round(s.u))];
+    return { overall: Math.round((parts[0] + parts[1] + parts[2] + parts[3]) / 4), parts: parts, tl: tl, z: s.z, o: s.o };
+  }
+  function govRules() {
+    const R = C.GOV;
+    return {
+      pick: R.pick, start: R.start, scale: R.scale, measures: R.measures.map(function (m) { return m.id; }),
+      events: R.events.map(function (ev) { return { cases: ev.cases.map(function (c) { return { all: c.all, d: c.d }; }) }; })
+    };
+  }
+  function teamPicks(counts) {
+    const ids = C.GOV.measures.map(function (m) { return m.id; });
+    return ids.filter(function (m) { return (counts || {})[m] > 0; })
+      .sort(function (a, b) { return (counts[b] - counts[a]) || (ids.indexOf(a) - ids.indexOf(b)); })
+      .slice(0, C.GOV.pick);
   }
 
   /* Confetti burst. */
@@ -338,7 +296,7 @@
     const dpr = Math.min(2, root.devicePixelRatio || 1);
     const W = cv.width = Math.round(root.innerWidth * dpr), H = cv.height = Math.round(root.innerHeight * dpr);
     const cx = cv.getContext('2d');
-    const cols = ['#d4a442', '#3d8eea', '#f47230', '#eef2ea', '#8b6fd0', '#20b043'];
+    const cols = ['#c8313f', '#ffffff', '#9a9a9a', '#e8606c', '#3d3d3d', '#d9d9d9'];
     const parts = [];
     for (let i = 0; i < 160; i++) {
       parts.push({ x: W * (0.2 + 0.6 * Math.random()), y: H * 0.35 + Math.random() * H * 0.1, vx: (Math.random() - 0.5) * 18 * dpr,
@@ -372,7 +330,8 @@
     requestAnimationFrame(step);
   }
 
-  X.game = { pawn: pawn, face: face, castCard: castCard, lookFor: lookFor, medal: medal, Ring: Ring, podium: podium, tug: tug, Wheel: Wheel, wheelProbs: wheelProbs,
-    wheelDraw: wheelDraw, WHEEL_COLORS: WHEEL_COLORS, confetti: confetti, countUp: countUp, svg: svg };
+  X.game = { pawn: pawn, face: face, castCard: castCard, lookFor: lookFor, medal: medal, Ring: Ring, podium: podium, tug: tug,
+    sugVisual: sugVisual, sawFor: sawFor, sugPattern: sugPattern, govRun: govRun, govRules: govRules, teamPicks: teamPicks,
+    confetti: confetti, countUp: countUp, svg: svg };
   X.sfx = root.KARAR_SFX || { play: function () {}, toggle: function () { return true; }, muted: function () { return true; } };
 })(window);

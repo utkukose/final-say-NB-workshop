@@ -52,6 +52,20 @@
   function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
   function fmt(n) { return Number(n).toLocaleString(I.lang === 'tr' ? 'tr-TR' : 'en-GB'); }
   function pc(n) { return I.lang === 'tr' ? '%' + n : n + '%'; }
+  /* Whole-number shares that add up to the total (largest remainder method). */
+  function shares(values, total) {
+    total = total == null ? 100 : total;
+    const vals = values.map(function (v) { return Math.max(0, Number(v) || 0); });
+    const s = vals.reduce(function (a, b) { return a + b; }, 0);
+    if (!s) return vals.map(function () { return 0; });
+    const raw = vals.map(function (v) { return v * total / s; });
+    const out = raw.map(function (v) { return Math.floor(v); });
+    let rest = total - out.reduce(function (a, b) { return a + b; }, 0);
+    raw.map(function (v, i) { return [v - Math.floor(v), i]; })
+      .sort(function (a, b) { return (b[0] - a[0]) || (a[1] - b[1]); })
+      .forEach(function (x) { if (rest > 0) { out[x[1]] += 1; rest -= 1; } });
+    return out;
+  }
   function num(n, d) { const s = Number(n).toFixed(d || 0); return I.lang === 'tr' ? s.replace('.', ',') : s; }
 
   function pseudo(p) {
@@ -191,7 +205,7 @@
 
   root.KARAR = {
     roles: roles, rolesOK: rolesOK,
-    C: C, K: K, I: I, el: el, clear: clear, pct: pct, fmt: fmt, pc: pc, num: num, pseudo: pseudo, liveBase: liveBase,
+    C: C, K: K, I: I, el: el, clear: clear, pct: pct, fmt: fmt, pc: pc, shares: shares, num: num, pseudo: pseudo, liveBase: liveBase,
     joinUrl: joinUrl, shortJoin: shortJoin, appBase: appBase, onPages: onPages, qrSvg: qrSvg,
     Live: Live, api: api, store: store, seedFor: seedFor
   };

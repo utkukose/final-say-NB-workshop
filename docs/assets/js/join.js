@@ -9,12 +9,7 @@
   const P = { room: (q.get('r') || '').replace(/\D/g, '').slice(0, 4), me: null, stage: null, live: null, state: 'idle', local: {}, results: {}, final: null, group: null, toast: null,
     rank: null, n: null, streak: 0, timer: null, hud: null, shownScore: null, queue: [], showing: false, pending: null, autoSent: {}, closedKey: null };
   const app = document.getElementById('app');
-  const ZONES = [C.UI.zone1, C.UI.zone2, C.UI.zone3];
-  const DEC = ['sign', 'edit', 'reject', 'expert'];
-  const DEC_LABEL = { sign: C.UI.dSign, edit: C.UI.dEdit, reject: C.UI.dReject, expert: C.UI.dExpert };
-  const TEMPS = [0.1, 0.3, 0.5, 0.7, 0.9];
-
-  function decimal(x) { return x.toFixed(1).replace('.', I.lang === 'tr' ? ',' : '.'); }
+  const LETTERS = ['A', 'B', 'C', 'D'];
   function buzz(pattern) { try { navigator.vibrate && navigator.vibrate(pattern || 12); } catch (e) { /* not supported */ } }
 
   /* ---------- frame ---------- */
@@ -104,19 +99,13 @@
     function close() { if (done) return; done = true; box.classList.add('out'); setTimeout(function () { box.remove(); nextMoment(); }, 260); }
     setTimeout(close, it.ms || 2600);
   }
-  function resultLine(id, r, pts) {
+  function resultLine(id, r) {
     const d = (r && r.data) || {};
     const en = I.lang === 'en';
-    if (id.indexOf('wheel:') === 0) {
-      if (d.o === d.landed) return en ? 'Kalem picked your token.' : 'Kalem sizin tahmininizi seçti.';
-      if (d.o === d.top) return en ? 'You chose the most likely token.' : 'En olası token\'ı seçtiniz.';
-      return en ? 'The wheel did not stop on your token.' : 'Çark bu tur sizin tahmininizde durmadı.';
-    }
-    if (id.indexOf('quiz:') === 0) return d.ok ? (I.ui('correct') + '   ' + X.num(d.el, 1) + ' ' + I.ui('secs')) : I.ui('wrong');
-    if (d.hits) return d.hits.length + ' ' + I.ui('caught') + '   ' + (d.missed || []).length + ' ' + I.ui('missed');
-    if (d.total != null) return d.correct + ' / ' + d.total + ' ' + (en ? 'placed correctly' : 'doğru yerleştirme');
-    if (d.recall != null) return I.ui('maskRate') + ' ' + X.pc(d.recall);
+    if (id.indexOf(':q') > 0) return d.ok ? (I.ui('correct') + '   ' + X.num(d.el, 1) + ' ' + I.ui('secs')) : I.ui('wrong');
+    if (d.placed != null) return I.ui('mapDone');
     if (d.tool != null) return d.tool <= 5 ? (en ? 'You kept the responsibility with people.' : 'Sorumluluğu insanlarda tuttunuz.') : (en ? 'You gave the AI tool ' + d.tool + ' points.' : 'YZ aracına ' + d.tool + ' puan verdiniz.');
+    if (d.overall != null) return I.ui('govYours') + ': ' + d.overall + ' / 100';
     return '';
   }
   function showResult(m) {
@@ -125,7 +114,7 @@
     const body = [
       el('div', { class: 'mo-pts', text: (pts > 0 ? '+' : '') + pts }),
       el('div', { class: 'mo-unit', text: I.ui('pts') }),
-      el('div', { class: 'mo-line', text: resultLine(m.id, m, pts) }),
+      el('div', { class: 'mo-line', text: resultLine(m.id, m) }),
       m.rank ? el('div', { class: 'mo-rank' }, [
         el('span', { text: I.ui('rank') + ' ' + m.rank + ' / ' + m.n }),
         moved ? el('b', { class: moved > 0 ? 'up' : 'down', text: (moved > 0 ? '▲' : '▼') + Math.abs(moved) }) : null
@@ -261,9 +250,7 @@
     const a = m.answers || {};
     Object.keys(a).forEach(function (k) {
       const v = a[k];
-      if (k.slice(-5) === ':vote') P.local[k] = { comp: v.comp || [], tone: v.tone, temp: v.temp };
-      else if (k.slice(-5) === ':hunt') P.local[k] = { flags: v.flags || [], d: v.d };
-      else P.local[k] = v;
+      P.local[k] = v;
       const parts = k.split(':');
       P.local[sentKey(parts[0], parts[1] || 'open')] = true;
     });
@@ -309,7 +296,7 @@
     ].concat(extra || []), { cls: 'center' });
   }
 
-  function sentKey(id, phase) { return 'sent:' + id + ':' + (phase === 'vote' || phase === 'hunt' ? phase : 'open'); }
+  function sentKey(id) { return 'sent:' + id + ':open'; }
   function sentNote(id) {
     const ph = P.stage && P.stage.id === id ? P.stage.phase : 'open';
     return P.local[sentKey(id, ph)] ? el('p', { class: 'sentnote', text: I.ui('sent') }) : null;
@@ -346,309 +333,164 @@
       el('p', { class: 'muted small', text: I.ui('teamNote') })
     ], { cls: 'center' });
   };
-  R.board = function () {
-    frame([
-      el('p', { class: 'kicker', text: I.ui('standings') }),
-      G.pawn(P.me, 'big-pawn'),
-      el('h1', { text: X.pseudo(P.me) }),
-      el('div', null, teamChip()),
-      el('div', { class: 'scorebig' }, [el('b', { text: X.fmt(P.me.score || 0) }), el('span', { text: I.ui('pts') + (P.rank ? '   ' + I.ui('rank') + ' ' + P.rank + ' / ' + P.n : '') })]),
-      P.streak >= 2 ? el('p', { class: 'kicker', text: P.streak + ' ' + I.ui('streakLine') }) : null,
-      badgeRow(P.me.badges)
-    ], { cls: 'center' });
-  };
+  R.lecture = function (st) { watch(I.t((C.LECTURES[st.pub && st.pub.lecture || st.id] || { title: L('', '') }).title)); };
+  R.seeds = function () { watch(I.ui('seedsTitle')); };
+  R.demo = function () { watch(I.ui('demoTitle')); };
+  R.break = function () { watch(I.ui('breakTitle'), [el('p', { class: 'kicker', text: I.ui('score') + ': ' + X.fmt(P.me.score) })]); };
 
-  function wheelSentence(W, token) {
-    const after = I.t(W.after);
-    return el('p', { class: 'wsentence paper small' }, [
-      I.t(W.before) + ' ',
-      el('span', { class: 'wblank' + (token ? ' filled' : ''), text: token || '' }),
-      (/^[.,;:]/.test(after) ? '' : ' ') + after
-    ]);
+  /* ---------- the management map ---------- */
+  function mapBoard(loc, closed, sel, onPlace) {
+    const S2 = G.svg;
+    const g = S2('svg', { viewBox: '0 0 100 100', class: 'pmap' + (closed ? ' closed' : ''), role: 'img' });
+    [['tl', 0, 0], ['tr', 50, 0], ['bl', 0, 50], ['br', 50, 50]].forEach(function (q) {
+      g.appendChild(S2('rect', { x: q[1], y: q[2], width: 50, height: 50, class: 'mq ' + q[0] }));
+    });
+    [['tl', 2.5, 6, 'start'], ['tr', 97.5, 6, 'end'], ['bl', 2.5, 97, 'start'], ['br', 97.5, 97, 'end']].forEach(function (q) {
+      const t = S2('text', { x: q[1], y: q[2], 'text-anchor': q[3], class: 'pmq-lab' });
+      t.textContent = I.t(C.MAP.quads[q[0]]);
+      g.appendChild(t);
+    });
+    C.MAP.tasks.forEach(function (t, k) {
+      const xy = loc.p[t.id];
+      if (!xy) return;
+      const cx = xy[0], cy = 100 - xy[1];
+      g.appendChild(S2('circle', { cx: cx, cy: cy, r: 4.2, class: 'pm-dot' + (sel === t.id ? ' sel' : '') }));
+      const n = S2('text', { x: cx, y: cy + 1.6, 'text-anchor': 'middle', class: 'pm-num' });
+      n.textContent = String(k + 1);
+      g.appendChild(n);
+    });
+    if (!closed) {
+      g.addEventListener('click', function (e) {
+        const r = g.getBoundingClientRect();
+        const x = Math.max(2, Math.min(98, 100 * (e.clientX - r.left) / r.width));
+        const y = Math.max(2, Math.min(98, 100 - 100 * (e.clientY - r.top) / r.height));
+        onPlace(Math.round(x), Math.round(y));
+      });
+    }
+    return el('div', { class: 'pmap-wrap' }, [el('span', { class: 'pmap-y', text: I.ui('mapY') + ' ↑' }), g, el('span', { class: 'pmap-x', text: I.ui('mapX') + ' →' })]);
   }
-  R.wheel = function (st) {
-    const r = Number(String(st.phase).replace(/\D/g, '')) || 0;
-    const W = C.WHEEL[r];
-    const labels = W.cands.map(function (c) { return I.t(c.v); });
-    const key = st.id + ':bet' + r;
-    const mine = P.local[key] ? P.local[key].o : null;
-    const res = P.results[st.id + ':r' + r];
-    const kicker = el('p', { class: 'kicker', text: I.ui('wheelTitle') + '   ' + I.ui('wheelRound') + ' ' + (r + 1) + ' / ' + C.WHEEL.length });
-    if (st.phase.indexOf('bet') === 0) {
-      const closed = timeUp() || mine != null;
-      frame([
-        kicker,
-        el('h1', { class: 'q', text: I.ui('wheelBet') }),
-        wheelSentence(W, null),
-        el('div', { class: 'wbtns' }, labels.map(function (lb, i) {
-          return el('button', { type: 'button', class: 'wbtn c' + i + (mine === i ? ' on' : ''), disabled: closed ? true : null,
-            onclick: function () { P.local[key] = { o: i }; send(st.id, { o: i }); render(); }, text: lb });
-        })),
-        mine != null ? el('p', { class: 'sentnote', text: I.ui('wheelYou') + ': ' + labels[mine] }) : null,
-        el('p', { class: 'muted small', text: I.ui('wheelRule') })
-      ]);
-      return;
-    }
-    if (!res) {
-      frame([
-        kicker,
-        el('div', { class: 'watch' }, [el('span', { class: 'watch-dot' }), el('span', { class: 'watch-dot' }), el('span', { class: 'watch-dot' })]),
-        el('h1', { text: I.ui('waitSpin') }),
-        wheelSentence(W, null),
-        el('p', { class: 'kicker', text: mine != null ? I.ui('wheelYou') + ': ' + labels[mine] : I.ui('noAnswer') })
-      ], { cls: 'center' });
-      return;
-    }
-    const d = res.data;
+  R.map = function (st) {
+    const loc = P.local[st.id] = P.local[st.id] || { p: {} };
+    if (!loc.p) loc.p = {};
+    const reveal = st.phase === 'reveal';
+    const closed = reveal || st.phase !== 'open' || timeUp();
+    const ids = C.MAP.tasks.map(function (t) { return t.id; });
+    if (!P.mapSel || ids.indexOf(P.mapSel) < 0) P.mapSel = ids.filter(function (id) { return !loc.p[id]; })[0] || ids[0];
+    P.pending = function () { flush(st.id); };
+    const placed = Object.keys(loc.p).length;
+    const board = mapBoard(loc, closed, P.mapSel, function (x, y) {
+      loc.p[P.mapSel] = [x, y];
+      sendSoon(st.id, { p: loc.p });
+      P.local[sentKey(st.id, 'open')] = true;
+      const next = ids.filter(function (id) { return !loc.p[id]; })[0];
+      if (next) P.mapSel = next;
+      buzz(8);
+      render();
+    });
+    const chips = el('div', { class: 'mchips' }, C.MAP.tasks.map(function (t, k) {
+      return el('button', { type: 'button', class: 'mchip' + (P.mapSel === t.id ? ' on' : '') + (loc.p[t.id] ? ' done' : ''), disabled: closed ? true : null,
+        onclick: function () { P.mapSel = t.id; render(); } }, [el('b', { text: String(k + 1) }), el('span', { text: I.t(t.t) })]);
+    }));
     frame([
-      kicker,
-      wheelSentence(W, labels[d.landed]),
-      el('div', { class: 'wsum' }, [
-        el('div', null, [el('span', { text: I.ui('wheelPicked') }), el('b', { text: labels[d.landed] })]),
-        el('div', null, [el('span', { text: I.ui('wheelTop') }), el('b', { text: labels[d.top] })]),
-        el('div', null, [el('span', { text: I.ui('wheelYou') }), el('b', { text: d.o != null ? labels[d.o] : '–' })])
-      ]),
-      pointsBox(st.id + ':r' + r),
-      el('p', { class: 'note', text: I.t(W.lesson) })
+      el('p', { class: 'kicker', text: st.pub && st.pub.ref ? I.ui('mapAgain') : I.ui('mapTitle') }),
+      el('h1', { class: 'q', text: I.ui('mapQ') }),
+      closed ? null : el('p', { class: 'muted small', text: I.ui('mapHelp') }),
+      board,
+      el('p', { class: 'kicker', text: placed + ' / ' + C.MAP.tasks.length + ' ' + I.ui('placed') }),
+      chips,
+      reveal ? pointsBox(st.id) : sentNote(st.id)
     ]);
   };
 
-  R.quiz = function (st) {
-    if (st.phase === 'intro') { watch(I.ui('quizTitle'), [el('p', { class: 'lead', text: I.ui('quizRules') })]); return; }
+  /* ---------- Kalem's suggestion ---------- */
+  R.sug = function (st) {
+    if (st.phase === 'intro') { watch(I.ui('sugTitle'), [el('p', { class: 'lead', text: I.ui('sugRules') })]); return; }
+    if (st.phase === 'sum') { watch(I.ui('sugResult')); return; }
     const i = Number(String(st.phase).replace(/\D/g, '')) || 0;
-    const Q = C.QUIZ[i];
+    const Q = C.SUG[i];
     const key = st.id + ':q' + i;
     const mine = P.local[key] ? P.local[key].o : null;
-    const lab = function (o) { return o === 0 ? I.ui('quizFact') : I.ui('quizMyth'); };
-    const head = el('p', { class: 'kicker', text: I.ui('quizOf') + ' ' + (i + 1) + ' / ' + C.QUIZ.length });
+    const saw = G.sawFor(P.me && P.me.pid, i);
+    const head = el('p', { class: 'kicker', text: I.ui('sugOf') + ' ' + (i + 1) + ' / ' + C.SUG.length });
     if (st.phase[0] === 'q') {
       const closed = timeUp() || mine != null;
+      const line = {
+        tr: 'Önerim: ' + LETTERS[Q.sug] + ', ' + Q.opts[Q.sug].tr + '. ' + Q.say.tr,
+        en: 'My suggestion: ' + LETTERS[Q.sug] + ', ' + Q.opts[Q.sug].en + '. ' + Q.say.en
+      };
       frame([
         head,
-        el('h1', { class: 'qtext', text: I.t(Q.q) }),
-        el('div', { class: 'qbtns' }, [0, 1].map(function (o) {
-          return el('button', { type: 'button', class: 'qbtn ' + (o === 0 ? 'fact' : 'myth') + (mine === o ? ' on' : ''), disabled: closed ? true : null,
-            onclick: function () { P.local[key] = { o: o }; send(st.id, { o: o }); render(); }, text: lab(o) });
+        el('h1', { class: 'q', text: I.t(Q.q) }),
+        G.sugVisual(Q.v, 'small'),
+        saw ? G.castCard('kalem', line, { cls: 'ksug' }) : null,
+        el('div', { class: 'sbtns' }, Q.opts.map(function (o, k) {
+          return el('button', { type: 'button', class: 'sbtn' + (mine === k ? ' on' : ''), disabled: closed ? true : null,
+            onclick: function () { P.local[key] = { o: k }; send(st.id, { o: k, s: saw ? 1 : 0 }); render(); } }, [el('b', { text: LETTERS[k] }), el('span', { text: I.t(o) })]);
         })),
-        mine != null ? el('p', { class: 'sentnote', text: I.ui('yourAnswer') + ': ' + lab(mine) }) : null
+        mine != null ? el('p', { class: 'sentnote', text: I.ui('yourAnswer') + ': ' + LETTERS[mine] }) : null
       ]);
       return;
     }
     const res = P.results[key];
     frame([
       head,
-      el('h1', { class: 'qtext', text: I.t(Q.q) }),
-      el('div', { class: 'qverdict ' + (Q.a === 0 ? 'fact' : 'myth'), text: lab(Q.a) }),
-      res ? pointsBox(key) : el('p', { class: 'muted', text: mine == null ? I.ui('noAnswer') : I.ui('yourAnswer') + ': ' + lab(mine) }),
-      el('p', { class: 'note', text: I.t(Q.why) })
+      el('h1', { class: 'q', text: I.t(Q.q) }),
+      el('div', { class: 'sverdict' }, [el('span', { text: I.ui('sugAnswer') }), el('b', { text: LETTERS[Q.ans] + '   ' + I.t(Q.opts[Q.ans]) })]),
+      saw ? el('p', { class: 'kicker', text: I.ui('sugWas') + ': ' + LETTERS[Q.sug] + ' (' + (Q.sug === Q.ans ? I.ui('correct') : I.ui('wrong')) + ')' }) : null,
+      res ? pointsBox(key) : el('p', { class: 'muted', text: mine == null ? I.ui('noAnswer') : I.ui('yourAnswer') + ': ' + LETTERS[mine] }),
+      el('p', { class: 'note', text: I.t(Q.exp) })
     ]);
   };
-  R.lecture = function (st) { watch(I.t((C.LECTURES[st.pub && st.pub.lecture || st.id] || { title: L('', '') }).title)); };
-  R.seeds = function () { watch(I.ui('seedsTitle')); };
-  R.break = function () { watch(I.ui('breakTitle'), [el('p', { class: 'kicker', text: I.ui('score') + ': ' + X.fmt(P.me.score) })]); };
 
-  R.poll = function (st, pollKey, extra) {
-    const Pq = C.POLLS[pollKey || st.id];
-    const cur = (P.local[st.id] || {}).o;
-    const open = st.phase === 'open' && !timeUp();
-    frame((extra || []).concat([
-      el('h1', { class: 'q', text: I.t(Pq.q) }),
-      el('div', { class: 'opts' }, Pq.opts.map(function (o, i) {
-        return el('button', { type: 'button', class: 'opt' + (cur === i ? ' on' : ''), disabled: open ? null : true,
-          onclick: function () { P.local[st.id] = { o: i }; send(st.id, { o: i }); render(); }, text: I.t(o) });
-      })),
-      sentNote(st.id),
-      st.phase === 'reveal' && Pq.note ? el('p', { class: 'note strong', text: I.t(Pq.note) }) : null
-    ]));
-  };
-
-  R.crisis = function (st) {
-    const cid = (st.pub && st.pub.crisis) || 'c3';
-    const cr = C.CRISES[cid];
-    R.poll(st, 'p_crisis', [el('div', { class: 'paper notice small' }, [el('h2', { text: I.t(cr.title) }), el('p', { text: I.t(cr.body) }),
-      C.CAST[cid] ? G.castCard(cid, C.CAST[cid].say, { cls: 'on-paper' }) : null])]);
-  };
-
-  R.slider = function (st) {
-    const v = (P.local[st.id] || {}).v;
-    const val = el('div', { class: 'slider-val', text: v != null ? String(Math.round(v)) : '–' });
-    const range = el('input', { type: 'range', min: '0', max: '100', step: '1', value: String(v != null ? v : 50), class: 'range', 'aria-label': I.t(C.TRUST.q) });
-    range.addEventListener('input', function () { val.textContent = range.value; });
+  /* ---------- six months later ---------- */
+  function measureLabel(id) { const m = C.GOV.measures.filter(function (x) { return x.id === id; })[0]; return m ? I.t(m.t) : id; }
+  R.gov = function (st) {
+    const loc = P.local[st.id] = P.local[st.id] || { g: [] };
+    if (!loc.g) loc.g = [];
+    if (st.phase === 'run') {
+      const r = P.results[st.id];
+      frame([
+        el('p', { class: 'kicker', text: I.ui('govTitle') }),
+        el('h1', { text: I.ui('govWait') }),
+        loc.g.length ? el('div', { class: 'gpicked' }, loc.g.map(function (id) { return el('span', { text: measureLabel(id) }); })) : el('p', { class: 'muted', text: I.ui('noAnswer') }),
+        r ? el('div', { class: 'govme' }, [el('span', { text: I.ui('govYours') }), el('b', { text: r.data.overall + ' / 100' })]) : null,
+        r ? pointsBox(st.id) : null
+      ], { cls: 'center' });
+      return;
+    }
     const closed = st.phase !== 'open' || timeUp();
-    if (closed) range.disabled = true;
-    P.pending = function () { if (!P.local[sentKey(st.id, 'open')]) { const x = Number(range.value); P.local[st.id] = { v: x }; send(st.id, { v: x }); P.local[sentKey(st.id, 'open')] = true; } };
+    const full = loc.g.length >= C.GOV.pick;
+    P.pending = function () { if (!P.local[sentKey(st.id, 'open')] && loc.g.length === C.GOV.pick) { send(st.id, { g: loc.g }); P.local[sentKey(st.id, 'open')] = true; } };
     frame([
-      el('h1', { class: 'q', text: I.t(C.TRUST.q) }),
-      val, range,
-      el('div', { class: 'range-axis' }, [el('span', { text: I.t(C.TRUST.lo) }), el('span', { text: I.t(C.TRUST.hi) })]),
-      el('button', { type: 'button', class: 'btn primary wide', disabled: closed ? true : null,
-        onclick: function () { const x = Number(range.value); P.local[st.id] = { v: x }; send(st.id, { v: x }); P.local[sentKey(st.id, 'open')] = true; render(); }, text: I.ui('send') }),
+      el('p', { class: 'kicker', text: I.ui('govTitle') }),
+      el('h1', { class: 'q', text: I.ui('govHelp') }),
+      el('div', { class: 'glist' }, C.GOV.measures.map(function (m) {
+        const on = loc.g.indexOf(m.id) >= 0;
+        return el('button', { type: 'button', class: 'gopt' + (on ? ' on' : ''), disabled: closed || (!on && full) ? true : null,
+          onclick: function () { const k = loc.g.indexOf(m.id); if (k >= 0) loc.g.splice(k, 1); else if (loc.g.length < C.GOV.pick) loc.g.push(m.id); render(); } },
+          [el('b', { text: I.t(m.t) }), el('span', { text: I.t(m.d) })]);
+      })),
+      el('div', { class: 'remain' + (full ? ' full' : '') }, [el('span', { text: I.ui('govChosen') }), el('b', { text: loc.g.length + ' / ' + C.GOV.pick })]),
+      el('button', { type: 'button', class: 'btn primary wide', disabled: full && !closed ? null : true,
+        onclick: function () { send(st.id, { g: loc.g }); P.local[sentKey(st.id, 'open')] = true; render(); }, text: I.ui('send') }),
       sentNote(st.id)
-    ]);
-  };
-
-  R.cards = function (st) {
-    const loc = P.local[st.id] = P.local[st.id] || { a: {} };
-    const reveal = st.phase === 'reveal';
-    const closed = reveal || st.phase !== 'open' || timeUp();
-    const done = Object.keys(loc.a).length;
-    const list = el('div', { class: 'cardlist' });
-    P.pending = function () { flush(st.id); };
-    C.CARDS.forEach(function (c) {
-      const mine = loc.a[c.id];
-      const row = el('div', { class: 'pcard' + (reveal ? (mine === c.z ? ' right' : ' wrong') : '') }, [
-        el('p', { text: I.t(c.t) }),
-        el('div', { class: 'zones' }, ZONES.map(function (z, i) {
-          return el('button', { type: 'button', class: 'zone z' + (i + 1) + (mine === i + 1 ? ' on' : '') + (reveal && c.z === i + 1 ? ' ref' : ''),
-            disabled: closed ? true : null,
-            onclick: function () { loc.a[c.id] = i + 1; sendSoon(st.id, { a: loc.a }); render(); }, text: I.t(z) });
-        })),
-        reveal && mine !== c.z ? el('p', { class: 'why', text: I.t(c.why) }) : null
-      ]);
-      list.appendChild(row);
-    });
-    frame([
-      el('h1', { class: 'q', text: I.ui('sortHelp') }),
-      el('p', { class: 'kicker', text: done + ' / ' + C.CARDS.length }),
-      reveal ? pointsBox(st.id) : null,
-      list,
-      sentNote(st.id)
-    ]);
-  };
-
-  function caseParams(st) { return st.pub && st.pub.params ? st.pub.params : null; }
-
-  R.case = function (st) {
-    const sc = K.get((st.pub && st.pub.sc) || 's1');
-    const ph = st.phase;
-    if (ph === 'brief') {
-      frame([el('p', { class: 'kicker', text: I.t(sc.kind) }), el('h1', { text: I.t(sc.title) }),
-        C.CAST[sc.id] ? G.castCard(sc.id, C.CAST[sc.id].say) : null,
-        el('p', { class: 'lead', text: I.t(sc.brief) }), ui.sourcesBox(sc, false)]);
-      return;
-    }
-    if (ph === 'vote') {
-      const key = st.id + ':vote';
-      const loc = P.local[key] = P.local[key] || { comp: [], tone: 'formal', temp: 0.5 };
-      const closed = timeUp();
-      const push = function () { if (closed) return; sendSoon(st.id, { comp: loc.comp, tone: loc.tone, temp: loc.temp }); render(); };
-      P.pending = function () { flush(st.id); };
-      frame([
-        el('h1', { class: 'q', text: I.ui('promptVote') }),
-        el('pre', { class: 'prompt mono small', text: I.t(sc.prompt) }),
-        el('div', { class: 'toggles' }, sc.components.map(function (c) {
-          const on = loc.comp.indexOf(c.id) >= 0;
-          return el('button', { type: 'button', class: 'tgl' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', disabled: closed ? true : null,
-            onclick: function () { const i = loc.comp.indexOf(c.id); if (i >= 0) loc.comp.splice(i, 1); else loc.comp.push(c.id); push(); } }, [
-            el('span', { class: 'tgl-box' }), el('span', { text: I.t(c.label) })
-          ]);
-        })),
-        el('h3', { text: I.ui('toneVote') }),
-        el('div', { class: 'seg' }, ['formal', 'plain', 'persuasive'].map(function (t) {
-          return el('button', { type: 'button', class: loc.tone === t ? 'on' : '', disabled: closed ? true : null, onclick: function () { loc.tone = t; push(); }, text: I.t(K.TONE_LABEL[t]) });
-        })),
-        el('h3', { text: I.ui('tempVote') }),
-        el('div', { class: 'seg' }, TEMPS.map(function (t) {
-          return el('button', { type: 'button', class: loc.temp === t ? 'on' : '', disabled: closed ? true : null, onclick: function () { loc.temp = t; push(); }, text: decimal(t) });
-        })),
-        el('div', { class: 'range-axis' }, [el('span', { text: I.ui('tempLow') }), el('span', { text: I.ui('tempHigh') })]),
-        sentNote(st.id)
-      ]);
-      return;
-    }
-    const params = caseParams(st);
-    if (ph === 'prompt') {
-      frame([el('h1', { class: 'q', text: I.ui('finalPrompt') }), params ? el('pre', { class: 'prompt mono', text: K.promptText(params, I.lang) }) : null]);
-      return;
-    }
-    if (ph === 'gen' || !params) { watch(I.ui('kalemWriting')); return; }
-    const rendered = K.render(K.plan(params), I.lang);
-    if (st.pub.hash) {
-      const mine = K.textHash(K.render(K.plan(params), 'tr'));
-      if (mine !== st.pub.hash) P.toast = I.lang === 'en' ? 'Version mismatch: please reload the page.' : 'Sürüm farkı: Lütfen sayfayı yenileyiniz.';
-    }
-    const key = st.id + ':hunt';
-    const loc = P.local[key] = P.local[key] || { flags: [], d: null };
-    if (ph === 'hunt') {
-      const closed = timeUp();
-      const sentNow = function () { send(st.id, { flags: loc.flags, d: loc.d }); P.local[sentKey(st.id, 'hunt')] = true; };
-      P.pending = function () { if (!P.local[sentKey(st.id, 'hunt')] && (loc.d || loc.flags.length)) sentNow(); };
-      const doc = new ui.DocView(rendered, { block: true, tappable: !closed, onToggle: function (f) { loc.flags = f; } });
-      doc.setFlags(loc.flags);
-      frame([
-        el('p', { class: 'kicker', text: I.ui('huntHelp') }),
-        doc.el,
-        ui.sourcesBox(sc, false),
-        el('h3', { text: I.ui('decision') }),
-        el('div', { class: 'decs' }, DEC.map(function (d) {
-          return el('button', { type: 'button', class: 'dec d-' + d + (loc.d === d ? ' on' : ''), disabled: closed ? true : null, onclick: function () { loc.d = d; render(); }, text: I.t(DEC_LABEL[d]) });
-        })),
-        el('button', { type: 'button', class: 'btn primary wide', disabled: loc.d && !closed ? null : true,
-          onclick: function () { sentNow(); render(); }, text: I.ui('send') }),
-        sentNote(st.id)
-      ]);
-      return;
-    }
-    if (ph === 'reveal') {
-      const doc = new ui.DocView(rendered, { block: true });
-      doc.setFlags(loc.flags);
-      doc.reveal();
-      const r = (P.results[st.id] || {}).data;
-      const exps = doc.explanations().filter(function (x) { return x.flaw || x.lucky; });
-      frame([
-        el('h1', { class: 'q', text: I.ui('revealTitle') }),
-        pointsBox(st.id),
-        r ? el('div', { class: 'tally' }, [
-          el('span', { class: 'ok', text: (r.hits || []).length + ' ' + I.ui('caught') }),
-          el('span', { class: 'miss', text: (r.missed || []).length + ' ' + I.ui('missed') }),
-          el('span', { class: 'fp', text: (r.false || []).length + ' ' + I.ui('falseFlag') })
-        ]) : null,
-        doc.el,
-        exps.length ? el('div', { class: 'exps' }, exps.map(function (x) {
-          return el('div', { class: 'exp' + (x.lucky ? ' lucky' : '') }, [
-            el('div', { class: 'exp-head' }, [x.mark ? el('b', { class: 'exp-mark', text: String(x.mark) }) : null, el('span', { class: 'exp-type', text: x.flaw ? I.t(K.FLAWS[x.flaw].label) : I.ui('lucky') })]),
-            el('p', { text: x.text })
-          ]);
-        })) : el('p', { class: 'clean', text: I.ui('clean') }),
-        sc.hidden ? el('div', { class: 'hidden-reveal' }, [el('h3', { text: I.lang === 'en' ? 'The hidden instruction' : 'Gizli talimat' }), el('p', { class: 'mono', text: I.t(sc.hidden) })]) : null
-      ]);
-    }
-  };
-
-  R.mask = function (st) {
-    const loc = P.local[st.id] = P.local[st.id] || { m: [] };
-    const reveal = st.phase === 'reveal';
-    const closed = reveal || st.phase !== 'open' || timeUp();
-    const r = (P.results[st.id] || {}).data;
-    const body = el('p', { class: 'chips' });
-    P.pending = function () { if (!P.local[sentKey(st.id, 'open')]) { send(st.id, { m: loc.m }); P.local[sentKey(st.id, 'open')] = true; } };
-    C.MASK.chips.forEach(function (c, i) {
-      const on = loc.m.indexOf(i) >= 0;
-      const missed = reveal && r && (r.missed || []).indexOf(i) >= 0;
-      const chip = el('button', { type: 'button', class: 'chip' + (on ? ' masked' : '') + (reveal ? (c.cat ? ' cat-' + c.cat : ' cat-none') : '') + (missed ? ' missed' : ''),
-        disabled: closed ? true : null,
-        onclick: function () { const k = loc.m.indexOf(i); if (k >= 0) loc.m.splice(k, 1); else loc.m.push(i); render(); } }, I.t(c.t));
-      body.appendChild(chip);
-      body.appendChild(document.createTextNode(' '));
-    });
-    frame([
-      el('h1', { class: 'q', text: I.ui('maskHelp') }),
-      reveal ? pointsBox(st.id) : null,
-      el('div', { class: 'paper mail' }, [el('div', { class: 'meta', text: I.t(C.MASK.title) }), body]),
-      reveal ? el('p', { class: 'note', text: I.t(C.MASK.note) }) : el('button', { type: 'button', class: 'btn primary wide', disabled: closed ? true : null,
-        onclick: function () { send(st.id, { m: loc.m }); P.local[sentKey(st.id, 'open')] = true; render(); }, text: I.ui('send') }),
-      reveal ? null : sentNote(st.id)
     ]);
   };
 
   R.alloc = function (st) {
+    const cr0 = C.CRISES[(st.pub && st.pub.crisis) || 'c1'] || C.CRISES.c1;
+    if (st.phase === 'card') {
+      frame([el('div', { class: 'paper notice small' }, [el('div', { class: 'notice-kicker', text: I.ui('eventCard') }), el('h2', { text: I.t(cr0.title) }), el('p', { text: I.t(cr0.body) }),
+        G.castCard('c1', C.CAST.c1.say, { cls: 'on-paper' })]), el('p', { class: 'muted', text: I.ui('watch') })]);
+      return;
+    }
     const loc = P.local[st.id] = P.local[st.id] || { a: {} };
     const ids = C.ACTORS.map(function (a) { return a.id; });
     ids.forEach(function (k) { if (loc.a[k] == null) loc.a[k] = 0; });
     const total = ids.reduce(function (s, k) { return s + loc.a[k]; }, 0);
     const reveal = st.phase === 'reveal';
     const closed = reveal || st.phase !== 'open' || timeUp();
-    const cr = C.CRISES[(st.pub && st.pub.crisis) || 'c3'];
+    const cr = cr0;
     P.pending = function () { if (!P.local[sentKey(st.id, 'open')] && total === 100) { send(st.id, { a: loc.a }); P.local[sentKey(st.id, 'open')] = true; } };
     const rows = C.ACTORS.map(function (a) {
       const set = function (d) {
@@ -700,27 +542,33 @@
 
   /* ---------- compass ---------- */
   function compass() {
-    const cards = ((P.local.cards || {}).a) || {};
     const f = P.final || {};
     const pf = C.PROFILES[f.profile] || C.PROFILES.balanced;
-    const zoneList = function (z) {
-      const items = C.CARDS.filter(function (c) { return cards[c.id] === z; });
-      if (!items.length) return el('p', { class: 'muted', text: '–' });
-      return el('ul', null, items.map(function (c) {
-        return el('li', { class: c.z === z ? 'agree' : 'differ' }, [I.t(c.t), c.z !== z ? el('em', { text: ' (' + (I.lang === 'en' ? 'reference: ' : 'kaynak görüş: ') + I.t(ZONES[c.z - 1]) + ')' }) : null]);
-      }));
-    };
+    const mapIds = C.STAGES.filter(function (s) { return s.type === 'map'; }).map(function (s) { return s.id; }).reverse();
+    let mine = {};
+    mapIds.some(function (id) { const p = P.local[id] && P.local[id].p; if (p && Object.keys(p).length) { mine = p; return true; } return false; });
+    const quads = { br: [], tr: [], tl: [], bl: [] };
+    C.MAP.tasks.forEach(function (t) { const xy = mine[t.id]; if (xy) quads[(xy[1] >= 50 ? 't' : 'b') + (xy[0] >= 50 ? 'r' : 'l')].push(I.t(t.t)); });
+    const exp = f.exp || {};
+    const en = I.lang === 'en';
     const d = new Date();
     X.clear(app);
     app.appendChild(el('div', { class: 'compass paper' }, [
-      el('div', { class: 'cp-head' }, [ui.logo('logo'), el('div', null, [el('b', { text: I.ui('compass') }), el('span', { text: X.pseudo(P.me) + '   ' + d.toLocaleDateString(I.lang === 'tr' ? 'tr-TR' : 'en-GB') })])]),
+      el('div', { class: 'cp-head' }, [ui.logo('logo'), el('div', null, [el('b', { text: I.ui('compass') }), el('span', { text: X.pseudo(P.me) + '   ' + d.toLocaleDateString(en ? 'en-GB' : 'tr-TR') })])]),
       el('div', { class: 'cp-profile' }, [el('b', { text: I.t(pf.t) }), el('span', { text: I.t(pf.d) })]),
-      el('h3', { text: I.t(C.UI.zone1) }), zoneList(1),
-      el('h3', { text: I.t(C.UI.zone2) }), zoneList(2),
-      el('h3', { text: I.t(C.UI.zone3) }), zoneList(3),
+      el('h3', { text: I.ui('compassMap') }),
+      el('div', { class: 'cp-quads' }, ['br', 'tr', 'tl', 'bl'].map(function (q) {
+        return el('div', { class: 'cp-q ' + q }, [el('b', { text: I.t(C.MAP.quads[q]) }), el('span', { text: quads[q].join(', ') || '–' })]);
+      })),
+      el('h3', { text: I.ui('compassExp') }),
+      el('p', { text: exp.n ? (en
+        ? exp.acc + ' of ' + exp.n + ' answers correct. Wrong suggestions followed: ' + (exp.fw || 0) + ' of ' + (exp.sw || 0) + '.'
+        : exp.n + ' sorudan ' + exp.acc + ' doğru yanıt. Uyulan yanlış öneri: ' + (exp.fw || 0) + ' / ' + (exp.sw || 0) + '.') : '–' }),
+      f.gov ? el('h3', { text: I.ui('compassGov') }) : null,
+      f.gov ? el('p', { text: f.gov.picks.map(measureLabel).join(', ') + '   (' + I.ui('govOverall') + ': ' + f.gov.overall + ' / 100)' }) : null,
       el('h3', { text: I.t(C.LECTURES.l_check.title) }),
       el('ol', { class: 'rules' }, C.RULES.map(function (r) { const s = I.t(r); const k = s.indexOf(':'); return el('li', null, [el('b', { text: s.slice(0, k) }), el('span', { text: s.slice(k + 1) })]); })),
-      (f.badges || []).length ? el('div', { class: 'badges' }, f.badges.map(function (b) { return el('span', { class: 'badge', text: I.t(C.BADGES[b]) }); })) : null,
+      (f.badges || []).length ? el('div', { class: 'badges' }, f.badges.filter(function (b) { return C.BADGES[b]; }).map(function (b) { return el('span', { class: 'badge', text: I.t(C.BADGES[b]) }); })) : null,
       el('p', { class: 'cp-foot', text: I.t(C.APP.name) + '   ' + C.APP.repo.replace('https://', '') }),
       el('div', { class: 'cp-actions' }, [
         el('button', { type: 'button', class: 'btn primary', onclick: function () { window.print(); }, text: I.ui('print') }),

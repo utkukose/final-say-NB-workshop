@@ -6,8 +6,8 @@
   I.init();
   const app = document.getElementById('app');
   const DESC = L(
-    'Üretken yapay zekânın yönetsel süreçlerdeki kullanımı, sınırları ve sorumluluk boyutu için hazırlanmış canlı ve oyunlaştırılmış bir eğitim uygulamasıdır. Katılımcılar telefonlarıyla masaya oturur, Kalem\'in Çarkı\'nda sıradaki token için tahminde bulunur ve istemi birlikte kurar. Kalem adlı deterministik üretken YZ simülatörünün yazdığı belgelerde hata arar, ara skorlarda ve final turunda yarışır, kararlarının sonuçlarını da projeksiyonda canlı olarak görür.',
-    'A live, gamified training application on the use, limits and accountability of generative AI in administrative processes. Participants take a seat at the table with their phones, guess the next token on Kalem\'s Wheel and build the prompt together. They hunt for errors in documents written by Kalem, a deterministic generative AI simulator, compete in the standings and the final round, and watch the consequences of their decisions live on the projector.'
+    'Üretken yapay zekânın yönetsel süreçlerdeki katkısı, sınırları ve sorumluluk boyutu için hazırlanmış canlı bir eğitim uygulamasıdır. Katılımcılar telefonlarıyla masaya oturur ve yönetim işlerini katkı ile risk açısından bir haritaya yerleştirir. Kalem adlı deterministik üretken YZ simülatörünün önerilerinin kararlarını nasıl etkilediğini kendi verileriyle görür, bir krizde sorumluluğu paylaştırır ve seçtikleri yönetişim önlemlerinin altı aylık sonuçlarını projeksiyonda izler.',
+    'A live training application on the contribution, limits and accountability of generative AI in administrative processes. Participants take a seat at the table with their phones and place management tasks on a map of contribution and risk. They see in their own data how the suggestions of Kalem, a deterministic generative AI simulator, shape their decisions, share out responsibility in a crisis and watch the six-month consequences of the governance measures they choose on the projector.'
   );
   const ACTIONS = [
     ['present.html', C.UI.present, L('Projeksiyon ekranı; canlı bir oda açar', 'Projector screen; opens a live room')],

@@ -4,7 +4,7 @@
 
 **Workshop on generative artificial intelligence in administrative processes: use, limits and responsibility**
 
-*A live board game for the projector and the phones: a room of managers bets on the next token, builds prompts together, hunts for errors in documents written by a deterministic generative AI simulator and watches the consequences of its decisions*
+*A live session for the projector and the phones: a room of managers maps where generative AI helps and where it harms, tests its own trust in the suggestions of a deterministic generative AI simulator, shares out responsibility in a crisis and watches six months of governance unfold*
 
 ![First version](https://img.shields.io/badge/first%20version-December%202026-566A73)
 ![Format](https://img.shields.io/badge/format-2--hour%20live%20workshop-1F5F8B)
@@ -33,15 +33,21 @@ IEEE Senior Member, ACM Professional Member
 
 ## About the workshop
 
-Final Say is a two-hour, in-person workshop for academic and administrative managers. It covers three questions about generative artificial intelligence (AI) in administrative work. Where can it be used? Where are its limits? Who is responsible for the result?
+Final Say is a two-hour, in-person workshop for academic and administrative managers. It asks three questions about generative artificial intelligence (AI) in administrative work. What can it contribute to management? Where are its limits and disadvantages? Who is responsible for the result, and how should a unit govern its use?
 
-The workshop runs entirely in this application and is played like a board game on a committee table. Participants join with their phones by scanning a QR code, choose their role (academic or administrative manager) and receive a character of their own, generated from their pseudonym with a wide range of skin tones, hair styles and colours, glasses and beards, including some unusual, abstract characters. The characters take seats in two mixed teams, Purple and Yellow. Each role is split evenly between the teams as people join, so the competition stays fair whatever the mix of the room. They bet on the next token on Kalem's Wheel, sort administrative tasks by risk, vote on the instructions of a prompt and flag suspicious sentences in AI-written documents. For each document, they also choose one decision: sign, edit, reject or ask an expert. Fictional staff of the university bring the cases and the crises, and Kalem itself appears as a fast and always confident character.
+The lecture and the activities run in this application. Participants join with their phones by scanning a QR code, choose their role (academic or administrative manager) and receive a character generated from their pseudonym. The characters take seats in two mixed teams, Red and White, and each role is split evenly between the teams as people join. Apart from joining, phones are used five times in two hours. Every activity is short and visual, so the time goes to the discussion rather than to reading.
 
-Every answer window has a countdown. Points, ranks and streaks appear on the phones after each activity, together with badges. Standings with a podium, the biggest climbers and a tug of war between the two teams follow the scored activities. A delayed crisis arrives as an event card, and the session ends with a quick final round, "Myth or fact?", and a final podium. The projector plays short sound effects, which the presenter can turn off.
+**Management map.** At the start, each participant places eight management tasks on a map of contribution and risk. The projector shows the room's averages and spread. At the end, the same map is filled in again and arrows show how each task moved.
 
-The documents are written by **Kalem**, a deterministic generative AI simulator built for the workshop. Kalem uses no language model and sends no data anywhere. It imitates how a language model writes, token by token, and produces realistic errors when the prompt invites them. The same prompt, temperature and seed value always give the same text, so every phone in the room reproduces the projector's document exactly.
+**Kalem's suggestion.** Six short questions with a chart, a table or a sentence. In each question, part of the room sees a confident suggestion from Kalem, which is right in some questions and wrong in others. The result compares those who saw the suggestion with those who did not. The room thus sees the benefit of AI assistance and automation bias in its own data [1, 2, 3, 4].
 
-All institutions, people, companies and numbers in the scenarios are fictional. The legal references are limited to published and binding texts: Turkish Law No. 6698 on personal data [3], two published documents of the Turkish Personal Data Protection Authority [1, 2], the Constitution of the Republic of Türkiye [5] and, as an international reference, the EU Artificial Intelligence Act [4].
+**Whose fault is it?** An event card reports that a letter drafted by Kalem was signed without being checked. It cited a non-existent article and gave a wrong deadline. Participants share 100 responsibility points among the AI tool, the vendor, the IT unit, the staff member, the manager who signed and the institution. The lecture then explains why the share given to the tool has no legal standing [9].
+
+**Six months later.** Each participant chooses three governance measures for their unit. A deterministic simulation runs each team's choices through six months of events and shows time saved, incidents, staff trust and compliance. No set of three measures gets through the six months without a problem, which leads to the lecture on governance as a package.
+
+Kalem, a deterministic generative AI simulator built for the workshop, appears as a character throughout. It writes on the projector token by token, produces realistic errors and is always sure of itself. Kalem uses no language model and sends no data anywhere.
+
+All institutions, people, companies and numbers in the scenarios are fictional. The evidence on productivity and on the limits of AI assistance comes from peer-reviewed studies [1, 2, 3, 4]. The legal references are limited to published and binding texts: two documents of the Turkish Personal Data Protection Authority [5, 6], Turkish Law No. 6698 on personal data [7], the EU Artificial Intelligence Act as an international reference [8] and the Constitution of the Republic of Türkiye [9].
 
 ## Use in other courses
 
@@ -49,22 +55,23 @@ The application and its content can be used at any level, in any course or in-se
 
 ## A look inside
 
-The screens below come from a rehearsal with 60 synthetic participants. Synthetic answers are used only for rehearsal and testing.
+The screens below come from a rehearsal with 61 synthetic participants. Synthetic answers are used only for rehearsal and testing.
 
 | | |
 |---|---|
-| ![Joining](screenshots/en/presenter-join.jpg) **Taking a seat.** Each participant chooses a role and receives a character. The characters drop into two mixed teams that split each role evenly. | ![Kalem's Wheel](screenshots/en/presenter-wheel.jpg) **Kalem's Wheel.** The room bets on the next token. The slices are Kalem's probabilities at the round's temperature, and the wheel decides. |
-| ![Meet Kalem](screenshots/en/presenter-kalem-intro.jpg) **Meet Kalem.** The first lecture scene introduces Kalem, the institution's AI tool, which is fast and always sure of itself. | ![A case arrives](screenshots/en/presenter-case-brief.jpg) **A case arrives.** A fictional member of staff brings each case. Here the deputy director wants Kalem to draft the letter. |
-| ![Task map](screenshots/en/presenter-task-map.jpg) **Task map.** Twelve administrative tasks are sorted by risk. The reveal shows the reference zones and the tasks that split the room. | ![Standings](screenshots/en/presenter-standings.jpg) **Standings.** A podium, the biggest climbers and a tug of war between the two teams follow the scored activities. |
-| ![Prompt vote](screenshots/en/presenter-prompt-vote.jpg) **Building the prompt.** The room votes on instructions, tone and temperature before the countdown ends. | ![Kalem writing](screenshots/en/presenter-kalem-writing.jpg) **Kalem writes.** Tokens stream onto the page while a panel shows the candidates for the next token and their probabilities. |
-| ![Error hunt](screenshots/en/presenter-error-hunt.jpg) **Error hunt.** Every flag from a phone tints the sentence on the projector, so the room sees its own red pen. | ![Reveal](screenshots/en/presenter-reveal.jpg) **Reveal.** Errors are explained, catch rates are compared by group and the room's decision is stamped on the document. |
-| ![Masking](screenshots/en/presenter-masking.jpg) **Masking before sending.** The reveal shows how often direct identifiers and special categories of data were masked. | ![Event card](screenshots/en/presenter-event-card.jpg) **Event card.** A crisis turns over on the table. Which crisis arrives depends on whether the room signed a flawed document. |
-| ![Final round](screenshots/en/presenter-final-round.jpg) **Final round.** "Myth or fact?" statements with a countdown, a stamp, the explanation and the fastest correct answer. | ![Results](screenshots/en/presenter-results.jpg) **Final podium.** The final ranking, the tug of war, a comparison of academic and administrative managers and the profile of the room close the session. |
+| ![Joining](screenshots/en/presenter-join.jpg) **Taking a seat.** Each participant chooses a role and receives a character. The characters drop into two mixed teams that split each role evenly. | ![Management map](screenshots/en/presenter-map.jpg) **Management map.** Eight tasks placed by contribution and risk. Grey dots are individual placements; labels mark the room's averages. |
+| ![Meet Kalem](screenshots/en/presenter-kalem-intro.jpg) **Meet Kalem.** The institution's AI tool explains how it writes, token by token, while the panel shows the candidates for the next token. | ![Evidence](screenshots/en/presenter-evidence.jpg) **Evidence.** Speed and quality gains from three studies, and the warning that gains are not the same for every task. |
+| ![Kalem at work](screenshots/en/presenter-kalem-at-work.jpg) **Kalem at work.** Kalem drafts an official letter on the projector, and the reveal explains each risky sentence. | ![Advantages and costs](screenshots/en/presenter-advantages.jpg) **Advantages and costs.** What the unit gains and what it pays, summed up as net gain. |
+| ![A question](screenshots/en/presenter-suggestion.jpg) **Kalem's suggestion.** A short, visual question. Part of the room sees Kalem's suggestion on their phones. | ![A wrong suggestion](screenshots/en/presenter-suggestion-reveal.jpg) **When Kalem is wrong.** The answer, Kalem's confident reason and the accuracy of those who saw the suggestion and those who did not. |
+| ![The room's experiment](screenshots/en/presenter-experiment.jpg) **The room's experiment.** Accuracy when Kalem was right and when it was wrong, with the share that followed the wrong suggestion. | ![Risks](screenshots/en/presenter-risks.jpg) **Disadvantages and risks.** Eight risks for an administrative unit, from hallucination to dependence on a single vendor. |
+| ![Event card](screenshots/en/presenter-event-card.jpg) **Event card.** The letter went out unchecked, and applicants object to a non-existent article and a wrong deadline. | ![Whose fault is it](screenshots/en/presenter-responsibility.jpg) **Whose fault is it?** The room's average shares of responsibility next to the legal position. |
+| ![Measures](screenshots/en/presenter-measures.jpg) **Choosing measures.** Eight governance measures with the live choices of the two teams. | ![Six months later](screenshots/en/presenter-six-months.jpg) **Six months later.** Each team's measures meet the same six events; the indicators and the overall result follow. |
+| ![The map moved](screenshots/en/presenter-map-shift.jpg) **Two hours later.** Arrows show how the room's view of each task changed during the session. | ![Results](screenshots/en/presenter-results.jpg) **Final podium.** The ranking, the two teams, academic and administrative managers compared, and the profile of the room. |
 
 | | | | |
 |---|---|---|---|
-| ![Phone bet](screenshots/en/phone-wheel-bet.jpg) | ![Phone points](screenshots/en/phone-points.jpg) | ![Phone hunt](screenshots/en/phone-error-hunt.jpg) | ![Phone results](screenshots/en/phone-results.jpg) |
-| Betting on the next token | Points, rank and streak | Hunting errors | Profile and badges |
+| ![Phone map](screenshots/en/phone-map.jpg) | ![Phone suggestion](screenshots/en/phone-suggestion.jpg) | ![Phone measures](screenshots/en/phone-measures.jpg) | ![Phone results](screenshots/en/phone-results.jpg) |
+| Placing tasks on the map | A question with Kalem's suggestion | Choosing three measures | Profile and badges |
 
 ## Who the workshop is for
 
@@ -72,33 +79,31 @@ The workshop is designed for academic managers (deans, directors, heads of depar
 
 ## Learning outcomes
 
-By the end of the workshop, participants are expected to explain how a generative AI model produces text and why fluent text can still be wrong. They should be able to distinguish tasks that AI can draft, tasks where it may only support a human decision and tasks where it should not be used. They should also be able to recognise hallucination, bias, disclosure of personal data, sycophancy and prompt injection in an AI-written document. Finally, they should be able to explain why responsibility for a signed document stays with people and the institution.
+By the end of the workshop, participants are expected to explain how a generative AI model produces text and why fluent text can still be wrong. They should be able to place administrative tasks by the contribution and the risk of generative AI and justify each place. They should also be able to recognise automation bias and the jagged frontier of AI assistance in their own decisions. Finally, they should be able to explain why responsibility stays with people and the institution, and to choose governance measures that balance gains and risks.
 
 ## How the session works
 
 | Section | Activity | Live data on the projector | Minutes |
 |---|---|---|---|
-| Opening | Cover, joining by QR code, three polls, trust thermometer | Characters on two team benches, poll bars by group, trust histogram | 12 |
-| Use | How generative AI writes, Kalem's Wheel (three rounds), where it helps, task map, standings, risk-based view | Token probabilities, wheel slices and the room's guesses, task distribution, podium | 28 |
-| Limits | Five limits, Case 1 (official letter), standings, five seeds, break, data protection, masking, Case 2 (supplier e-mail), standings | Prompt votes, error heat map, decisions, catch rates, masking rates, podium and climbers | 54 |
-| Responsibility | Event card (delayed crisis), sharing responsibility, six questions before signing | Crisis poll, average responsibility by party | 15 |
-| Closing | Final round "Myth or fact?", trust thermometer again, results, thanks | Answers and fastest correct answers, trust before and after, final podium, roles compared, profiles | 11 |
+| Opening | Cover, joining by QR code, management map (first placement) | Characters on two team benches, the room's map with averages and spread | 12 |
+| Use | How generative AI writes, one prompt with five seed values, generative AI across management functions, evidence on speed and quality, Kalem at work, advantages and costs | Token probabilities, five versions of one letter, Kalem's draft and its errors | 28 |
+| Limits | Kalem's suggestion (six questions), the jagged frontier and automation bias, disadvantages and risks, data protection, break | Answers to each question, accuracy with and without the suggestion, standings during the break | 32 |
+| Responsibility | Event card and sharing responsibility, the legal frame, six months later, governance as a package | Average responsibility by party, the measures of each team, month-by-month outcomes of both teams | 30 |
+| Closing | Management map (second placement), the manager's checklist, results, thanks | Arrows from the first map to the second, final podium, roles compared, profiles | 18 |
 
-Each participant leaves with a personal *unit AI compass*: their own task map, their profile, their badges and six questions to ask before signing. It can be printed or saved as a PDF from the phone.
+Each participant leaves with a personal *unit AI compass*: their own map of tasks, their result in the suggestion experiment, the measures they chose, their profile, their badges and the manager's checklist. It can be printed or saved as a PDF from the phone.
 
 ## How points are earned
 
 | Activity | Points | Badge |
 |---|---|---|
-| Kalem's Wheel | +10 if the wheel stops on the chosen token, +5 for choosing the most likely token | Probability Reader: the most likely token in two rounds |
-| Task map | +10 for each task placed in its reference zone | Risk Mapper: at least 10 of 12 tasks |
-| Error hunt | +20 for each error caught, −5 for each false flag, and points for the decision (on a flawed text: edit or expert +15, reject +5, sign −20) | One badge for each kind of error caught, such as Hallucination Hunter |
-| Masking | +5 for each item that must be masked, +5 more for special categories of data, −3 for each unnecessary mask | Privacy Shield: everything required and nothing else |
-| Sharing responsibility | +10 for giving the AI tool 5 points or fewer | Decision Ownership |
-| Final round | +10 for a correct answer and up to +10 more for speed | Myth Buster: at least 5 of 6 |
-| Any five scored activities in a row with points | | Unbroken Streak |
+| Management map | +5 for placing at least six of the eight tasks | Risk Mapper: both maps completed |
+| Kalem's suggestion | +10 for each correct answer and up to +5 more for speed | Sharp Eye: saw a wrong suggestion and followed none; Full Marks: all six correct |
+| Sharing responsibility | +5 for taking part and +5 more for giving the AI tool 5 points or fewer | Decision Ownership |
+| Six months later | The overall result (0 to 100) of the participant's own three measures, divided by five | Governance Architect: an overall result of 60 or more |
+| Points in five scored activities in a row (each question of Kalem's suggestion counts as one) | | Unbroken Streak |
 
-Speed earns points only in the final round. In the error hunt and the other activities, careful work is rewarded, which matches the message of the workshop.
+Each participant sees Kalem's suggestion in three of the six questions: two where it is right and one where it is wrong, or the reverse. The assignment is derived from the participant's pseudonymous identifier, so it stays the same after a reconnection.
 
 ## Kalem: a deterministic generative AI simulator
 
@@ -115,23 +120,24 @@ Kalem writes each document from a plan. For every sentence, it chooses among com
 | Prompt injection | The e-mail is summarised without precautions | The prompt marks the e-mail as data and forbids following its instructions (the risk remains) |
 | Overclaiming | Persuasive tone, high temperature | Formal tone, uncertainty instruction |
 
-The five scenarios together allow more than 1.36 million distinct texts in each language. Kalem's Wheel uses the same softmax and temperature on a single token, so the room can see how the probabilities become slices of the wheel. After a reveal, the presenter can also show a counterfactual run. It uses the same seed value with every instruction added, or with none if the room had already chosen them all.
+The five scenarios together allow more than 1.36 million distinct texts in each language. In Kalem at work, the presenter can also show a counterfactual run after the reveal. It uses the same seed value and temperature with every protective instruction added.
 
 ## Architecture and privacy
 
 - `docs/` holds the web application. It is plain HTML, CSS and JavaScript and is published with GitHub Pages.
 - `server/` holds a small FastAPI application. It connects the projector and the phones through WebSockets and serves the same web application.
-- The phones need only the parameters of a document (scenario, instructions, tone, temperature and seed value). Each phone generates the document itself and checks a hash against the projector's version.
+- The questions, the visuals and the rules of the six-month simulation are kept in one content file. The projector sends the rules with the reveal; the server and the browser run the same evaluator, which is checked for all 56 possible choices of three measures.
 - Comparisons between academic and administrative managers appear only when both groups have at least five participants, so that no one is singled out.
+- The room's map is revealed only after the answer window closes, so that early placements do not steer the others.
 - No name, e-mail address or password is requested. Participants receive random pseudonyms such as *Careful Seal 27*. The server keeps answers only in memory and forgets a room ten hours after it was created.
 - The server closes each answer window when its countdown ends, with a short grace period.
 - Sound effects are synthesised in the browser. No audio file is loaded.
-- If the live server cannot be reached, the projector switches to an offline room mode and the room votes by show of hands.
+- If the live server cannot be reached, the projector switches to an offline room mode and the room answers by show of hands.
 
 ## Running the materials
 
-- **Alone, in the browser:** [solo.html](https://utkukose.github.io/final-say-NB-workshop/solo.html) offers the Kalem lab, the task map and the masking exercise without a server.
-- **Live session:** open `present.html` on the presenter's computer and project it. The top bar shows the room code. Participants scan the QR code or open `join.html` and type the code. The session is run from the keyboard. `→`, `Space` or `PageDown` moves forward, `←` or `PageUp` returns to the previous activity and `Shift + ←` goes back one step. A presentation clicker therefore works as well. `S` completes the streaming at once. In demonstrations, `T` changes the temperature and `N` changes the seed value. On the brief of a case, keys `1` to `5` choose the scenario. After a reveal, `C` opens the counterfactual comparison. `+` adds 15 seconds to the countdown and `M` turns the sound on or off. `Q` shows the join code, `L` switches the language, `F` toggles full screen, `H` lists the keys and `X` resets the room.
+- **Alone, in the browser:** [solo.html](https://utkukose.github.io/final-say-NB-workshop/solo.html) offers the Kalem lab, a task map and a masking exercise without a server.
+- **Live session:** open `present.html` on the presenter's computer and project it. The top bar shows the room code. Participants scan the QR code or open `join.html` and type the code. The session is run from the keyboard. `→`, `Space` or `PageDown` moves forward, `←` or `PageUp` returns to the previous activity and `Shift + ←` goes back one step. A presentation clicker therefore works as well. `S` completes the streaming at once. In the demonstrations, `T` changes the temperature and `N` changes the seed value. On the task step of Kalem at work, keys `1` to `5` choose the scenario, and after its reveal, `C` opens the counterfactual comparison. `+` adds 15 seconds to the countdown and `M` turns the sound on or off. `Q` shows the join code, `L` switches the language, `F` toggles full screen, `H` lists the keys and `X` resets the room. In offline mode, the presenter clicks the three measures the room chose in Six months later.
 - **Server:** `docker compose up -d --build` starts the server on `127.0.0.1:8091`. A reverse proxy publishes it over HTTPS. See [deploy/DEPLOY.md](deploy/DEPLOY.md).
 - **Local test:** `pip install -r server/requirements.txt` and `python -m uvicorn server.app:app --port 8091`, then open `http://localhost:8091/present.html`.
 - **Rehearsal:** `python tools/loadtest.py --base http://localhost:8091 --room <code> --n 60` adds synthetic participants. Synthetic answers must never be presented to an audience as real data.
@@ -146,15 +152,23 @@ The characters are generated with DiceBear from the Personas designs by Draftbit
 
 ## References cited on this page
 
-[1] Kişisel Verileri Koruma Kurumu. (2025, November 24). *Üretken Yapay Zekâ ve Kişisel Verilerin Korunması Rehberi (15 Soruda)* [Guide on generative AI and the protection of personal data, in 15 questions]. https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda
+[1] Noy, S., & Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. *Science*, *381*(6654), 187–192. https://doi.org/10.1126/science.adh2586
 
-[2] Kişisel Verileri Koruma Kurumu. (2026, March 5). *İş Yerlerinde Üretken Yapay Zekâ Araçlarının Kullanımı* [Use of generative AI tools in workplaces]. https://www.kvkk.gov.tr/Icerik/8674/is-yerlerinde-uretken-yapay-zeka-araclarinin-kullanimi
+[2] Brynjolfsson, E., Li, D., & Raymond, L. (2025). Generative AI at work. *The Quarterly Journal of Economics*, *140*(2), 889–942. https://doi.org/10.1093/qje/qjae044
 
-[3] Law No. 6698 on the Protection of Personal Data (Kişisel Verilerin Korunması Kanunu). *Resmî Gazete*, No. 29677, 7 April 2016. https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5
+[3] Dell'Acqua, F., McFowland, E., III, Mollick, E., Lifshitz, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. *Organization Science*, *37*(2), 403–423. https://doi.org/10.1287/orsc.2025.21838
 
-[4] Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). *Official Journal of the European Union*, 12 July 2024. http://data.europa.eu/eli/reg/2024/1689/oj
+[4] Parasuraman, R., & Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. *Human Factors*, *52*(3), 381–410. https://doi.org/10.1177/0018720810376055
 
-[5] Constitution of the Republic of Türkiye (Türkiye Cumhuriyeti Anayasası), Law No. 2709, Articles 125 and 129. https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5
+[5] Kişisel Verileri Koruma Kurumu. (2025, November 24). *Üretken Yapay Zekâ ve Kişisel Verilerin Korunması Rehberi (15 Soruda)* [Guide on generative AI and the protection of personal data, in 15 questions]. https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda
+
+[6] Kişisel Verileri Koruma Kurumu. (2026, March 5). *İş Yerlerinde Üretken Yapay Zekâ Araçlarının Kullanımı* [Use of generative AI tools in workplaces]. https://www.kvkk.gov.tr/Icerik/8674/is-yerlerinde-uretken-yapay-zeka-araclarinin-kullanimi
+
+[7] Law No. 6698 on the Protection of Personal Data (Kişisel Verilerin Korunması Kanunu). *Resmî Gazete*, No. 29677, 7 April 2016. https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5
+
+[8] Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). *Official Journal of the European Union*, 12 July 2024. http://data.europa.eu/eli/reg/2024/1689/oj
+
+[9] Constitution of the Republic of Türkiye (Türkiye Cumhuriyeti Anayasası), Law No. 2709, Articles 125 and 129. https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5
 
 ## Human-AI collaboration
 

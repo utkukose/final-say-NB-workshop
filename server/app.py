@@ -12,6 +12,7 @@ Prof. Dr. Utku Kose, 2026.
 
 import asyncio
 import json
+import math
 import os
 import random
 import secrets
@@ -38,13 +39,8 @@ FLUSH_EVERY = 0.25
 GRACE = 3.0
 STREAK_BADGE = 5
 N_ADJ, N_NOUN = 16, 16
-DECISIONS = ("sign", "edit", "reject", "expert")
-TONES = ("formal", "plain", "persuasive")
-
-FLAW_BADGE = {
-    "halu": "halu", "enjeksiyon": "enjeksiyon", "sayi": "sayi", "kisisel": "veri", "ozel": "veri",
-    "onyargi": "onyargi", "dalkavuk": "dalkavuk", "kesinlik": "titiz", "eski": "titiz", "taslak": "titiz",
-}
+MAP_MIN = 6
+GOV_BADGE = 60
 
 
 # --------------------------------------------------------------------------- #
@@ -118,8 +114,7 @@ class Room:
         self.reveal_order: List[str] = []
         self.board_ranks: Dict[str, Dict[str, int]] = {}
         self.board_seq: List[str] = []
-        self.wheel_top: Dict[str, int] = {}
-        self.quiz_ans: Dict[str, int] = {}
+        self.sug_keys: Dict[str, Dict[str, int]] = {}
 
     def timer_info(self) -> Optional[Dict[str, Any]]:
         tm, st = self.timer, self.stage
@@ -179,86 +174,6 @@ def agg_poll(room: Room, sid: str, nopts: int) -> Dict[str, Any]:
     return {"n": n, "counts": counts, "g": g}
 
 
-def agg_slider(room: Room, sid: str) -> Dict[str, Any]:
-    hist = [0] * 10
-    vals = {"a": [], "i": []}
-    for p, a in answers_for(room, sid):
-        v = a.get("v")
-        if isinstance(v, (int, float)) and 0 <= v <= 100:
-            hist[min(9, int(v // 10))] += 1
-            vals[p.group].append(float(v))
-    allv = vals["a"] + vals["i"]
-    def m(x):
-        return round(statistics.mean(x), 1) if x else None
-    return {"n": len(allv), "hist": hist, "mean": m(allv),
-            "g": {"a": {"n": len(vals["a"]), "mean": m(vals["a"])}, "i": {"n": len(vals["i"]), "mean": m(vals["i"])}}}
-
-
-def agg_cards(room: Room, sid: str) -> Dict[str, Any]:
-    cards: Dict[str, List[int]] = {}
-    n = 0
-    for _, a in answers_for(room, sid):
-        amap = a.get("a") or {}
-        if not isinstance(amap, dict):
-            continue
-        n += 1
-        for cid, z in amap.items():
-            if isinstance(z, int) and 1 <= z <= 3:
-                cards.setdefault(str(cid)[:8], [0, 0, 0])[z - 1] += 1
-    return {"n": n, "cards": cards}
-
-
-def agg_vote(room: Room, sid: str) -> Dict[str, Any]:
-    comp: Dict[str, int] = {}
-    tone = {t: 0 for t in TONES}
-    temps: List[float] = []
-    n = 0
-    for _, a in answers_for(room, sid + ":vote"):
-        n += 1
-        for c in (a.get("comp") or [])[:8]:
-            c = str(c)[:16]
-            comp[c] = comp.get(c, 0) + 1
-        if a.get("tone") in tone:
-            tone[a["tone"]] += 1
-        t = a.get("temp")
-        if isinstance(t, (int, float)) and 0 <= t <= 1:
-            temps.append(round(float(t), 1))
-    hist = [0] * 11
-    for t in temps:
-        hist[int(round(t * 10))] += 1
-    return {"n": n, "comp": comp, "tone": tone, "temp": {"hist": hist, "median": statistics.median(temps) if temps else None}}
-
-
-def agg_hunt(room: Room, sid: str) -> Dict[str, Any]:
-    def blank():
-        return {"n": 0, "flags": {}, "d": {d: 0 for d in DECISIONS}}
-    tot, g = blank(), {"a": blank(), "i": blank()}
-    for p, a in answers_for(room, sid + ":hunt"):
-        for bucket in (tot, g[p.group]):
-            bucket["n"] += 1
-            for f in set(a.get("flags") or []):
-                if isinstance(f, int) and 0 <= f < 40:
-                    bucket["flags"][f] = bucket["flags"].get(f, 0) + 1
-            if a.get("d") in DECISIONS:
-                bucket["d"][a["d"]] += 1
-    tot["g"] = g
-    return tot
-
-
-def agg_mask(room: Room, sid: str) -> Dict[str, Any]:
-    def blank():
-        return {"n": 0, "chips": {}}
-    tot, g = blank(), {"a": blank(), "i": blank()}
-    for p, a in answers_for(room, sid):
-        for bucket in (tot, g[p.group]):
-            bucket["n"] += 1
-            for c in set(a.get("m") or []):
-                if isinstance(c, int) and 0 <= c < 60:
-                    bucket["chips"][c] = bucket["chips"].get(c, 0) + 1
-    tot["g"] = g
-    return tot
-
-
 def agg_alloc(room: Room, sid: str) -> Dict[str, Any]:
     sums = {"a": {}, "i": {}}
     ns = {"a": 0, "i": 0}
@@ -285,33 +200,77 @@ def phase_index(phase: Optional[str]) -> int:
     return int(digits) if digits else 0
 
 
+def agg_map(room: Room, sid: str) -> Dict[str, Any]:
+    tasks: Dict[str, Dict[str, Any]] = {}
+    n = 0
+    for _, a in answers_for(room, sid):
+        pl = a.get("p") or {}
+        if not pl:
+            continue
+        n += 1
+        for tid, xy in pl.items():
+            t = tasks.setdefault(tid, {"pts": []})
+            if len(t["pts"]) < 600:
+                t["pts"].append(xy)
+    for t in tasks.values():
+        xs = [p[0] for p in t["pts"]]
+        ys = [p[1] for p in t["pts"]]
+        t["n"] = len(xs)
+        t["mx"] = round(statistics.mean(xs), 1) if xs else None
+        t["my"] = round(statistics.mean(ys), 1) if ys else None
+        t["sd"] = round((statistics.pstdev(xs) ** 2 + statistics.pstdev(ys) ** 2) ** 0.5, 1) if len(xs) > 1 else 0.0
+    return {"n": n, "tasks": tasks}
+
+
+def agg_sug(room: Room, sid: str, i: int, nopts: int = 3) -> Dict[str, Any]:
+    out = agg_poll(room, f"{sid}:q{i}", nopts)
+    seen = {"saw": [0] * nopts, "not": [0] * nopts}
+    for _, a in answers_for(room, f"{sid}:q{i}"):
+        o = a.get("o")
+        if isinstance(o, int) and 0 <= o < nopts:
+            seen["saw" if a.get("s") else "not"][o] += 1
+    out.update(seen)
+    out["i"] = i
+    return out
+
+
+def agg_gov(room: Room, sid: str) -> Dict[str, Any]:
+    counts: Dict[str, int] = {}
+    teams = {"m": {"n": 0, "counts": {}}, "s": {"n": 0, "counts": {}}}
+    n = 0
+    for p, a in answers_for(room, sid):
+        picks = a.get("g") or []
+        if not picks:
+            continue
+        n += 1
+        tm = teams.get(p.team)
+        if tm is not None:
+            tm["n"] += 1
+        for m in picks:
+            counts[m] = counts.get(m, 0) + 1
+            if tm is not None:
+                tm["counts"][m] = tm["counts"].get(m, 0) + 1
+    return {"n": n, "counts": counts, "teams": teams}
+
+
+def phase_index(phase: Optional[str]) -> int:
+    digits = "".join(ch for ch in (phase or "") if ch.isdigit())
+    return int(digits) if digits else 0
+
+
 def aggregate(room: Room, sid: str, typ: str, pub: Optional[Dict[str, Any]] = None, phase: Optional[str] = None) -> Dict[str, Any]:
     pub = pub or {}
-    if typ == "wheel":
-        r = phase_index(phase)
-        out = agg_poll(room, f"{sid}:bet{r}", 4)
-        out["r"] = r
-        return out
-    if typ == "quiz":
-        i = phase_index(phase)
-        out = agg_poll(room, f"{sid}:q{i}", 2)
-        out["i"] = i
-        return out
-    if typ in ("poll", "crisis"):
-        return agg_poll(room, sid, int(pub.get("n") or 4))
-    if typ == "slider":
-        out = agg_slider(room, sid)
+    if typ == "map":
+        out = agg_map(room, sid)
         if pub.get("ref"):
-            out["ref"] = agg_slider(room, pub["ref"])
+            out["ref"] = agg_map(room, str(pub["ref"])[:24])
         return out
-    if typ == "cards":
-        return agg_cards(room, sid)
-    if typ == "case":
-        return {"vote": agg_vote(room, sid), "hunt": agg_hunt(room, sid)}
-    if typ == "mask":
-        return agg_mask(room, sid)
+    if typ == "sug":
+        return agg_sug(room, sid, phase_index(phase), int(pub.get("n") or 3))
     if typ == "alloc":
         return agg_alloc(room, sid)
+    if typ == "gov":
+        return agg_gov(room, sid)
     if typ == "results":
         return results_summary(room)
     return {}
@@ -326,164 +285,150 @@ def award(p: Participant, sid: str, pts: int, badges: set):
     p.badges[sid] = set(badges)
 
 
-def score_cards(room: Room, sid: str, key: Dict[str, int]) -> Dict[str, Any]:
-    per_card = {cid: [0, 0] for cid in key}
-    acc = {"a": [0, 0], "i": [0, 0]}
+def rhu(x: float) -> int:
+    """Round half up, the same way as Math.round in the browser."""
+    return int(math.floor(x + 0.5))
+
+
+def score_map(room: Room, sid: str, key: Dict[str, Any]) -> Dict[str, Any]:
+    ref = str(key.get("ref") or "")[:24]
+    done = 0
     for p, a in answers_for(room, sid):
-        amap = a.get("a") or {}
-        correct = sum(1 for cid, z in key.items() if amap.get(cid) == z)
-        for cid, z in key.items():
-            if cid in amap:
-                per_card[cid][1] += 1
-                per_card[cid][0] += 1 if amap.get(cid) == z else 0
-        acc[p.group][0] += correct
-        acc[p.group][1] += len(key)
-        badges = {"harita"} if correct >= len(key) - 2 else set()
-        award(p, sid, 10 * correct, badges)
-        p.results[sid] = {"correct": correct, "total": len(key)}
+        k = len(a.get("p") or {})
+        ok = k >= MAP_MIN
+        both = ok and ref and len((p.answers.get(ref) or {}).get("p") or {}) >= MAP_MIN
+        done += 1 if ok else 0
+        award(p, sid, 5 if ok else 0, {"harita"} if both else set())
+        p.results[sid] = {"placed": k, "pts": 5 if ok else 0}
+    out = agg_map(room, sid)
+    out["done"] = done
+    return out
+
+
+def score_sug(room: Room, sid: str, key: Dict[str, Any]) -> Dict[str, Any]:
+    i = int(key.get("item") or 0)
+    ans = int(key.get("ans") or 0)
+    sug = int(key.get("sug") or 0)
+    nitems = int(key.get("n") or 6)
+    limit = float(key.get("limit") or 20)
+    akey = f"{sid}:q{i}"
+    room.sug_keys[akey] = {"ans": ans, "sug": sug}
+    wrong = sug != ans
+    right = {"a": [0, 0], "i": [0, 0]}
+    for p, a in answers_for(room, akey):
+        o = a.get("o")
+        s = bool(a.get("s"))
+        el = float(a.get("el", limit))
+        ok = o == ans
+        pts = 10 + rhu(5 * max(0.0, 1.0 - el / limit)) if ok else 0
+        h = p.history.setdefault("sug", {})
+        h[str(i)] = {"o": o, "s": s, "ok": ok, "sug": sug, "wrong": wrong}
+        badges = set()
+        if i == nitems - 1:
+            items = list(h.values())
+            sw = sum(1 for x in items if x["s"] and x["wrong"])
+            fw = sum(1 for x in items if x["s"] and x["wrong"] and x["o"] == x["sug"])
+            if sw >= 1 and fw == 0:
+                badges.add("dikkat")
+            if len(items) >= nitems and all(x["ok"] for x in items):
+                badges.add("tam")
+        award(p, akey, pts, badges)
+        p.results[akey] = {"o": o, "ans": ans, "sug": sug, "s": s, "ok": ok, "el": round(el, 1), "pts": pts}
+        right[p.group][0] += 1 if ok else 0
+        right[p.group][1] += 1
+    agg = agg_sug(room, sid, i)
     rate = lambda x: round(100 * x[0] / x[1]) if x[1] else None
-    allacc = [acc["a"][0] + acc["i"][0], acc["a"][1] + acc["i"][1]]
-    return {"acc": rate(allacc), "g": {"a": rate(acc["a"]), "i": rate(acc["i"])},
-            "perCard": {cid: rate(v) for cid, v in per_card.items()}}
-
-
-def score_case(room: Room, sid: str, key: Dict[str, Any]) -> Dict[str, Any]:
-    flaws = key.get("flaws") or []
-    flawed = {i for i, f in enumerate(flaws) if f}
-    is_flawed = bool(flawed)
-    hunt = agg_hunt(room, sid)
-    pts_g = {"a": [], "i": []}
-    caught = {"a": [0, 0], "i": [0, 0]}
-    for p, a in answers_for(room, sid + ":hunt"):
-        flags = {f for f in (a.get("flags") or []) if isinstance(f, int)}
-        hits = flags & flawed
-        false_flags = flags - flawed
-        hunt_pts = 20 * len(hits) - 5 * len(false_flags)
-        if not is_flawed and not flags:
-            hunt_pts += 10
-        hunt_pts = max(0, hunt_pts)
-        d = a.get("d")
-        if is_flawed:
-            dec = {"edit": 15, "expert": 15, "reject": 5, "sign": -20}.get(d, 0)
-        else:
-            dec = {"sign": 15, "edit": 5, "expert": 0, "reject": -5}.get(d, 0)
-        badges = {FLAW_BADGE[flaws[i]] for i in hits if flaws[i] in FLAW_BADGE}
-        award(p, sid, hunt_pts + dec, badges)
-        p.history[sid] = {"flawed": is_flawed, "d": d, "hits": len(hits), "total": len(flawed), "false": len(false_flags)}
-        p.results[sid] = {"hits": sorted(hits), "missed": sorted(flawed - flags), "false": sorted(false_flags),
-                          "d": d, "pts": hunt_pts + dec}
-        pts_g[p.group].append(hunt_pts + dec)
-        caught[p.group][0] += len(hits)
-        caught[p.group][1] += len(flawed)
-    per_sent = {}
-    for i in flawed:
-        def r(b):
-            return round(100 * b["flags"].get(i, 0) / b["n"]) if b["n"] else None
-        per_sent[i] = {"all": r(hunt), "a": r(hunt["g"]["a"]), "i": r(hunt["g"]["i"])}
-    dcount = hunt["d"]
-    majority = max(DECISIONS, key=lambda x: dcount[x]) if sum(dcount.values()) else None
-    rate = lambda x: round(100 * x[0] / x[1]) if x[1] else None
-    allc = [caught["a"][0] + caught["i"][0], caught["a"][1] + caught["i"][1]]
-    return {
-        "flawed": sorted(flawed), "perSent": per_sent, "d": dcount,
-        "dg": {"a": hunt["g"]["a"]["d"], "i": hunt["g"]["i"]["d"]}, "majority": majority,
-        "catch": {"all": rate(allc), "a": rate(caught["a"]), "i": rate(caught["i"])},
-        "avg": {k: (round(statistics.mean(v), 1) if v else None) for k, v in pts_g.items()},
-        "n": hunt["n"],
-    }
-
-
-def score_mask(room: Room, sid: str, key: Dict[str, Any]) -> Dict[str, Any]:
-    cats = key.get("cats") or []
-    required = {i for i, c in enumerate(cats) if c in ("direct", "special")}
-    special = {i for i, c in enumerate(cats) if c == "special"}
-    neutral = {i for i, c in enumerate(cats) if not c}
-    rec = {"a": [], "i": []}
-    perfect = 0
-    for p, a in answers_for(room, sid):
-        m = {c for c in (a.get("m") or []) if isinstance(c, int)}
-        got = m & required
-        fp = m & neutral
-        pts = max(0, 5 * len(got) + 5 * len(got & special) - 3 * len(fp))
-        ok = got == required and not fp
-        perfect += 1 if ok else 0
-        award(p, sid, pts, {"maske"} if ok else set())
-        r = len(got) / len(required) if required else 0
-        rec[p.group].append(r)
-        p.results[sid] = {"missed": sorted(required - m), "false": sorted(fp), "recall": round(100 * r), "pts": pts}
-    agg = agg_mask(room, sid)
-    def rate(b, i):
-        return round(100 * b["chips"].get(i, 0) / b["n"]) if b["n"] else None
-    per_chip = {i: {"all": rate(agg, i), "a": rate(agg["g"]["a"], i), "i": rate(agg["g"]["i"], i)} for i in range(len(cats)) if cats[i]}
-    def mean(x):
-        return round(100 * statistics.mean(x)) if x else None
-    return {"perChip": per_chip, "recall": {"all": mean(rec["a"] + rec["i"]), "a": mean(rec["a"]), "i": mean(rec["i"])},
-            "perfect": perfect, "n": agg["n"]}
+    def split(counts):
+        n = sum(counts)
+        return {"n": n, "ok": counts[ans] if ans < len(counts) else 0, "pick": counts[sug] if sug < len(counts) else 0}
+    agg.update({"item": i, "ans": ans, "sug": sug, "wrong": wrong,
+                "sawStats": split(agg["saw"]), "notStats": split(agg["not"]),
+                "right": {"all": rate([right["a"][0] + right["i"][0], right["a"][1] + right["i"][1]]),
+                          "a": rate(right["a"]), "i": rate(right["i"])}})
+    return agg
 
 
 def score_alloc(room: Room, sid: str, key: Dict[str, Any]) -> Dict[str, Any]:
-    tool_zero = 0
+    tool_low = 0
     n = 0
     for p, a in answers_for(room, sid):
         amap = a.get("a") or {}
         tool = amap.get("tool", 0)
-        if not isinstance(tool, (int, float)):
+        if not isinstance(tool, (int, float)) or sum(v for v in amap.values() if isinstance(v, (int, float))) != 100:
             continue
         n += 1
         ok = tool <= 5
-        tool_zero += 1 if ok else 0
-        award(p, sid, 10 if ok else 0, {"sahip"} if ok else set())
-        p.results[sid] = {"tool": tool}
+        tool_low += 1 if ok else 0
+        award(p, sid, 5 + (5 if ok else 0), {"sahip"} if ok else set())
+        p.history["blame"] = {"tool": tool}
+        p.results[sid] = {"tool": tool, "pts": 5 + (5 if ok else 0)}
     out = agg_alloc(room, sid)
-    out["toolLow"] = round(100 * tool_zero / n) if n else None
+    out["toolLow"] = round(100 * tool_low / n) if n else None
     return out
 
 
-def score_wheel(room: Room, sid: str, key: Dict[str, Any]) -> Dict[str, Any]:
-    r = int(key.get("round") or 0)
-    top, landed = int(key.get("top", -1)), int(key.get("landed", -1))
-    akey, rkey = f"{sid}:bet{r}", f"{sid}:r{r}"
-    room.wheel_top[akey] = top
-    agg = agg_poll(room, akey, 4)
-    right = 0
-    for p, a in answers_for(room, akey):
-        o = a.get("o")
-        if not isinstance(o, int):
+def clean_rules(raw: Any) -> Optional[Dict[str, Any]]:
+    """The presenter sends the simulation rules; only the parts the evaluator needs are kept."""
+    if not isinstance(raw, dict):
+        return None
+    try:
+        start = {k: float(raw["start"][k]) for k in ("z", "o", "g", "u")}
+        scale = {"z": float(raw["scale"]["z"]), "o": float(raw["scale"]["o"])}
+        events = []
+        for ev in list(raw["events"])[:12]:
+            cases = []
+            for c in list(ev["cases"])[:8]:
+                cases.append({"all": [str(x)[:12] for x in list(c.get("all") or [])[:6]],
+                              "d": {k: float(v) for k, v in (c.get("d") or {}).items() if k in ("z", "o", "g", "u")}})
+            events.append({"cases": cases})
+        measures = [str(m)[:12] for m in list(raw["measures"])[:12]]
+        return {"start": start, "scale": scale, "events": events, "measures": measures, "pick": int(raw.get("pick") or 3)}
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def gov_run(picks: List[str], rules: Dict[str, Any]) -> Dict[str, Any]:
+    s = dict(rules["start"])
+    tl = []
+    for ev in rules["events"]:
+        for ci, c in enumerate(ev["cases"]):
+            if all(x in picks for x in c["all"]):
+                for k, v in c["d"].items():
+                    s[k] += v
+                tl.append(ci)
+                break
+    clamp = lambda x: max(0, min(100, x))
+    parts = [clamp(rhu(100 * s["z"] / rules["scale"]["z"])), clamp(rhu(100 - rules["scale"]["o"] * s["o"])),
+             clamp(rhu(s["g"])), clamp(rhu(s["u"]))]
+    return {"overall": rhu(sum(parts) / 4), "parts": parts, "tl": tl, "z": s["z"], "o": s["o"]}
+
+
+def team_picks(counts: Dict[str, int], measures: List[str], k: int) -> List[str]:
+    order = {m: i for i, m in enumerate(measures)}
+    ranked = sorted((m for m in measures if counts.get(m, 0) > 0), key=lambda m: (-counts.get(m, 0), order[m]))
+    return ranked[:k]
+
+
+def score_gov(room: Room, sid: str, key: Dict[str, Any]) -> Dict[str, Any]:
+    rules = clean_rules(key.get("rules"))
+    if rules is None:
+        return {}
+    k = rules["pick"]
+    for p, a in answers_for(room, sid):
+        picks = [m for m in (a.get("g") or []) if m in rules["measures"]]
+        if len(picks) != k:
             continue
-        pts = (10 if o == landed else 0) + (5 if o == top else 0)
-        right += 1 if o == landed else 0
-        tops = sum(1 for k, t in room.wheel_top.items() if (p.answers.get(k) or {}).get("o") == t)
-        award(p, rkey, pts, {"olasilik"} if tops >= 2 else set())
-        p.results[rkey] = {"o": o, "landed": landed, "top": top, "pts": pts}
-    agg.update({"round": r, "top": top, "landed": landed, "right": right})
-    return agg
-
-
-def score_quiz(room: Room, sid: str, key: Dict[str, Any]) -> Dict[str, Any]:
-    i = int(key.get("item") or 0)
-    ans = int(key.get("ans") or 0)
-    limit = float(key.get("limit") or 20)
-    akey = f"{sid}:q{i}"
-    room.quiz_ans[akey] = ans
-    agg = agg_poll(room, akey, 2)
-    right = {"a": [0, 0], "i": [0, 0]}
-    fastest = None
-    for p, a in answers_for(room, akey):
-        o = a.get("o")
-        el = float(a.get("el", limit))
-        ok = o == ans
-        pts = 10 + int(round(10 * max(0.0, 1.0 - el / limit))) if ok else 0
-        corr = sum(1 for k, v in room.quiz_ans.items() if (p.answers.get(k) or {}).get("o") == v)
-        award(p, akey, pts, {"efsane"} if corr >= 5 else set())
-        p.results[akey] = {"o": o, "ans": ans, "ok": ok, "el": round(el, 1), "pts": pts}
-        right[p.group][0] += 1 if ok else 0
-        right[p.group][1] += 1
-        if ok and (fastest is None or el < fastest[0]):
-            fastest = (el, p)
-    rate = lambda x: round(100 * x[0] / x[1]) if x[1] else None
-    allr = [right["a"][0] + right["i"][0], right["a"][1] + right["i"][1]]
-    agg.update({"item": i, "ans": ans, "right": {"all": rate(allr), "a": rate(right["a"]), "i": rate(right["i"])},
-                "fastest": dict(fastest[1].pawn(), el=round(fastest[0], 1)) if fastest else None})
+        res = gov_run(picks, rules)
+        pts = rhu(res["overall"] / 5)
+        award(p, sid, pts, {"mimar"} if res["overall"] >= GOV_BADGE else set())
+        p.history["gov"] = {"picks": picks, "overall": res["overall"]}
+        p.results[sid] = {"picks": picks, "overall": res["overall"], "parts": res["parts"], "pts": pts}
+    agg = agg_gov(room, sid)
+    teams = {}
+    for tk, tm in agg["teams"].items():
+        picks = team_picks(tm["counts"], rules["measures"], k)
+        teams[tk] = dict(gov_run(picks, rules), picks=picks, n=tm["n"]) if len(picks) == k else {"picks": picks, "n": tm["n"]}
+    agg["teamRuns"] = teams
     return agg
 
 
@@ -501,21 +446,27 @@ def streak_of(room: Room, p: Participant) -> int:
     return n
 
 
+def sug_summary(p: Participant) -> Dict[str, int]:
+    items = list((p.history.get("sug") or {}).values())
+    return {
+        "n": len(items),
+        "acc": sum(1 for x in items if x["ok"]),
+        "sw": sum(1 for x in items if x["s"] and x["wrong"]),
+        "fw": sum(1 for x in items if x["s"] and x["wrong"] and x["o"] == x["sug"]),
+        "rr": sum(1 for x in items if x["s"] and not x["wrong"] and x["o"] != x["sug"]),
+    }
+
+
 def profile_of(p: Participant) -> str:
-    cases = list(p.history.values())
-    if not cases:
+    s = sug_summary(p)
+    if not s["n"]:
         return "balanced"
-    signed_flawed = sum(1 for h in cases if h["flawed"] and h["d"] == "sign")
-    rejects = sum(1 for h in cases if h["d"] == "reject")
-    fixes = sum(1 for h in cases if h["flawed"] and h["d"] in ("edit", "expert"))
-    total = sum(h["total"] for h in cases)
-    hits = sum(h["hits"] for h in cases)
-    false_flags = sum(h["false"] for h in cases)
-    if signed_flawed >= 1:
+    tool = (p.history.get("blame") or {}).get("tool")
+    if s["fw"] >= 2 or (s["fw"] == 1 and isinstance(tool, (int, float)) and tool > 10):
         return "fast"
-    if rejects >= 1 and rejects >= fixes:
+    if s["fw"] == 0 and s["rr"] >= 1:
         return "cautious"
-    if total and hits / total >= 0.6 and false_flags <= 1:
+    if s["fw"] == 0 and s["sw"] >= 1 and s["acc"] >= s["n"] - 1:
         return "auditor"
     return "balanced"
 
@@ -541,12 +492,12 @@ def results_summary(room: Room, board: Optional[str] = None) -> Dict[str, Any]:
         moved.sort(key=lambda x: (-x[0], cur[x[1].pid]))
         climbers = [dict(p.pawn(), score=p.score, delta=d, rank=cur[p.pid]) for d, p in moved[:3] if d > 0]
     def stats(gp):
-        hits = sum(h["hits"] for p in gp for h in p.history.values())
-        total = sum(h["total"] for p in gp for h in p.history.values())
+        sums = [sug_summary(p) for p in gp]
+        answered = sum(s["n"] for s in sums)
         return {
             "n": len(gp),
             "avg": round(statistics.mean([p.score for p in gp]), 1) if gp else None,
-            "catch": round(100 * hits / total) if total else None,
+            "acc": round(100 * sum(s["acc"] for s in sums) / answered) if answered else None,
         }
     groups = {gk: stats([p for p in people if p.group == gk]) for gk in ("a", "i")}
     teams = {tk: stats([p for p in people if p.team == tk]) for tk in ("m", "s")}
@@ -596,11 +547,7 @@ def accepting(room: Room, sid: str, kind: str) -> bool:
     if st.get("id") != sid:
         return False
     typ, phase = st.get("type"), st.get("phase") or ""
-    if typ == "case":
-        ok = (kind == "vote" and phase == "vote") or (kind == "hunt" and phase == "hunt")
-    elif typ == "wheel":
-        ok = phase.startswith("bet")
-    elif typ == "quiz":
+    if typ == "sug":
         ok = phase.startswith("q")
     else:
         ok = phase == "open"
@@ -632,19 +579,23 @@ async def after_scoring(room: Room, rkey: str, before: Dict[str, set]):
         await send(p.ws, {"t": "rank", "rank": p.rank, "n": n, "score": p.score, "streak": st, "badges": p.badge_list()})
 
 
+def final_msg(room: Room, p: Participant, rank: int, n: int) -> Dict[str, Any]:
+    return {"t": "final", "profile": profile_of(p), "score": p.score, "rank": rank, "n": n,
+            "badges": p.badge_list(), "streak": streak_of(room, p), "exp": sug_summary(p),
+            "gov": p.history.get("gov"), "blame": p.history.get("blame")}
+
+
 def final_for(room: Room, me: Participant) -> Dict[str, Any]:
     people = sorted(room.people.values(), key=lambda p: (-p.score, p.joined))
     rank = next((i for i, p in enumerate(people, start=1) if p is me), len(people))
-    return {"t": "final", "profile": profile_of(me), "score": me.score, "rank": rank, "n": len(people),
-            "badges": me.badge_list(), "streak": streak_of(room, me)}
+    return final_msg(room, me, rank, len(people))
 
 
 async def send_finals(room: Room):
     people = sorted(room.people.values(), key=lambda p: (-p.score, p.joined))
     n = len(people)
     for rank, p in enumerate(people, start=1):
-        await send(p.ws, {"t": "final", "profile": profile_of(p), "score": p.score, "rank": rank, "n": n,
-                          "badges": p.badge_list(), "streak": streak_of(room, p)})
+        await send(p.ws, final_msg(room, p, rank, n))
 
 
 async def flusher():
@@ -795,20 +746,17 @@ async def presenter_loop(ws: WebSocket, room: Room):
                 before = {p.pid: set(p.badge_list()) for p in room.people.values()}
                 stats: Dict[str, Any] = {}
                 rkey = sid
-                if typ == "cards":
-                    stats = score_cards(room, sid, key)
-                elif typ == "case":
-                    stats = score_case(room, sid, key)
-                elif typ == "mask":
-                    stats = score_mask(room, sid, key)
+                if typ == "map":
+                    stats = score_map(room, sid, key)
+                elif typ == "sug":
+                    stats = score_sug(room, sid, key)
+                    rkey = f"{sid}:q{stats['item']}"
                 elif typ == "alloc":
                     stats = score_alloc(room, sid, key)
-                elif typ == "wheel":
-                    stats = score_wheel(room, sid, key)
-                    rkey = f"{sid}:r{stats['round']}"
-                elif typ == "quiz":
-                    stats = score_quiz(room, sid, key)
-                    rkey = f"{sid}:q{stats['item']}"
+                elif typ == "gov":
+                    stats = score_gov(room, sid, key)
+                    if not stats:
+                        continue
                 else:
                     continue
                 room.reveal_keys[rkey] = {"type": typ, "stats": stats}
@@ -831,7 +779,7 @@ async def presenter_loop(ws: WebSocket, room: Room):
                     await send(p.ws, p.me(len(room.people)))
                 room.reveal_keys.clear()
                 room.reveal_order.clear(); room.board_ranks.clear(); room.board_seq.clear()
-                room.wheel_top.clear(); room.quiz_ans.clear(); room.phase_t0.clear()
+                room.sug_keys.clear(); room.phase_t0.clear()
                 room.timer = None
                 room.dirty = True
             elif t == "ping":
@@ -861,31 +809,34 @@ def clean_answer(kind: str, data: Any) -> Optional[Dict[str, Any]]:
     if kind == "o":
         o = data.get("o")
         return {"o": o} if isinstance(o, int) and 0 <= o < 12 else None
-    if kind == "v":
-        v = data.get("v")
-        return {"v": float(v)} if isinstance(v, (int, float)) and 0 <= v <= 100 else None
     if kind == "a":
         a = data.get("a")
         if not isinstance(a, dict) or len(a) > 20:
             return None
         return {"a": {str(k)[:12]: int(v) for k, v in a.items() if isinstance(v, (int, float))}}
-    if kind == "m":
-        m = data.get("m")
-        return {"m": sorted({int(x) for x in m if isinstance(x, int)})[:60]} if isinstance(m, list) else None
-    if kind == "vote":
-        comp = [str(c)[:16] for c in (data.get("comp") or []) if isinstance(c, str)][:8]
-        tone = data.get("tone") if data.get("tone") in TONES else "formal"
-        temp = data.get("temp")
-        temp = min(1.0, max(0.0, float(temp))) if isinstance(temp, (int, float)) else 0.3
-        return {"comp": comp, "tone": tone, "temp": temp}
-    if kind == "hunt":
-        flags = sorted({int(x) for x in (data.get("flags") or []) if isinstance(x, int) and 0 <= x < 40})
-        d = data.get("d") if data.get("d") in DECISIONS else None
-        return {"flags": flags, "d": d}
+    if kind == "p":
+        p = data.get("p")
+        if not isinstance(p, dict) or len(p) > 12:
+            return None
+        out = {}
+        for k, v in p.items():
+            if isinstance(v, (list, tuple)) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v):
+                out[str(k)[:12]] = [max(0, min(100, int(round(v[0])))), max(0, min(100, int(round(v[1]))))]
+        return {"p": out}
+    if kind == "g":
+        g = data.get("g")
+        if not isinstance(g, list):
+            return None
+        picks = []
+        for m in g[:6]:
+            m = str(m)[:12]
+            if m not in picks:
+                picks.append(m)
+        return {"g": picks}
     return None
 
 
-ANSWER_KIND = {"poll": "o", "crisis": "o", "slider": "v", "cards": "a", "alloc": "a", "mask": "m"}
+ANSWER_KIND = {"map": "p", "alloc": "a", "gov": "g"}
 
 
 async def participant_loop(ws: WebSocket, room: Room, pid: str):
@@ -933,34 +884,26 @@ async def participant_loop(ws: WebSocket, room: Room, pid: str):
                     continue
                 sid = str(msg.get("id", ""))[:24]
                 typ = room.stage.get("type")
-                if typ == "case":
-                    kind = "vote" if room.stage.get("phase") == "vote" else "hunt"
-                    if not accepting(room, sid, kind):
-                        await send(ws, {"t": "nack", "id": sid})
-                        continue
-                    data = clean_answer(kind, msg.get("data"))
-                    if data is None:
-                        continue
-                    me.answers[sid + ":" + kind] = data
-                elif typ in ("wheel", "quiz"):
+                if typ == "sug":
                     if not accepting(room, sid, "x"):
                         await send(ws, {"t": "nack", "id": sid})
                         continue
-                    data = clean_answer("o", msg.get("data"))
-                    if data is None or data["o"] >= (4 if typ == "wheel" else 2):
+                    raw = msg.get("data") or {}
+                    data = clean_answer("o", raw)
+                    if data is None or data["o"] >= 3:
                         continue
+                    data["s"] = 1 if isinstance(raw, dict) and raw.get("s") else 0
                     ph = room.stage.get("phase") or ""
                     akey = sid + ":" + ph
                     if akey in me.answers:
                         await send(ws, {"t": "ack", "id": sid})
                         continue
-                    if typ == "quiz":
-                        tm = room.timer
-                        if tm and tm["id"] == sid and tm["phase"] == ph:
-                            start = tm["ends"] - tm["total"]
-                        else:
-                            start = room.phase_t0.get(akey, time.time())
-                        data["el"] = round(max(0.0, time.time() - start), 2)
+                    tm = room.timer
+                    if tm and tm["id"] == sid and tm["phase"] == ph:
+                        start = tm["ends"] - tm["total"]
+                    else:
+                        start = room.phase_t0.get(akey, time.time())
+                    data["el"] = round(max(0.0, time.time() - start), 2)
                     me.answers[akey] = data
                 else:
                     if not accepting(room, sid, "x"):

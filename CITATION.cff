@@ -7,7 +7,7 @@ authors:
     given-names: Utku
     orcid: "https://orcid.org/0000-0002-9652-6415"
     affiliation: "Süleyman Demirel University"
-version: 1.3.0
+version: 2.0.0
 date-released: 2026-12-14
 repository-code: "https://github.com/utkukose/final-say-NB-workshop"
 url: "https://utkukose.github.io/final-say-NB-workshop/"
@@ -20,4 +20,6 @@ keywords:
   - higher education management
   - responsible AI
   - AI literacy
+  - AI governance
+  - automation bias
   - gamification
