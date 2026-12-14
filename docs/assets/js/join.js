@@ -343,6 +343,7 @@
     ], { cls: 'center' });
   };
   R.lecture = function (st) { watch(I.t((C.LECTURES[st.pub && st.pub.lecture || st.id] || { title: L('', '') }).title)); };
+  R.how = R.lecture;
   R.seeds = function () { watch(I.ui('seedsTitle')); };
   R.demo = function () { watch(I.ui('demoTitle')); };
   R.break = function () { watch(I.ui('breakTitle'), [el('p', { class: 'kicker', text: I.ui('score') + ': ' + X.fmt(P.me.score) })]); };

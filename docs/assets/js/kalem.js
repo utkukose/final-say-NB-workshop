@@ -333,6 +333,9 @@
     tx: tx,
     hash: fnv1a,
     rng: mulberry32,
+    softmax: softmax,
+    effectiveT: effectiveT,
+    pick: pick,
     TONES: TONES
   };
 

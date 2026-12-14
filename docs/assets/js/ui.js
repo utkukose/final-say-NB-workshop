@@ -295,5 +295,112 @@
     return svg;
   }
 
-  X.ui = { DocView: DocView, ProbPanel: ProbPanel, stream: stream, hbar: hbar, groupPair: groupPair, sourcesBox: sourcesBox, logo: logo };
+  /* ---------- one explanation of a revealed sentence ---------- */
+  function expItem(x) {
+    return el('div', { class: 'exp' + (x.lucky ? ' lucky' : '') }, [
+      el('div', { class: 'exp-head' }, [x.mark ? el('b', { class: 'exp-mark', text: String(x.mark) }) : null,
+        el('span', { class: 'exp-type', text: x.flaw ? I.t(K.FLAWS[x.flaw].label) : I.ui('lucky') })]),
+      el('p', { text: x.text })
+    ]);
+  }
+
+  /* ---------- the same prompt with five seed values ---------- */
+  function seedVersions(base, n) {
+    const out = [];
+    for (let i = 0; i < (n || 5); i++) {
+      const params = Object.assign({}, base, { seed: base.seed + i });
+      const rendered = K.render(K.plan(params), I.lang);
+      const sents = rendered.filter(function (s) { return s.kind === 'sent'; });
+      const bySlot = {};
+      sents.forEach(function (s) { bySlot[s.slot] = s.text; });
+      out.push({ i: i, params: params, rendered: rendered, sents: sents, bySlot: bySlot });
+    }
+    const ref = out[0].bySlot;
+    out.forEach(function (v) {
+      v.diffSlots = {};
+      if (v.i > 0) v.sents.forEach(function (s) { if (ref[s.slot] !== s.text) v.diffSlots[s.slot] = true; });
+      v.diff = Object.keys(v.diffSlots).length;
+      v.flaws = v.sents.filter(function (s) { return s.flaw; });
+    });
+    return out;
+  }
+  function seedDoc(v, opts) {
+    const doc = new DocView(v.rendered, opts || {});
+    Object.keys(doc.sents).forEach(function (k) {
+      const s = doc.sents[k];
+      if (v.diffSlots[s.seg.slot]) s.el.classList.add('diff');
+    });
+    return doc;
+  }
+  function seedLabel(v) {
+    return el('div', { class: 'seed-label' }, [
+      el('b', { text: I.ui('seedsVersion').replace('{n}', String(v.i + 1)) }),
+      el('span', { text: I.ui('seed') + ' ' + v.params.seed })
+    ]);
+  }
+  /* All versions side by side; a click opens one of them. */
+  function seedGrid(vs, onPick, reveal) {
+    return el('div', { class: 'seeds-row' }, vs.map(function (v) {
+      const doc = seedDoc(v, { compact: true });
+      if (reveal) doc.reveal();
+      const open = function () { if (onPick) onPick(v.i); };
+      return el('div', { class: 'seed-col', role: 'button', tabindex: '0', onclick: open,
+        onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); open(); } } }, [seedLabel(v), doc.el]);
+    }));
+  }
+  /* One version at full size, with its differences from version 1 and its errors. */
+  function seedFocus(vs, k) {
+    const v = vs[k];
+    const doc = seedDoc(v, {});
+    doc.reveal();
+    const list = doc.explanations().filter(function (x) { return x.flaw || x.lucky; });
+    const side = el('aside', { class: 'sv-side' }, [
+      el('div', { class: 'sv-ver', text: I.ui('seedsVersion').replace('{n}', String(k + 1)) }),
+      el('div', { class: 'sv-meta' }, [el('span', { text: I.ui('seed') + ' ' + v.params.seed }), el('span', { text: I.ui('tempVote') + ' ' + X.num(v.params.temp, 1) })]),
+      el('div', { class: 'sv-stats' }, [
+        el('div', { class: 'sv-stat' }, [el('b', { text: k ? String(v.diff) : '–' }), el('span', { text: k ? I.ui('seedsDiffN') : I.ui('seedsBase') })]),
+        el('div', { class: 'sv-stat err' }, [el('b', { text: String(v.flaws.length) }), el('span', { text: I.ui('seedsErrN') })])
+      ]),
+      el('div', { class: 'sv-legend' }, [k ? el('span', { class: 'lg-diff', text: I.ui('seedsLegendDiff') }) : null, el('span', { class: 'lg-err', text: I.ui('seedsLegendErr') })]),
+      list.length ? el('div', { class: 'sv-exps' }, list.slice(0, 3).map(expItem)) : el('div', { class: 'clean', text: I.ui('seedsNoErr') })
+    ]);
+    return el('div', { class: 'sv-focus' }, [el('div', { class: 'sv-doc' }, doc.el), side]);
+  }
+  /* A table that compares the versions sentence by sentence. */
+  function seedTable(vs) {
+    const order = [];
+    vs.forEach(function (v) { v.sents.forEach(function (s) { if (order.indexOf(s.slot) < 0) order.push(s.slot); }); });
+    const rows = vs.map(function (v) {
+      const bySlot = {};
+      v.sents.forEach(function (s) { bySlot[s.slot] = s; });
+      const types = [];
+      v.flaws.forEach(function (s) { const t = I.t(K.FLAWS[s.flaw].short); if (types.indexOf(t) < 0) types.push(t); });
+      return el('tr', null, [
+        el('td', { class: 'sv-n', text: String(v.i + 1) }),
+        el('td', { class: 'mono', text: String(v.params.seed) }),
+        el('td', null, el('span', { class: 'sv-map' }, order.map(function (slot) {
+          const s = bySlot[slot];
+          return el('i', { class: !s ? 'none' : ((v.diffSlots[slot] ? 'd' : '') + (s.flaw ? ' e' : '')) });
+        }))),
+        el('td', { class: 'num', text: v.i ? String(v.diff) : '–' }),
+        el('td', { class: 'num', text: String(v.flaws.length) }),
+        el('td', { text: types.length ? types.join(', ') : I.ui('seedsNoErr') })
+      ]);
+    });
+    const heads = [[I.ui('seedsColV'), ''], [I.ui('seed'), ''], [I.ui('seedsColMap'), ''], [I.ui('seedsDiffN'), 'num'], [I.ui('seedsErrN'), 'num'], [I.ui('seedsColTypes'), '']];
+    return el('div', { class: 'sv-sum' }, [
+      el('table', { class: 'sv-table' }, [
+        el('thead', null, el('tr', null, heads.map(function (h) { return el('th', { class: h[1], text: h[0] }); }))),
+        el('tbody', null, rows)
+      ]),
+      el('div', { class: 'sv-legend' }, [
+        el('span', { class: 'lg-same', text: I.ui('seedsLegendSame') }),
+        el('span', { class: 'lg-diff map', text: I.ui('seedsLegendDiff') }),
+        el('span', { class: 'lg-err map', text: I.ui('seedsLegendErr') })
+      ])
+    ]);
+  }
+
+  X.ui = { DocView: DocView, ProbPanel: ProbPanel, stream: stream, hbar: hbar, groupPair: groupPair, sourcesBox: sourcesBox, logo: logo,
+    expItem: expItem, seedVersions: seedVersions, seedGrid: seedGrid, seedFocus: seedFocus, seedTable: seedTable };
 })(window);

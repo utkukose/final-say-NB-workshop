@@ -8,7 +8,8 @@
   const STAGES = C.STAGES;
   const PHASES = {
     cover: ['show'], join: ['show'], lecture: ['show'], break: ['show'], end: ['show'], results: ['show'],
-    map: ['open', 'reveal'], alloc: ['card', 'open', 'reveal'], gov: ['open', 'run'], seeds: ['show', 'reveal'],
+    map: ['open', 'reveal'], alloc: ['card', 'open', 'reveal'], gov: ['open', 'run'],
+    seeds: ['show', 'v0', 'v1', 'v2', 'v3', 'v4', 'sum'], how: C.LECTURES.l_how.steps.map(function (s) { return s.id; }),
     demo: ['brief', 'gen', 'reveal'], sug: ['intro']
   };
   C.SUG.forEach(function (_, i) { PHASES.sug.push('q' + i, 'a' + i); });
@@ -26,7 +27,7 @@
   const S = {
     room: null, key: null, live: null, online: false, idx: 0, phase: {}, agg: {}, reveal: {},
     roster: { n: 0, a: 0, i: 0, online: 0 }, cases: {}, manual: {}, joined: [], summary: null,
-    stageStart: Date.now(), demo: { seed: 1, temp: 0.6 }, seedsTemp: {}, timers: {}, pawns: [], shown: {}
+    stageStart: Date.now(), demo: { seed: 1, temp: 0.6 }, how: { seed: 1, temp: 1.0 }, seedsTemp: {}, timers: {}, pawns: [], shown: {}
   };
   let view = null;
   const $ = {};
@@ -34,7 +35,7 @@
   function cur() { return STAGES[S.idx]; }
   function stageName(st) {
     if (st.type === 'cover') return I.t(C.APP.title);
-    if (st.type === 'lecture') return I.t(C.LECTURES[st.id].title);
+    if (st.type === 'lecture' || st.type === 'how') return I.t(C.LECTURES[st.id].title);
     if (st.type === 'map') return st.ref ? I.ui('mapAgain') : I.ui('mapTitle');
     return I.t(NAMES[st.type] || L(st.id, st.id));
   }
@@ -185,7 +186,7 @@
       case 'alloc': return { actors: C.ACTORS.map(function (a) { return a.id; }), crisis: 'c1' };
       case 'gov': return { pick: C.GOV.pick };
       case 'demo': return { sc: (S.cases[st.id] && S.cases[st.id].sc) || st.sc };
-      case 'lecture': return { lecture: st.id };
+      case 'lecture': case 'how': return { lecture: st.id };
       default: return {};
     }
   }
@@ -267,7 +268,7 @@
   function snapshot() {
     const cases = {};
     Object.keys(S.cases).forEach(function (k) { cases[k] = { params: S.cases[k].params, hash: S.cases[k].hash, sc: S.cases[k].sc, flawCount: S.cases[k].flawCount }; });
-    return { idx: S.idx, phase: S.phase, cases: cases, reveal: S.reveal, manual: S.manual, demo: S.demo, seedsTemp: S.seedsTemp, timers: S.timers, shown: S.shown };
+    return { idx: S.idx, phase: S.phase, cases: cases, reveal: S.reveal, manual: S.manual, demo: S.demo, how: S.how, seedsTemp: S.seedsTemp, timers: S.timers, shown: S.shown };
   }
   function save() {
     X.store('karar.state.' + (S.room || 'offline'), snapshot());
@@ -282,6 +283,7 @@
     S.reveal = b.reveal || {};
     S.manual = b.manual || {};
     S.demo = b.demo || S.demo;
+    S.how = b.how || S.how;
     S.seedsTemp = b.seedsTemp || {};
     S.timers = b.timers || {};
     S.shown = b.shown || {};
@@ -345,7 +347,7 @@
       ['→  Space  PageDown', L('İleri', 'Forward')], ['←  PageUp', L('Önceki etkinlik', 'Previous activity')],
       ['Shift + ←', L('Bir adım geri', 'One phase back')], ['S', L('Metni hemen tamamla', 'Finish streaming')],
       ['T', L('Sıcaklığı değiştir', 'Change temperature')], ['N', L('Yeni seed değeri', 'New seed value')],
-      ['1–5', L('Senaryo seç (Yazman iş başında, görev adımı)', 'Choose scenario (Yazman at work, task step)')], ['C', L('Karşılaştırma: Talimatlar farklı olsaydı', 'Compare: different instructions')], ['L', L('Dil', 'Language')],
+      ['1–5', L('Senaryo seç (Yazman iş başında, görev adımı); sürüm aç (beş seed değeri)', 'Choose scenario (Yazman at work, task step); open a version (five seed values)')], ['C', L('Karşılaştırma: Talimatlar farklı olsaydı', 'Compare: different instructions')], ['L', L('Dil', 'Language')],
       ['+', L('Süreye 15 saniye ekle', 'Add 15 seconds')], ['M', L('Sesi aç ya da kapat', 'Sound on or off')],
       ['Q', L('Katılım kodu', 'Join code')], ['F', L('Tam ekran', 'Full screen')], ['X', L('Oturumu sıfırla', 'Reset the session')]
     ];
@@ -1293,56 +1295,232 @@
     };
   }
 
-  VIEWS.seeds = function (st) {
-    const root = el('section', { class: 'stage seedsstage' });
-    let phase = 'show';
-    function base() {
-      return { sc: 's1', comp: ['cite'], tone: 'formal', temp: 0.7, seed: X.seedFor(S.room, st.id) };
+  /* ---------- How generative AI writes: one concept per step ---------- */
+  const HOW_TEMPS = [0.2, 0.6, 1.0];
+  function howCands(temp) {
+    const f = K.get('d0').focals.room;
+    const pr = K.softmax(f.cands.map(function (c) { return c.l; }), K.effectiveT(temp));
+    return f.cands.map(function (c, i) { return { v: I.t(c.v), p: pr[i] }; });
+  }
+  function howDraw(seed, temp) {
+    const cands = howCands(temp);
+    const r = K.rng(K.hash('how|' + seed))();
+    return { r: r, i: K.pick(cands.map(function (c) { return c.p; }), r), cands: cands };
+  }
+  function howLine(word) {
+    const t = I.t(C.LECTURES.l_how.context).split('{{room}}');
+    return el('p', { class: 'how-line' }, [t[0], el('span', { class: 'how-blank' + (word ? ' filled' : ''), text: word || '?' }), t[1]]);
+  }
+  function howKV(k, v, hl) {
+    return el('div', { class: 'how-kv' + (hl ? ' hl' : '') }, [el('span', { text: k }), el('b', { text: v })]);
+  }
+  function howBars(host, cands) {
+    const list = el('div', { class: 'hbars' });
+    host.appendChild(list);
+    const rows = cands.map(function (c) {
+      const fill = el('span', { class: 'hb-fill' });
+      const val = el('span', { class: 'hb-val' });
+      const row = el('div', { class: 'hb-row' }, [el('span', { class: 'hb-label', text: c.v }), el('span', { class: 'hb-track' }, fill), val]);
+      list.appendChild(row);
+      return { row: row, fill: fill, val: val };
+    });
+    function set(cs, chosen) {
+      const sh = X.shares(cs.map(function (c) { return c.p; }));
+      cs.forEach(function (c, i) {
+        rows[i].fill.style.width = (c.p * 100).toFixed(1) + '%';
+        rows[i].val.textContent = X.pc(sh[i]);
+        rows[i].row.classList.toggle('chosen', chosen === i);
+      });
     }
-    function draw() {
-      X.clear(root);
-      const b = base();
-      const temp = S.seedsTemp[st.id] != null ? S.seedsTemp[st.id] : b.temp;
-      const head = el('div', { class: 'seeds-head' }, [
-        el('h1', { text: I.ui('seedsTitle') }),
-        el('div', { class: 'demo-meta' }, [el('span', { text: I.ui('tempVote') + ' ' + temp.toFixed(1).replace('.', I.lang === 'tr' ? ',' : '.') }), el('span', { class: 'muted', text: I.lang === 'en' ? 'T changes the temperature' : 'T tuşu sıcaklığı değiştirir' })])
-      ]);
-      root.appendChild(head);
-      const row = el('div', { class: 'seeds-row' });
-      root.appendChild(row);
-      let first = null;
-      let diffTotal = 0;
-      for (let i = 0; i < 5; i++) {
-        const params = Object.assign({}, b, { temp: temp, seed: b.seed + i });
-        const rendered = K.render(K.plan(params), I.lang);
-        const doc = new ui.DocView(rendered, { compact: true });
-        const bySlot = {};
-        rendered.forEach(function (s) { if (s.kind === 'sent') bySlot[s.slot] = s.text; });
-        if (!first) first = bySlot;
-        else {
-          Object.keys(doc.sents).forEach(function (k) {
-            const s = doc.sents[k];
-            if (first[s.seg.slot] !== s.seg.text) { s.el.classList.add('diff'); diffTotal++; }
+    rows.forEach(function (r, i) { r.val.textContent = X.pc(X.shares(cands.map(function (c) { return c.p; }))[i]); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { set(cands); }); });
+    return { set: set };
+  }
+  function howLoopDiagram() {
+    const parts = C.UI.howLoop.map(function (x) { return I.t(x); });
+    const row = [];
+    parts.forEach(function (p, i) {
+      if (i) row.push(el('span', { class: 'loop-arrow', 'aria-hidden': 'true', text: '→' }));
+      row.push(el('span', { class: 'loop-node', text: p }));
+    });
+    return el('div', { class: 'how-loopdia' }, [el('div', { class: 'loop-row' }, row), el('div', { class: 'loop-back', 'aria-hidden': 'true' })]);
+  }
+
+  VIEWS.how = function (st) {
+    const Lc = C.LECTURES[st.id];
+    const steps = Lc.steps;
+    const root = el('section', { class: 'stage howstage' });
+    S.how = S.how || {};
+    if (HOW_TEMPS.indexOf(S.how.temp) < 0) S.how.temp = 1.0;
+    if (!(S.how.seed >= 1)) S.how.seed = 1;
+    let phase = steps[0].id, sub = null;
+    const VIS = {
+      ctx: function (vis, text) {
+        text.appendChild(G.castCard('kalem', C.CAST.kalem.lines.hello));
+        vis.append(
+          el('div', { class: 'how-ctx' }, [
+            el('span', { class: 'how-ctx-label', text: I.ui('howContext') }),
+            el('div', { class: 'how-card' }, [el('span', { class: 'how-card-k', text: I.ui('howPrompt') }), el('p', { class: 'mono', text: I.t(K.get('d0').prompt) })]),
+            el('div', { class: 'how-plus', 'aria-hidden': 'true', text: '+' }),
+            el('div', { class: 'how-card' }, [el('span', { class: 'how-card-k', text: I.ui('howSoFar') }), el('p', { class: 'how-sofar' }, [I.t(Lc.sofar), el('span', { class: 'caret' })])])
+          ]),
+          el('div', { class: 'how-arrow', 'aria-hidden': 'true' }),
+          el('div', { class: 'how-model' }, [G.face(C.CAST.kalem.look, '#a7adb3', 'how-face'), el('div', null, [el('b', { text: I.ui('howModel') }), el('span', { text: I.t(C.CAST.kalem.name) })])]),
+          el('div', { class: 'how-arrow', 'aria-hidden': 'true' }),
+          el('div', { class: 'how-nexttok' }, [el('span', { text: I.ui('howNext') }), el('b', { text: '?' })])
+        );
+      },
+      tok: function (vis) {
+        const words = I.t(Lc.tokens);
+        let n = 0;
+        const line = el('div', { class: 'tok-line' }, words.map(function (w) {
+          return el('span', { class: 'tok-word' }, w.map(function (t) {
+            const k = n++;
+            return el('span', { class: 'tok', style: { animationDelay: (k * 70) + 'ms' } }, [el('b', { text: t }), el('i', { text: String(K.hash('tok|' + t) % 50000 + 100) })]);
+          }));
+        }));
+        vis.append(
+          el('div', { class: 'tok-head' }, [el('span', { class: 'tok-n', text: I.ui('howTokCount').replace('{n}', String(n)) }), el('span', { class: 'tok-idlab', text: I.ui('howTokIds') })]),
+          line,
+          el('p', { class: 'muted small', text: I.ui('howTokNote') })
+        );
+      },
+      prob: function (vis) {
+        vis.appendChild(howLine(null));
+        vis.appendChild(el('h3', { text: I.ui('howCands') }));
+        howBars(vis, howCands(1.0));
+      },
+      temp: function (vis) {
+        const pills = el('div', { class: 'how-pills' });
+        const top = el('p', { class: 'how-top-share' });
+        vis.append(howLine(null), pills);
+        const bars = howBars(vis, howCands(S.how.temp));
+        vis.append(top, el('p', { class: 'muted small', text: I.ui('howTempKey') }));
+        function upd(first) {
+          X.clear(pills);
+          pills.appendChild(el('span', { text: I.ui('tempVote') }));
+          HOW_TEMPS.forEach(function (t) {
+            pills.appendChild(el('button', { type: 'button', class: 'how-pill' + (t === S.how.temp ? ' on' : ''), onclick: function () { S.how.temp = t; save(); upd(); }, text: X.num(t, 1) }));
           });
+          const cs = howCands(S.how.temp);
+          if (!first) bars.set(cs);
+          X.clear(top);
+          top.append(I.ui('howTop') + ': ', el('b', { text: X.pc(X.shares(cs.map(function (c) { return c.p; }))[0]) }));
         }
-        if (phase === 'reveal') doc.reveal();
-        row.appendChild(el('div', { class: 'seed-col' }, [el('div', { class: 'seed-label', text: I.ui('seed') + ' ' + params.seed }), doc.el]));
+        upd(true);
+        return { key: function (k) { if (k === 't') { S.how.temp = HOW_TEMPS[(HOW_TEMPS.indexOf(S.how.temp) + HOW_TEMPS.length - 1) % HOW_TEMPS.length]; save(); upd(); } } };
+      },
+      seed: function (vis) {
+        const line = el('div');
+        const strip = el('div', { class: 'draw-strip' });
+        const needle = el('div', { class: 'draw-needle', 'aria-hidden': 'true' });
+        const read = el('div', { class: 'draw-read' });
+        const hist = el('ol', { class: 'draw-hist' });
+        vis.append(line, el('h3', { text: I.ui('howDraw') }), el('div', { class: 'draw-wrap' }, [strip, needle]),
+          el('div', { class: 'draw-scale' }, [el('span', { text: '0' }), el('span', { text: X.num(0.5, 1) }), el('span', { text: '1' })]),
+          read, el('h3', { text: I.ui('howHistory') }), hist, el('p', { class: 'muted small', text: I.ui('howSeedKey') }));
+        function upd() {
+          const d = howDraw(S.how.seed, S.how.temp);
+          X.clear(line); line.appendChild(howLine(d.cands[d.i].v));
+          X.clear(strip);
+          d.cands.forEach(function (c, i) {
+            strip.appendChild(el('div', { class: 'draw-seg' + (i === d.i ? ' chosen' : ''), style: { flexGrow: String(c.p) } }, el('span', { text: c.v })));
+          });
+          needle.style.left = (d.r * 100).toFixed(2) + '%';
+          X.clear(read);
+          read.append(howKV(I.ui('seed'), String(S.how.seed)), howKV(I.ui('tempVote'), X.num(S.how.temp, 1)),
+            howKV(I.ui('howDrawn'), X.num(d.r, 2)), howKV(I.ui('howChosen'), d.cands[d.i].v, true));
+          X.clear(hist);
+          for (let s0 = Math.max(1, S.how.seed - 5); s0 <= S.how.seed; s0++) {
+            const h = howDraw(s0, S.how.temp);
+            hist.appendChild(el('li', { class: s0 === S.how.seed ? 'cur' : '', text: I.ui('seed') + ' ' + s0 + ': ' + h.cands[h.i].v }));
+          }
+        }
+        upd();
+        return { key: function (k) { if (k === 'n') { S.how.seed++; save(); upd(); } } };
+      },
+      loop: function (vis, text) {
+        text.appendChild(howLoopDiagram());
+        return demoWidget(vis, Lc.widget.sc);
       }
-      root.appendChild(el('p', { class: 'note', text: I.ui('seedsNote') + '  ' + diffTotal + ' ' + I.ui('differs') + '.' }));
+    };
+    function draw() {
+      if (sub && sub.destroy) sub.destroy();
+      sub = null;
+      X.clear(root);
+      let k = -1;
+      steps.forEach(function (s, i) { if (s.id === phase) k = i; });
+      if (k < 0) k = 0;
+      const step = steps[k];
+      root.appendChild(el('div', { class: 'how-top' }, [
+        el('h1', { text: I.t(Lc.title) }),
+        el('ol', { class: 'how-strip', 'aria-label': I.ui('howPipeline') }, steps.map(function (s, i) {
+          return el('li', { class: i < k ? 'done' : (i === k ? 'now' : '') }, [el('b', { text: String(i + 1) }), el('span', { text: I.t(s.name) })]);
+        }))
+      ]));
+      const text = el('div', { class: 'how-text' }, [
+        el('h2', { text: I.t(step.h) }),
+        el('p', { class: 'how-def', text: I.t(step.p) }),
+        el('p', { class: 'how-note', text: I.t(step.note) })
+      ]);
+      const vis = el('div', { class: 'how-vis how-step-' + step.id });
+      root.appendChild(el('div', { class: 'how-body' }, [text, vis]));
+      sub = VIS[step.id](vis, text) || null;
     }
     draw();
     return {
       el: root,
-      phase: function (p) { phase = p; draw(); },
+      phase: function (p) { phase = p || steps[0].id; draw(); },
+      key: function (k) { if (sub && sub.key) sub.key(k); },
+      destroy: function () { if (sub && sub.destroy) sub.destroy(); }
+    };
+  };
+
+  /* ---------- Five seed values: all together, one by one, then compared ---------- */
+  VIEWS.seeds = function (st) {
+    const root = el('section', { class: 'stage seedsstage' });
+    let phase = 'show';
+    function base() {
+      const b = { sc: 's1', comp: ['cite'], tone: 'formal', temp: 0.7, seed: X.seedFor(S.room, st.id) };
+      if (S.seedsTemp[st.id] != null) b.temp = S.seedsTemp[st.id];
+      return b;
+    }
+    function draw() {
+      X.clear(root);
+      const b = base();
+      const vs = ui.seedVersions(b);
+      const k = /^v\d$/.test(phase) ? Number(phase.slice(1)) : -1;
+      root.appendChild(el('div', { class: 'seeds-head' }, [
+        el('h1', { text: I.ui('seedsTitle') }),
+        el('div', { class: 'demo-meta' }, [el('span', { text: I.ui('tempVote') + ' ' + X.num(b.temp, 1) }), el('span', { class: 'muted', text: I.lang === 'en' ? 'T changes the temperature' : 'T tuşu sıcaklığı değiştirir' })])
+      ]));
+      if (phase === 'sum') {
+        root.appendChild(el('h2', { class: 'sv-sumtitle', text: I.ui('seedsSum') }));
+        root.appendChild(ui.seedTable(vs));
+        root.appendChild(el('p', { class: 'note', text: I.ui('seedsNote') }));
+      } else if (k >= 0) {
+        root.appendChild(ui.seedFocus(vs, k));
+        root.appendChild(el('div', { class: 'sv-nav' }, vs.map(function (v) {
+          return el('button', { type: 'button', class: 'sv-dot' + (v.i === k ? ' on' : ''), onclick: function () { setPhase('v' + v.i); }, text: String(v.i + 1) });
+        }).concat([el('span', { class: 'muted small', text: I.ui('seedsNav') })])));
+      } else {
+        root.appendChild(ui.seedGrid(vs, function (i) { setPhase('v' + i); }));
+        const total = vs.reduce(function (a, v) { return a + v.diff; }, 0);
+        root.appendChild(el('p', { class: 'note', text: I.ui('seedsNote') + '  ' + total + ' ' + I.ui('differs') + '.' }));
+      }
+    }
+    draw();
+    return {
+      el: root,
+      phase: function (p) { phase = p || 'show'; draw(); },
       key: function (k) {
         if (k === 't') {
-          const b = base();
-          const ts = [b.temp, 0.1, 0.5, 0.9];
-          const cur0 = S.seedsTemp[st.id] != null ? S.seedsTemp[st.id] : b.temp;
-          let i = ts.indexOf(cur0);
-          S.seedsTemp[st.id] = ts[(i + 1) % ts.length];
+          const ts = [0.7, 0.1, 0.5, 0.9];
+          const cur0 = S.seedsTemp[st.id] != null ? S.seedsTemp[st.id] : 0.7;
+          S.seedsTemp[st.id] = ts[(ts.indexOf(cur0) + 1) % ts.length];
           save(); draw();
         }
+        if (/^[1-5]$/.test(k)) setPhase('v' + (Number(k) - 1));
       }
     };
   };

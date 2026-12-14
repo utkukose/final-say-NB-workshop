@@ -119,22 +119,24 @@
   }
 
   function seeds(params, host) {
-    const row = el('div', { class: 'seeds-row' });
-    let first = null;
-    for (let i = 0; i < 5; i++) {
-      const p = Object.assign({}, params, { seed: params.seed + i });
-      const r = K.render(K.plan(p), I.lang);
-      const d = new ui.DocView(r, { compact: true });
-      const bySlot = {};
-      r.forEach(function (s) { if (s.kind === 'sent') bySlot[s.slot] = s.text; });
-      if (!first) first = bySlot;
-      else Object.keys(d.sents).forEach(function (k) { const s = d.sents[k]; if (first[s.seg.slot] !== s.seg.text) s.el.classList.add('diff'); });
-      d.reveal();
-      row.appendChild(el('div', { class: 'seed-col' }, [el('div', { class: 'seed-label', text: I.ui('seed') + ' ' + p.seed }), d.el]));
+    const vs = ui.seedVersions(params);
+    const box = el('div', { class: 'solo-seeds' });
+    let shown = 'all';
+    function draw() {
+      X.clear(box);
+      const tabs = [['all', I.ui('seedsAll')]].concat(vs.map(function (v) { return [v.i, String(v.i + 1)]; })).concat([['sum', I.ui('seedsCompare')]]);
+      box.appendChild(el('div', { class: 'sv-tabs' }, tabs.map(function (t) {
+        return el('button', { type: 'button', class: 'sv-tab' + (shown === t[0] ? ' on' : ''), 'aria-pressed': shown === t[0] ? 'true' : 'false',
+          onclick: function () { shown = t[0]; draw(); }, text: t[1] });
+      })));
+      if (shown === 'all') box.appendChild(ui.seedGrid(vs, function (k) { shown = k; draw(); }, true));
+      else if (shown === 'sum') box.appendChild(ui.seedTable(vs));
+      else box.appendChild(ui.seedFocus(vs, shown));
     }
     host.appendChild(el('h3', { text: I.ui('seedsTitle') }));
     host.appendChild(el('p', { class: 'muted small', text: I.ui('seedsNote') }));
-    host.appendChild(row);
+    host.appendChild(box);
+    draw();
   }
 
   /* ---------- task map ---------- */
