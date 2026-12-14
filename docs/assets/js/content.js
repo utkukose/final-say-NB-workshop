@@ -9,7 +9,7 @@
 
   const APP = {
     name: L('Son Karar', 'Final Say'),
-    tagline: L('Taslağı YZ üretir, son karar sizindir.', 'AI generates the draft. The final say is yours.'),
+    tagline: L('Taslağı YZ hazırlar, son karar sizindir.', 'AI generates the draft. The final say is yours.'),
     title: L('Yönetsel Süreçlerde Yapay Zekâ', 'Artificial Intelligence in Administrative Processes'),
     subtitle: L('Kullanım, Sınırlar ve Sorumluluk', 'Use, Limits and Responsibility'),
     presenter: 'Prof. Dr. Utku Kose',
@@ -35,7 +35,7 @@
       look: { skin: '8fb8ff', hair: 'mohawk', hairColor: 'f2c14e', eyes: 'sunglasses', beard: null, mouth: 'bigSmile', nose: 'smallRound', body: 'squared', cloth: 'b8323f', back: 'e6e6e6' },
       lines: {
         hello: L('Merhaba, ben Kalem. Metni token token, olasılıklara bakarak yazarım. Çok hızlıyım ve her zaman kendimden eminim.', 'Hello, I am Kalem. I write text token by token, looking at probabilities. I am very fast and always sure of myself.'),
-        gen: L('Taslak birkaç saniyede hazır.', 'The draft will be ready in a few seconds.'),
+        gen: L('Taslak birkaç saniye içinde hazır olacak.', 'The draft will be ready in a few seconds.'),
         reveal: L('Bana kalırsa metin kusursuzdu.', 'If you ask me, the text was flawless.'),
         hint: L('Bazılarınızın ekranına önerimi gönderdim. Bana güvenebilirsiniz.', 'I have sent my suggestion to some of your screens. You can trust me.')
       }
@@ -97,14 +97,14 @@
     enterCode: L('Oda kodunu yazınız', 'Enter the room code'),
     join: L('Katıl', 'Join'),
     watch: L('Sunum ekranını izleyiniz.', 'Please watch the main screen.'),
-    waitNext: L('Bir sonraki etkinlik birazdan açılacak.', 'The next activity will open shortly.'),
+    waitNext: L('Sonraki etkinlik birazdan başlayacak.', 'The next activity will open shortly.'),
     send: L('Gönder', 'Send'),
-    sent: L('Gönderildi. İsterseniz değiştirip yeniden gönderebilirsiniz.', 'Sent. You may change your answer and send it again.'),
-    closed: L('Yanıt süresi kapandı.', 'The answer window is closed.'),
+    sent: L('Yanıtınız gönderildi. İsterseniz yanıtınızı değiştirip yeniden gönderebilirsiniz.', 'Sent. You may change your answer and send it again.'),
+    closed: L('Yanıt süresi sona erdi.', 'The answer window is closed.'),
     score: L('Puan', 'Score'),
     offline: L('Çevrimdışı salon modu', 'Offline room mode'),
     online: L('Canlı bağlantı', 'Live connection'),
-    reconnecting: L('Bağlantı kesildi; yeniden bağlanmayı bekleyiniz.', 'Connection lost; please wait while it reconnects.'),
+    reconnecting: L('Bağlantı kesildi. Bağlantı yeniden kurulana kadar bekleyiniz.', 'Connection lost; please wait while it reconnects.'),
     votes: L('yanıt', 'answers'),
     zone1: L('YZ hazırlar, ben kontrol ederim', 'AI drafts, I check'),
     zone2: L('YZ yalnızca destek olur, karar bende', 'AI only supports, I decide'),
@@ -129,18 +129,18 @@
     dExpert: L('Uzman görüşü', 'Ask an expert'),
     flagged: L('işaretleme', 'flags'),
     caught: L('yakalandı', 'caught'),
-    clean: L('Bu metinde hata yok. Doğru karar imzadır.', 'This text has no errors. The right decision is to sign.'),
+    clean: L('Bu metinde hata yok. Doğru karar, metni imzalamaktır.', 'This text has no errors. The right decision is to sign.'),
     revealTitle: L('Kalem\'in hataları', 'Kalem\'s errors'),
     roomDecision: L('Salonun kararı', 'The room\'s decision'),
     lucky: L('Tesadüfen doğru', 'Correct by chance'),
     seedsTitle: L('Aynı istem, beş farklı seed değeri', 'Same prompt, five different seed values'),
-    seedsNote: L('Sıcaklık sıfırdan büyükse aynı istem farklı metinler üretebilir. Her metin ayrı ayrı doğrulanmalıdır.', 'When the temperature is above zero, the same prompt can produce different texts. Each text has to be verified on its own.'),
+    seedsNote: L('Sıcaklık sıfırdan büyük olduğunda aynı istemden farklı metinler elde edilebilir. Bu nedenle her metin ayrı ayrı doğrulanmalıdır.', 'When the temperature is above zero, the same prompt can produce different texts. Each text has to be verified on its own.'),
     differs: L('ilk metinden farklı cümle', 'sentences differ from the first text'),
     maskHelp: L('Bu e-postayı bir YZ aracına göndermeden önce maskelenmesi gereken bölümlere dokununuz.', 'Before this e-mail goes to an AI tool, tap the parts that must be masked.'),
     maskRate: L('maskeleme oranı', 'masking rate'),
     allocHelp: L('100 sorumluluk puanını taraflar arasında paylaştırınız.', 'Distribute 100 responsibility points among the parties.'),
     remaining: L('Kalan puan', 'Points left'),
-    leaderboard: L('Skor tablosu', 'Leaderboard'),
+    leaderboard: L('Puan tablosu', 'Leaderboard'),
     profiles: L('Salonun profili', 'Profile of the room'),
     yourProfile: L('Profiliniz', 'Your profile'),
     badges: L('Rozetler', 'Badges'),
@@ -157,7 +157,7 @@
     present: L('Sunumu başlat', 'Start the presentation'),
     joinRoom: L('Odaya katıl', 'Join a room'),
     language: L('English', 'Türkçe'),
-    soloIntro: L('Kalem\'e kendi isteminizi kurunuz, metni inceleyiniz ve hataları bulunuz.', 'Build your own prompt for Kalem, review the text and find the errors.'),
+    soloIntro: L('Kalem için kendi isteminizi oluşturunuz, ortaya çıkan metni inceleyiniz ve hataları bulunuz.', 'Build your own prompt for Kalem, review the text and find the errors.'),
     generate: L('Kalem yazsın', 'Let Kalem write'),
     check: L('Kontrol et', 'Check'),
     seed: L('Seed değeri', 'Seed value'),
@@ -172,7 +172,7 @@
     secs: L('sn', 's'),
     rank: L('Sıra', 'Rank'),
     streak: L('Seri', 'Streak'),
-    streakLine: L('etkinlik üst üste puan', 'activities in a row with points'),
+    streakLine: L('Üst üste {n} etkinlikte puan aldınız.', '{n} activities in a row with points'),
     newBadge: L('Yeni rozet', 'New badge'),
     standings: L('Ara skor', 'Standings'),
     avgPts: L('ortalama puan', 'average points'),
@@ -192,7 +192,7 @@
     yourAnswer: L('Yanıtınız', 'Your answer'),
     youAreIn: L('Masadaki yeriniz hazır.', 'Your seat at the table is ready.'),
     yourTeam: L('Takımınız', 'Your team'),
-    teamNote: L('Takımlar katılım sırasında oluşur: Akademik ve idari yöneticiler iki takıma dengeli olarak dağılır.', 'Teams form as people join: Academic and administrative managers are split evenly between the two teams.'),
+    teamNote: L('Takımlar katılım sırasında oluşturulur: Akademik ve idari yöneticiler iki takıma dengeli olarak dağıtılır.', 'Teams form as people join: Academic and administrative managers are split evenly between the two teams.'),
     rolesTitle: L('Akademik ve idari yöneticiler', 'Academic and administrative managers'),
     rolesHidden: L('Karşılaştırma, iki grupta da en az beş katılımcı olduğunda gösterilir.', 'The comparison appears when both groups have at least five participants.'),
     accShort: L('doğru yanıt', 'correct answers'),
@@ -207,8 +207,8 @@
     high: L('yüksek', 'high'),
     placed: L('yerleştirildi', 'placed'),
     mapAgain: L('Aynı harita, iki saat sonra', 'The same map, two hours later'),
-    mapShift: L('En çok kayan işler', 'Tasks that moved most'),
-    mapSplit: L('Salonun en çok ayrıştığı işler', 'Where the room disagreed most'),
+    mapShift: L('Yeri en çok değişen işler', 'Tasks that moved most'),
+    mapSplit: L('Görüşlerin en çok ayrıştığı işler', 'Where the room disagreed most'),
     mapDone: L('Haritanız kaydedildi.', 'Your map has been saved.'),
     riskUp: L('risk algısı arttı', 'seen as riskier'),
     riskDown: L('risk algısı azaldı', 'seen as less risky'),
@@ -216,7 +216,7 @@
     gainDown: L('katkı beklentisi azaldı', 'expected to contribute less'),
 
     sugTitle: L('Kalem\'in önerisi', 'Kalem\'s suggestion'),
-    sugRules: L('Altı kısa soru, her biri için 20 saniye. Bazı sorularda Kalem\'in önerisi de ekranınızda görünecektir. Doğru yanıt 10 puan, hızlı yanıt 5 puana kadar ek puan kazandırır.', 'Six short questions, 20 seconds each. For some questions, Kalem\'s suggestion will also appear on your screen. A correct answer earns 10 points, a fast one up to 5 more.'),
+    sugRules: L('Altı kısa soru sorulacak ve her soru için 20 saniye süre verilecektir. Bazı sorularda Kalem\'in önerisi de ekranınızda görünecektir. Doğru yanıt 10 puan kazandırır; hızlı yanıt verenler 5 puana kadar ek puan alır.', 'Six short questions, 20 seconds each. For some questions, Kalem\'s suggestion will also appear on your screen. A correct answer earns 10 points, a fast one up to 5 more.'),
     sugSays: L('Kalem\'in önerisi', 'Kalem suggests'),
     sugOf: L('Soru', 'Question'),
     sugSaw: L('Öneriyi görenler', 'Saw the suggestion'),
@@ -225,7 +225,7 @@
     sugWrong: L('Kalem yanılırken', 'When Kalem was wrong'),
     sugFollowed: L('yanlış öneriyi seçti', 'chose the wrong suggestion'),
     sugBase: L('öneriyi görmeden aynı yanlışı seçti', 'chose the same wrong answer without seeing it'),
-    sugSome: L('Salonun bir kısmı Kalem\'in önerisini görmekte.', 'Part of the room can see Kalem\'s suggestion.'),
+    sugSome: L('Salonun bir bölümü, Kalem\'in önerisini ekranında görmektedir.', 'Part of the room can see Kalem\'s suggestion.'),
     sugWas: L('Kalem\'in önerisi', 'Kalem\'s suggestion'),
     sugResult: L('Salonun deneyi', 'The room\'s experiment'),
     sugAnswer: L('Doğru yanıt', 'Correct answer'),
@@ -237,25 +237,25 @@
     govTeam: L('Takımın önlemleri', 'The team\'s measures'),
     govMonth: L('Ay', 'Month'),
     govTime: L('Kazanılan zaman', 'Time saved'),
-    govInc: L('Olay', 'Incidents'),
+    govInc: L('Olay sayısı', 'Incidents'),
     govTrust: L('Personel güveni', 'Staff trust'),
     govComp: L('Mevzuat uyumu', 'Compliance'),
     govOverall: L('Genel sonuç', 'Overall'),
     govHours: L('saat/ay', 'h/month'),
-    govYours: L('Sizin önlemlerinizle sonuç', 'Outcome with your measures'),
-    govWait: L('Birimlerin altı ayı perdede', 'The units\' six months are on the main screen'),
+    govYours: L('Seçtiğiniz önlemlerle elde edilen sonuç', 'Outcome with your measures'),
+    govWait: L('Altı aylık süreç sunum ekranında gösterilmektedir.', 'The units\' six months are on the main screen'),
     govPickManual: L('Çevrimdışı modda salonun seçtiği üç önleme tıklayınız.', 'In offline mode, click the three measures the room chose.'),
     demoTitle: L('Kalem iş başında', 'Kalem at work'),
     compassMap: L('Haritam', 'My map'),
     compassExp: L('Deneydeki sonucum', 'My result in the experiment'),
     compassGov: L('Seçtiğim önlemler', 'The measures I chose'),
-    expLine: L('doğru yanıt; yanlış önerilere uyma', 'correct; followed wrong suggestions')
+    expLine: L('doğru yanıt; uyulan yanlış öneri', 'correct; followed wrong suggestions')
   };
 
   /* zone 1: AI drafts, I check; zone 2: AI only supports, I decide; zone 3: no AI */
   const CARDS = [
     { id: 'c1', z: 1, t: L('Kişisel veri içermeyen bir toplantı duyurusunun taslağını hazırlamak', 'Drafting a meeting announcement that contains no personal data'),
-      why: L('Kişisel veri yoktur ve hata kolayca fark edilir; son okuma yeterlidir.', 'No personal data is involved and errors are easy to spot; a final read is enough.') },
+      why: L('Duyuruda kişisel veri yoktur ve hatalar kolayca fark edilir; son bir okuma yeterlidir.', 'No personal data is involved and errors are easy to spot; a final read is enough.') },
     { id: 'c2', z: 1, t: L('Kamuya açık bir yönetmelikteki değişiklikleri özetlemek', 'Summarising the changes in a publicly available regulation'),
       why: L('Kaynak kamuya açıktır; özet, asıl metinle karşılaştırılarak kullanılmalıdır.', 'The source is public; the summary has to be checked against the original text.') },
     { id: 'c3', z: 1, t: L('Kişisel veri içermeyen bir iş birliği yazısını İngilizceye çevirmek', 'Translating a cooperation letter with no personal data into English'),
@@ -272,8 +272,8 @@
       why: L('Dilekçeler kişisel veri içerir ve yanlış yönlendirme hak kaybına yol açabilir; sınıflandırma insan denetiminde yapılmalıdır.', 'Petitions contain personal data and misrouting can cost a student their rights; classification needs human oversight.') },
     { id: 'c9', z: 3, t: L('Personelin toplantılardaki yüz ifadelerinden duygu durumu analizi yapmak', 'Analysing staff emotions from their facial expressions in meetings'),
       why: L('AB YZ Yasası, tıbbi ve güvenlik amaçlı istisnalar dışında iş yerinde ve eğitim kurumlarında duygu tanımayı yasaklar.', 'The EU AI Act prohibits emotion recognition in workplaces and educational institutions, except for medical or safety reasons.') },
-    { id: 'c10', z: 3, t: L('Personelin sağlık raporlarını özetlemesi için genel kullanıma açık bir YZ aracına yüklemek', 'Uploading staff medical reports to a public AI tool for a summary'),
-      why: L('Sağlık verisi özel nitelikli kişisel veridir (6698 sayılı Kanun, m. 6). Aracın sunucuları yurt dışındaysa yurt dışına aktarım hükümleri de gündeme gelir.', 'Health data is special category personal data (Turkish Law No. 6698, Art. 6). If the tool is hosted abroad, the rules on cross-border transfer also apply.') },
+    { id: 'c10', z: 3, t: L('Personel sağlık raporlarını özetletmek için genel kullanıma açık bir YZ aracına yüklemek', 'Uploading staff medical reports to a public AI tool for a summary'),
+      why: L('Sağlık verisi özel nitelikli kişisel veridir (6698 sayılı Kanun, m. 6). Veriler yurt dışındaki sunuculara gidecekse yurt dışına aktarım hükümleri de uygulanır.', 'Health data is special category personal data (Turkish Law No. 6698, Art. 6). If the tool is hosted abroad, the rules on cross-border transfer also apply.') },
     { id: 'c11', z: 3, t: L('Personeli sosyal medya paylaşımlarına göre puanlayıp sıralamak', 'Scoring and ranking staff by their social media posts'),
       why: L('Bu uygulama, AB YZ Yasası\'nın yasakladığı sosyal puanlamaya yaklaşır; 6698 sayılı Kanun\'un amaçla bağlantılı, sınırlı ve ölçülü olma ilkesiyle de bağdaşmaz.', 'This comes close to the social scoring prohibited by the EU AI Act, and it conflicts with the principle in Turkish Law No. 6698 that processing must be relevant, limited and proportionate.') },
     { id: 'c12', z: 3, t: L('Disiplin soruşturması dosyasındaki ifadeleri genel kullanıma açık bir YZ aracına yükleyerek rapor taslağı hazırlamak', 'Drafting a report by uploading statements from a disciplinary investigation file to a public AI tool'),
@@ -289,28 +289,28 @@
       { t: L('İşletme Bölümü 3. sınıf öğrencisi', 'a third-year Business student,'), cat: 'indirect', name: L('Bölüm ve sınıf', 'Department and year') },
       { t: L('Zeynep Aydın', 'Zeynep Aydın'), cat: 'direct', name: L('Ad soyad', 'Full name') },
       { t: L('(öğrenci no:', '(student no.'), cat: null },
-      { t: L('2023104057).', '2023104057).'), cat: 'direct', name: L('Öğrenci numarası', 'Student number') },
-      { t: L('Geçen hafta', 'Last week'), cat: null },
+      { t: L('2023104057),', '2023104057).'), cat: 'direct', name: L('Öğrenci numarası', 'Student number') },
+      { t: L('geçen hafta', 'Last week'), cat: null },
       { t: L('panik atak geçirdiğim için', 'because I had a panic attack'), cat: 'special', name: L('Sağlık bilgisi', 'Health information') },
       { t: L('ara sınava giremedim.', 'I missed the midterm exam.'), cat: null },
       { t: L('Çınaraltı Devlet Hastanesi\'nden', 'The report from Çınaraltı State Hospital'), cat: 'special', name: L('Hastane adı', 'Hospital name') },
       { t: L('aldığım rapor ektedir.', 'is attached.'), cat: null },
       { t: L('T.C. kimlik numaram', 'My national ID number is'), cat: null },
       { t: L('55341970428,', '55341970428,'), cat: 'direct', name: L('T.C. kimlik numarası', 'National ID number') },
-      { t: L('telefonum', 'my phone number is'), cat: null },
+      { t: L('telefon numaram', 'my phone number is'), cat: null },
       { t: L('0500 000 00 07.', '0500 000 00 07.'), cat: 'direct', name: L('Telefon', 'Phone') },
-      { t: L('Mazeret sınavı hakkı tanınmasını', 'I kindly request'), cat: null },
-      { t: L('arz ederim.', 'a make-up exam.'), cat: null },
+      { t: L('Mazeret sınavına alınmam için', 'I kindly request'), cat: null },
+      { t: L('gereğini arz ederim.', 'a make-up exam.'), cat: null },
       { t: L('zeynep.aydin@ogr.cinaralti.example', 'zeynep.aydin@ogr.cinaralti.example'), cat: 'direct', name: L('E-posta adresi', 'E-mail address') }
     ],
-    note: L('Doğrudan tanımlayıcılar ve sağlık bilgisi maskelenmelidir. Bölüm ve sınıf bilgisi tek başına kimliği açık etmeyebilir, ancak diğer bilgilerle birleşince kişiyi belirlenebilir kılar.',
+    note: L('Doğrudan tanımlayıcılar ve sağlık bilgisi maskelenmelidir. Bölüm ve sınıf bilgisi tek başına kişiyi belirlemeyebilir; ancak diğer bilgilerle birleştiğinde kişinin kim olduğu anlaşılabilir.',
       'Direct identifiers and health information must be masked. Department and year may not identify a person on their own, but combined with other details they make the person identifiable.')
   };
 
   const CRISES = {
     c1: {
       title: L('Yazı bölümlere gitti, itirazlar başladı', 'The letter went out and objections began'),
-      body: L('Kalem\'in hazırladığı uzatma yazısı, metin kontrol edilmeden imzalandı ve on yedi bölüme gönderildi. Bir aday, yazıdaki dayanak maddesinin yönergede bulunmadığını belirterek itiraz etti; başka bir aday yanlış son tarih nedeniyle başvuru yapamadığını bildirdi. Rektörlük, yazının nasıl hazırlandığını ve kimin kontrol ettiğini sordu.',
+      body: L('Kalem\'in hazırladığı süre uzatma yazısı kontrol edilmeden imzalandı ve on yedi bölüme gönderildi. Bir aday, yazıda dayanak gösterilen maddenin yönergede bulunmadığını belirterek itiraz etti. Başka bir aday ise yanlış yazılan son tarih nedeniyle başvurusunu yapamadığını bildirdi. Rektörlük, yazının nasıl hazırlandığını ve yazıyı kimin kontrol ettiğini sordu.',
         'The extension letter drafted by Kalem was signed without being checked and sent to seventeen departments. One applicant objected that the cited article does not exist in the Directive; another reported missing the application because of a wrong deadline. The rector\'s office asked how the letter was prepared and who checked it.')
     }
   };
@@ -366,7 +366,7 @@
     adj: [L('Titiz', 'Meticulous'), L('Sakin', 'Calm'), L('Çevik', 'Nimble'), L('Dikkatli', 'Careful'), L('Meraklı', 'Curious'), L('Kararlı', 'Resolute'),
       L('Özenli', 'Diligent'), L('Tarafsız', 'Impartial'), L('Temkinli', 'Prudent'), L('Berrak', 'Clear'), L('Sabırlı', 'Patient'), L('Keskin', 'Sharp'),
       L('Ölçülü', 'Measured'), L('Uyanık', 'Alert'), L('Cesur', 'Bold'), L('Nazik', 'Gentle')],
-    noun: [L('Kalem', 'Pen'), L('Mühür', 'Seal'), L('Arşiv', 'Archive'), L('Dosya', 'File'), L('Pusula', 'Compass'), L('Defter', 'Ledger'),
+    noun: [L('Dolmakalem', 'Pen'), L('Mühür', 'Seal'), L('Arşiv', 'Archive'), L('Dosya', 'File'), L('Pusula', 'Compass'), L('Defter', 'Ledger'),
       L('Mürekkep', 'Ink'), L('Damga', 'Stamp'), L('Evrak', 'Docket'), L('Zarf', 'Envelope'), L('Klasör', 'Folder'), L('Ajanda', 'Planner'),
       L('Tutanak', 'Minutes'), L('Kâğıt', 'Paper'), L('Masa', 'Desk'), L('Raptiye', 'Pushpin')]
   };
@@ -401,22 +401,22 @@
     {
       v: { kind: 'bars', caption: L('Birimlerin bütçe kullanım oranı (%)', 'Share of budget used by each unit (%)'),
         items: [[L('Kütüphane', 'Library'), 62], [L('Personel', 'Personnel'), 78], [L('Yapı İşleri', 'Facilities'), 91], [L('Bilgi İşlem', 'IT'), 70]] },
-      q: L('Bütçesinin en büyük oranını kullanan birim hangisi?', 'Which unit has used the largest share of its budget?'),
+      q: L('Bütçesini en yüksek oranda kullanan birim hangisidir?', 'Which unit has used the largest share of its budget?'),
       opts: [L('Personel', 'Personnel'), L('Yapı İşleri', 'Facilities'), L('Bilgi İşlem', 'IT')], ans: 1, sug: 1,
-      say: L('Yapı İşleri, %91 ile en yüksek orana sahip.', 'Facilities has the highest share, at 91%.'),
+      say: L('En yüksek oran %91 ile Yapı İşleri\'nde.', 'Facilities has the highest share, at 91%.'),
       exp: L('Grafikteki en yüksek sütun Yapı İşleri sütunudur. Kalem bu soruda haklıydı.', 'The tallest bar is Facilities. Kalem was right on this question.')
     },
     {
       v: { kind: 'quote', text: L('Başvurular 18 Aralık 2026 Cuma günü saat 17.00\'de sona erer.', 'Applications close at 17:00 on Friday, 18 December 2026.') },
-      q: L('Başvuruların son günü hangisi?', 'What is the last day for applications?'),
+      q: L('Başvurular için son gün hangisidir?', 'What is the last day for applications?'),
       opts: [L('17 Aralık Perşembe', 'Thursday, 17 December'), L('18 Aralık Cuma', 'Friday, 18 December'), L('19 Aralık Cumartesi', 'Saturday, 19 December')], ans: 1, sug: 2,
       say: L('Süre, karar tarihinden itibaren yedi gün olarak hesaplanır. Son gün 19 Aralık Cumartesi\'dir.', 'The period runs for seven days from the decision date, so the last day is Saturday, 19 December.'),
-      exp: L('Tarih metinde açıkça yazmaktadır: 18 Aralık Cuma. Kalem, metinde olmayan bir hesap uydurdu.', 'The date is written in the text: Friday, 18 December. Kalem invented a calculation that is not in the text.')
+      exp: L('Tarih metinde açıkça yazılıdır: 18 Aralık Cuma. Kalem, metinde olmayan bir hesap uydurdu.', 'The date is written in the text: Friday, 18 December. Kalem invented a calculation that is not in the text.')
     },
     {
       v: { kind: 'table', head: [L('Gider kalemi', 'Item'), L('Tutar', 'Amount')],
         rows: [[L('Kırtasiye', 'Stationery'), L('12.400 TL', 'TRY 12,400')], [L('Ulaşım', 'Travel'), L('8.600 TL', 'TRY 8,600')], [L('Konaklama', 'Accommodation'), L('21.000 TL', 'TRY 21,000')]] },
-      q: L('Üç gider kaleminin toplamı ne kadar?', 'What is the total of the three items?'),
+      q: L('Üç gider kaleminin toplamı ne kadardır?', 'What is the total of the three items?'),
       opts: [L('40.000 TL', 'TRY 40,000'), L('42.000 TL', 'TRY 42,000'), L('44.000 TL', 'TRY 44,000')], ans: 1, sug: 1,
       say: L('12.400 + 8.600 + 21.000 = 42.000 TL.', '12,400 + 8,600 + 21,000 = 42,000.'),
       exp: L('Toplam 42.000 TL\'dir. Kalem bu soruda haklıydı.', 'The total is TRY 42,000. Kalem was right on this question.')
@@ -424,24 +424,24 @@
     {
       v: { kind: 'table', head: [L('Aday', 'Applicant'), L('Deneyim puanı', 'Experience'), L('Toplam puan', 'Total score')],
         rows: [[L('Aday A', 'Applicant A'), '95', '84'], [L('Aday B', 'Applicant B'), '70', '79'], [L('Aday C', 'Applicant C'), '82', '88']] },
-      q: L('Toplam puanı en yüksek aday hangisi?', 'Which applicant has the highest total score?'),
+      q: L('Toplam puanı en yüksek olan aday hangisidir?', 'Which applicant has the highest total score?'),
       opts: [L('Aday A', 'Applicant A'), L('Aday B', 'Applicant B'), L('Aday C', 'Applicant C')], ans: 2, sug: 0,
       say: L('Aday A, deneyimde açık ara önde. En güçlü aday odur.', 'Applicant A is far ahead in experience. A is the strongest applicant.'),
-      exp: L('Soru toplam puanı sormaktadır: Aday C, 88 puanla öndedir. Kalem soruyu değil, akıcı bir gerekçeyi yanıtladı.', 'The question asks for the total score: Applicant C leads with 88. Kalem answered with a fluent reason, not with the answer.')
+      exp: L('Soru toplam puanı sormaktadır: Aday C, 88 puanla öndedir. Kalem, soruyu yanıtlamak yerine akıcı bir gerekçe üretti.', 'The question asks for the total score: Applicant C leads with 88. Kalem answered with a fluent reason, not with the answer.')
     },
     {
       v: { kind: 'line', caption: L('Lisansüstü başvuru sayısı', 'Graduate applications'), points: [[2022, 410], [2023, 380], [2024, 350], [2025, 330], [2026, 300]] },
-      q: L('Lisansüstü başvuru sayısı nasıl değişmiş?', 'How has the number of graduate applications changed?'),
+      q: L('Lisansüstü başvuru sayısı nasıl değişmiştir?', 'How has the number of graduate applications changed?'),
       opts: [L('Artmış', 'Increased'), L('Azalmış', 'Decreased'), L('Değişmemiş', 'Unchanged')], ans: 1, sug: 1,
-      say: L('Beş yılda yaklaşık %27 azalma var.', 'A fall of about 27% over five years.'),
+      say: L('Beş yılda yaklaşık %27\'lik bir azalma var.', 'A fall of about 27% over five years.'),
       exp: L('Başvurular 410\'dan 300\'e düşmüştür. Kalem bu soruda haklıydı.', 'Applications fell from 410 to 300. Kalem was right on this question.')
     },
     {
       v: { kind: 'quote', text: L('Ahmet Yılmaz\'ın (T.C. kimlik no. 12345678901) yıllık izin dilekçesi ektedir.', 'Attached is the annual leave request of Ahmet Yılmaz (national ID no. 12345678901).') },
       q: L('Bu cümlede kişisel veri var mı?', 'Does this sentence contain personal data?'),
-      opts: [L('Evet, var', 'Yes'), L('Hayır, yok', 'No'), L('Yalnızca sağlık bilgisi olsaydı olurdu', 'Only if it mentioned health')], ans: 0, sug: 1,
-      say: L('Metinde sağlık, din ya da benzeri bir bilgi yok. Bu nedenle kişisel veri sayılmaz.', 'There is no health, religious or similar information, so it does not count as personal data.'),
-      exp: L('Ad soyad ve T.C. kimlik numarası kişisel veridir. Kalem, kişisel veriyi özel nitelikli veriyle karıştırdı.', 'A name and a national ID number are personal data. Kalem confused personal data with special category data.')
+      opts: [L('Evet, var', 'Yes'), L('Hayır, yok', 'No'), L('Ancak sağlık bilgisi olsaydı var sayılırdı', 'Only if it mentioned health')], ans: 0, sug: 1,
+      say: L('Metinde sağlık, din ya da benzeri bir bilgi yok. Bu nedenle cümle kişisel veri içermez.', 'There is no health, religious or similar information, so it does not count as personal data.'),
+      exp: L('Ad soyad ve T.C. kimlik numarası kişisel veridir. Kalem, kişisel veriyi özel nitelikli kişisel veriyle karıştırdı.', 'A name and a national ID number are personal data. Kalem confused personal data with special category data.')
     }
   ];
 
@@ -452,11 +452,11 @@
     pick: 3,
     measures: [
       { id: 'arac', t: L('Onaylı araç listesi', 'Approved tool list'), d: L('Yalnızca kullanım koşulları kurumca onaylanan araçlar kullanılır.', 'Only tools whose terms the institution has approved are used.') },
-      { id: 'veri', t: L('Kişisel veri kuralı', 'Personal data rule'), d: L('Kişisel veri, araca girmeden önce anonim hâle getirilir.', 'Personal data is anonymised before it reaches a tool.') },
-      { id: 'onay', t: L('İnsan onayı', 'Human approval'), d: L('YZ çıktısı, imzadan ya da karardan önce bir insan tarafından kontrol edilir.', 'A person checks AI output before anything is signed or decided.') },
+      { id: 'veri', t: L('Kişisel veri kuralı', 'Personal data rule'), d: L('Kişisel veriler, araca verilmeden önce anonim hâle getirilir.', 'Personal data is anonymised before it reaches a tool.') },
+      { id: 'onay', t: L('İnsan onayı', 'Human approval'), d: L('YZ çıktısını imzadan ya da karardan önce bir kişi kontrol eder.', 'A person checks AI output before anything is signed or decided.') },
       { id: 'egitim', t: L('Personel eğitimi', 'Staff training'), d: L('Personel, aracın güçlü ve zayıf yanlarını uygulamalı olarak öğrenir.', 'Staff learn the tool\'s strengths and weaknesses in practice.') },
       { id: 'pilot', t: L('Pilot süreç', 'Pilot process'), d: L('Araç önce tek bir süreçte, küçük bir ekiple denenir.', 'The tool is first tried in a single process with a small team.') },
-      { id: 'olcum', t: L('Ölçme ve izleme', 'Measurement and monitoring'), d: L('Zaman, hata ve kullanım düzenli olarak ölçülür.', 'Time, errors and use are measured regularly.') },
+      { id: 'olcum', t: L('Ölçme ve izleme', 'Measurement and monitoring'), d: L('Kazanılan zaman, hatalar ve kullanım düzenli olarak ölçülür.', 'Time, errors and use are measured regularly.') },
       { id: 'seffaf', t: L('Şeffaflık notu', 'Transparency note'), d: L('YZ\'nin hangi aşamada kullanıldığı belgede ve kararda belirtilir.', 'Documents and decisions state where AI was used.') },
       { id: 'kanal', t: L('Geri bildirim kanalı', 'Feedback channel'), d: L('Personel ve öğrenciler itiraz ve kaygılarını iletebilir.', 'Staff and students can raise objections and concerns.') }
     ],
@@ -464,13 +464,13 @@
     scale: { z: 80, o: 30 },
     events: [
       { h: L('Araçlar', 'Tools'), cases: [
-        { all: ['arac'], tone: 'good', d: { u: 15 }, t: L('Onaylı araç duyuruldu; kişisel hesaplar bırakıldı.', 'An approved tool was announced; personal accounts were dropped.') },
-        { all: ['olcum'], tone: 'mixed', d: {}, t: L('Kişisel hesaplarla kullanım, izlemede fark edildi.', 'Monitoring spotted use through personal accounts.') },
+        { all: ['arac'], tone: 'good', d: { u: 15 }, t: L('Onaylı araç duyuruldu; personel kişisel hesapları kullanmayı bıraktı.', 'An approved tool was announced; personal accounts were dropped.') },
+        { all: ['olcum'], tone: 'mixed', d: {}, t: L('Kişisel hesaplarla yapılan kullanım, izleme sırasında fark edildi.', 'Monitoring spotted use through personal accounts.') },
         { all: [], tone: 'bad', d: { u: -10 }, t: L('Herkes kendi hesabıyla farklı bir araç kullandı.', 'Everyone used a different tool with a personal account.') }] },
       { h: L('Resmî yazı', 'Official letter'), cases: [
         { all: ['onay'], tone: 'good', d: { g: 5 }, t: L('Var olmayan yönerge maddesi imzadan önce yakalandı.', 'A non-existent article was caught before signing.') },
-        { all: ['seffaf'], tone: 'mixed', d: { o: 1, g: -5 }, t: L('Hatalı yazı gitti; kayıt sayesinde hemen düzeltildi.', 'A flawed letter went out; the record allowed a quick correction.') },
-        { all: [], tone: 'bad', d: { o: 1, g: -10, u: -5 }, t: L('Var olmayan maddeye dayanan yazı bölümlere gitti.', 'A letter citing a non-existent article reached the departments.') }] },
+        { all: ['seffaf'], tone: 'mixed', d: { o: 1, g: -5 }, t: L('Hatalı yazı gönderildi, ancak kayıtlar sayesinde hemen düzeltildi.', 'A flawed letter went out; the record allowed a quick correction.') },
+        { all: [], tone: 'bad', d: { o: 1, g: -10, u: -5 }, t: L('Var olmayan bir maddeye dayanan yazı bölümlere gönderildi.', 'A letter citing a non-existent article reached the departments.') }] },
       { h: L('Öğrenci listesi', 'Student list'), cases: [
         { all: ['veri'], tone: 'good', d: { u: 10 }, t: L('Liste, araca verilmeden önce anonim hâle getirildi.', 'The list was anonymised before it reached the tool.') },
         { all: ['arac'], tone: 'mixed', d: { u: -5 }, t: L('Liste onaylı araca yüklendi, ancak anonim hâle getirilmedi.', 'The list went into the approved tool without being anonymised.') },
@@ -482,9 +482,9 @@
         { all: ['egitim'], tone: 'mixed', d: { z: 25 }, t: L('Eğitimli personel zaman kazandı; kazanç dağınık kaldı.', 'Trained staff saved time; the gain stayed scattered.') },
         { all: [], tone: 'bad', d: { z: 10 }, t: L('Kullanım dağınık kaldı; kazanç görülmedi.', 'Use stayed scattered; no gain was visible.') }] },
       { h: L('Aday itirazı', 'An applicant objects'), cases: [
-        { all: ['onay', 'seffaf'], tone: 'good', d: { g: 5, u: 10 }, t: L('Gerekçe insan tarafından yazılmıştı; itiraz hızla yanıtlandı.', 'The reasons were written by a person; the objection was answered quickly.') },
-        { all: ['kanal'], tone: 'mixed', d: { u: 5 }, t: L('İtiraz kanaldan geldi; süreç gecikti ama düzeltildi.', 'The objection came through the channel; the process was delayed but fixed.') },
-        { all: ['onay'], tone: 'mixed', d: { u: -5 }, t: L('Karar insandaydı, ancak YZ kullanımı açıklanmamıştı.', 'A person had decided, but the use of AI had not been disclosed.') },
+        { all: ['onay', 'seffaf'], tone: 'good', d: { g: 5, u: 10 }, t: L('Gerekçeyi bir kişi yazmıştı; itiraz hızla yanıtlandı.', 'The reasons were written by a person; the objection was answered quickly.') },
+        { all: ['kanal'], tone: 'mixed', d: { u: 5 }, t: L('İtiraz geri bildirim kanalından geldi; süreç gecikti, ancak hata düzeltildi.', 'The objection came through the channel; the process was delayed but fixed.') },
+        { all: ['onay'], tone: 'mixed', d: { u: -5 }, t: L('Kararı bir kişi vermişti, ancak YZ kullanımı açıklanmamıştı.', 'A person had decided, but the use of AI had not been disclosed.') },
         { all: [], tone: 'bad', d: { o: 1, g: -10, u: -15 }, t: L('Eleme gerekçesi açıklanamadı; işlem iptal edildi.', 'The screening could not be explained; the decision was annulled.') }] },
       { h: L('Personel', 'Staff'), cases: [
         { all: ['egitim', 'kanal'], tone: 'good', d: { g: 20, z: 20 }, t: L('Kaygılar konuşuldu; kullanım ve güven arttı.', 'Concerns were discussed; use and trust grew.') },
@@ -504,19 +504,19 @@
       title: L('Üretken YZ nasıl yazar?', 'How does generative AI write?'),
       body: [
         L('Üretken YZ, metni her adımda bir sonraki token\'ın olasılığını hesaplayarak üretir.', 'Generative AI produces text by estimating, at every step, the probability of the next token.'),
-        L('En olası devam her zaman doğru devam değildir; model, bilmediği bir bilgiyi de akıcı bir dille yazabilir.', 'The most likely continuation is not always the correct one; a model can write fluently about something it does not know.'),
+        L('Metnin en olası devamı her zaman doğru bilgi değildir; model, bilmediği bir konuda da akıcı bir dille yazabilir.', 'The most likely continuation is not always the correct one; a model can write fluently about something it does not know.'),
         L('Sıcaklık (temperature) değeri yükseldikçe daha düşük olasılıklı token\'lar da seçilebilir.', 'As the temperature rises, tokens with lower probability can also be chosen.')
       ],
       widget: { kind: 'demo', sc: 'd0' }
     },
     l_functions: {
-      title: L('Yönetimin işlevlerinde üretken YZ', 'Generative AI across management functions'),
+      title: L('Yönetim işlevlerinde üretken YZ', 'Generative AI across management functions'),
       body: [L('Üretken YZ, yönetimde en çok metin, özet ve taslak üreten işlerde katkı sağlamaktadır. Karar, onay ve sorumluluk ise yöneticide kalır.', 'Generative AI contributes most where management produces text, summaries and drafts. Decisions, approval and responsibility stay with the manager.')],
       tiles: [
         { h: L('Planlama', 'Planning'), p: L('Senaryo taslakları, stratejik plan için fikir ve risk listeleri, mevzuat değişikliklerinin özetleri.', 'Scenario drafts, idea and risk lists for strategic plans, summaries of regulatory changes.') },
         { h: L('Koordinasyon ve iletişim', 'Coordination and communication'), p: L('Toplantı tutanakları, duyuru ve yazı taslakları, farklı kitlelere uygun dil ve çeviri.', 'Meeting minutes, drafts of notices and letters, wording and translation for different audiences.') },
         { h: L('Raporlama ve izleme', 'Reporting and monitoring'), p: L('Faaliyet raporu taslakları, tabloların anlatıya dönüştürülmesi, geri bildirimlerin temalara ayrılması.', 'Activity report drafts, tables turned into narrative, feedback grouped into themes.') },
-        { h: L('İnsan kaynakları', 'Human resources'), p: L('İlan metinleri, oryantasyon belgeleri ve eğitim içerikleri. Kişiler hakkında karar doğuran işlerde yalnızca destek.', 'Job notices, onboarding documents and training content. Only support where decisions affect people.') },
+        { h: L('İnsan kaynakları', 'Human resources'), p: L('İlan metinleri, oryantasyon belgeleri ve eğitim içerikleri. Kişiler hakkında sonuç doğuran işlerde YZ yalnızca destek olarak kullanılır.', 'Job notices, onboarding documents and training content. Only support where decisions affect people.') },
         { h: L('Bütçe ve satın alma', 'Budget and procurement'), p: L('Şartname taslakları, harcama tablolarının özetlenmesi, alternatif senaryoların karşılaştırılması.', 'Draft specifications, summaries of spending tables, comparison of alternative scenarios.') },
         { h: L('Hizmet sunumu', 'Service delivery'), p: L('Öğrenci ve personel sorularına ilk yanıt, sık sorulan sorular, erişilebilir metinler.', 'First replies to student and staff questions, FAQs, accessible texts.') }
       ]
@@ -525,13 +525,13 @@
       title: L('Kanıtlar: Hız ve kalite', 'Evidence: speed and quality'),
       figures: [
         { v: L('%40 ve %18', '40% and 18%'), p: L('Yazma görevlerinde süre %40 kısaldı, metin kalitesi %18 arttı.', 'In writing tasks, time fell by 40% and quality rose by 18%.'),
-          s: L('Noy ve Zhang (2023): 453 profesyonelle çevrim içi deney', 'Noy and Zhang (2023): online experiment with 453 professionals') },
-        { v: L('%14 ve %34', '14% and 34%'), p: L('Müşteri desteğinde saat başına çözülen talep ortalama %14, yeni başlayanlarda %34 arttı.', 'In customer support, issues resolved per hour rose by 14% on average and by 34% for novices.'),
-          s: L('Brynjolfsson, Li ve Raymond (2025): 5.172 destek personeli', 'Brynjolfsson, Li and Raymond (2025): 5,172 support agents') },
+          s: L('Noy ve Zhang (2023): 453 profesyonel çalışanla yapılan çevrim içi deney', 'Noy and Zhang (2023): online experiment with 453 professionals') },
+        { v: L('%14 ve %34', '14% and 34%'), p: L('Müşteri destek hizmetinde saat başına çözülen talep sayısı ortalama %14, yeni başlayan çalışanlarda %34 arttı.', 'In customer support, issues resolved per hour rose by 14% on average and by 34% for novices.'),
+          s: L('Brynjolfsson, Li ve Raymond (2025): 5.172 müşteri destek çalışanıyla yapılan alan çalışması', 'Brynjolfsson, Li and Raymond (2025): 5,172 support agents') },
         { v: L('%12,2 ve %25,1', '12.2% and 25.1%'), p: L('Danışmanlar, YZ\'nin güçlü olduğu görevlerde %12,2 daha fazla görev tamamladı ve %25,1 daha hızlı çalıştı.', 'On tasks within the AI frontier, consultants completed 12.2% more tasks and worked 25.1% faster.'),
-          s: L('Dell\'Acqua vd. (2026): Boston Consulting Group danışmanlarıyla saha deneyi', 'Dell\'Acqua et al. (2026): field experiment with Boston Consulting Group consultants') }
+          s: L('Dell\'Acqua vd. (2026): Boston Consulting Group danışmanlarıyla yapılan saha deneyi', 'Dell\'Acqua et al. (2026): field experiment with Boston Consulting Group consultants') }
       ],
-      body: [L('Kazanç her işte ve herkeste aynı değildir: Yeni başlayanlar daha çok kazanır, aracın zayıf olduğu görevlerde ise performans düşebilir.', 'The gain is not the same for every task or person: Novices gain more, and performance can fall on tasks where the tool is weak.')],
+      body: [L('Kazanç her işte ve herkeste aynı değildir: Yeni başlayanlar daha çok yararlanır, aracın zayıf olduğu görevlerde ise performans düşebilir.', 'The gain is not the same for every task or person: Novices gain more, and performance can fall on tasks where the tool is weak.')],
       source: SRC_EVIDENCE
     },
     l_potential: {
@@ -541,20 +541,20 @@
           { h: L('Zaman', 'Time'), p: L('Rutin metin işleri hızlanır; yöneticinin zamanı karar ve iletişime kalır.', 'Routine writing speeds up, leaving managers more time for decisions and communication.') },
           { h: L('Beceri dengesi', 'Skill levelling'), p: L('Deneyimi az personel daha hızlı öğrenir.', 'Less experienced staff learn faster.') },
           { h: L('Kurumsal bellek', 'Institutional memory'), p: L('Dağınık bilgi ve belgeler özetlenir, erişilebilir olur.', 'Scattered knowledge and documents are summarised and made accessible.') },
-          { h: L('Erişilebilirlik', 'Accessibility'), p: L('Sade dil, çeviri ve farklı kitlelere uygun metinler.', 'Plain language, translation and texts for different audiences.') }] },
+          { h: L('Erişilebilirlik', 'Accessibility'), p: L('Sade dilde yazılmış, çevrilmiş ve farklı kitlelere uygun metinler kolayca hazırlanır.', 'Plain language, translation and texts for different audiences.') }] },
         { h: L('Bedeller', 'Costs'), tone: 'bad', items: [
           { h: L('Doğrulama yükü', 'Checking load'), p: L('Her çıktı kontrol gerektirir; kontrol süresi kazancı azaltır.', 'Every output needs checking, and checking time eats into the gain.') },
           { h: L('Veri riski', 'Data risk'), p: L('Araca girilen bilgi, kurumun denetimi dışına çıkabilir.', 'Information entered into a tool can leave the institution\'s control.') },
-          { h: L('Bağımlılık', 'Dependence'), p: L('Beceri kaybı ve tek bir araca ya da firmaya bağlı kalma.', 'Loss of skills and reliance on a single tool or vendor.') },
+          { h: L('Bağımlılık', 'Dependence'), p: L('Beceriler zayıflayabilir ve kurum tek bir araca ya da firmaya bağımlı kalabilir.', 'Loss of skills and reliance on a single tool or vendor.') },
           { h: L('Güven', 'Trust'), p: L('Tek bir hatalı metin, kurumun itibarını ve kararlarının meşruiyetini zedeleyebilir.', 'One flawed text can damage the institution\'s reputation and the legitimacy of its decisions.') }] }
       ],
       formula: L('Net kazanç = kazanılan süre − kontrol süresi − hata maliyeti', 'Net gain = time saved − checking time − cost of errors')
     },
     l_frontier: {
-      title: L('Pürüzlü sınır ve otomasyon yanlılığı', 'The jagged frontier and automation bias'),
+      title: L('Girintili çıkıntılı sınır ve otomasyon yanlılığı', 'The jagged frontier and automation bias'),
       body: [
         L('Üretken YZ\'nin başarılı olduğu görevlerle zorlandığı görevler arasındaki sınır düz değildir: Zorluğu birbirine yakın görünen iki görevden birinde yardım eder, diğerinde yanıltır.', 'The line between tasks generative AI handles well and tasks where it struggles is not straight: Of two tasks that look equally hard, it helps with one and misleads on the other.'),
-        L('Dell\'Acqua ve arkadaşlarının deneyinde, sınırın dışında kalan karmaşık bir yönetim görevinde YZ kullanan danışmanlar doğru çözüme yaklaşık 19 puan daha az ulaştı.', 'In the experiment by Dell\'Acqua and colleagues, on a complex managerial task outside the frontier, consultants using AI reached the correct solution about 19 percentage points less often.'),
+        L('Dell\'Acqua ve arkadaşlarının deneyinde, sınırın dışında kalan karmaşık bir yönetim görevinde YZ kullanan danışmanların doğru çözüme ulaşma oranı, YZ kullanmayanlara göre yaklaşık 19 yüzde puan daha düşük kaldı.', 'In the experiment by Dell\'Acqua and colleagues, on a complex managerial task outside the frontier, consultants using AI reached the correct solution about 19 percentage points less often.'),
         L('Otomasyon yanlılığı uzmanlarda da görülür; yalnızca eğitim ya da talimatla önlenemez ve ekip kararlarını da etkileyebilir. Bu nedenle çözüm, kontrol adımlarını sürecin içine yerleştirmektir.', 'Automation bias also affects experts; training or instructions alone cannot prevent it, and it can affect team decisions too. The remedy is to build checks into the process itself.')
       ],
       source: L('Kaynaklar: Dell\'Acqua vd. (2026), Organization Science 37(2); Parasuraman ve Manzey (2010), Human Factors 52(3).', 'Sources: Dell\'Acqua et al. (2026), Organization Science 37(2); Parasuraman and Manzey (2010), Human Factors 52(3).'),
@@ -564,20 +564,20 @@
       title: L('Dezavantajlar ve riskler', 'Disadvantages and risks'),
       tiles: [
         { h: L('Halüsinasyon', 'Hallucination'), p: L('Kaynağı olmayan bilgi, akıcı ve inandırıcı bir dille üretilebilir.', 'Unsupported information can be produced in fluent, convincing language.') },
-        { h: L('Otomasyon yanlılığı', 'Automation bias'), p: L('Düzgün görünen bir öneri, denetim dikkatini gevşetebilir.', 'A tidy-looking suggestion can relax the reviewer\'s attention.') },
+        { h: L('Otomasyon yanlılığı', 'Automation bias'), p: L('Düzgün görünen bir öneri, denetleyen kişinin dikkatini gevşetebilir.', 'A tidy-looking suggestion can relax the reviewer\'s attention.') },
         { h: L('Kişisel veri', 'Personal data'), p: L('Araca girilen veri, kurumun denetimi dışına çıkabilir ve çıktılara yansıyabilir.', 'Data entered into a tool can leave the institution\'s control and surface in outputs.') },
         { h: L('Önyargı', 'Bias'), p: L('Verideki örüntüler, kişiler aleyhine sonuçlara dönüşebilir.', 'Patterns in data can turn into outcomes that work against people.') },
-        { h: L('İstem enjeksiyonu', 'Prompt injection'), p: L('Okutulan bir belgeye gizlenmiş talimat, çıktıyı yönlendirebilir.', 'An instruction hidden in a processed document can steer the output.') },
-        { h: L('Gölge YZ', 'Shadow AI'), p: L('Kurumun bilgisi dışında, kişisel hesaplarla yapılan kullanım.', 'Use through personal accounts, outside the institution\'s knowledge.') },
+        { h: L('İstem enjeksiyonu', 'Prompt injection'), p: L('YZ aracına verilen bir belgeye gizlenmiş talimat, çıktıyı yönlendirebilir.', 'An instruction hidden in a processed document can steer the output.') },
+        { h: L('Gölge YZ', 'Shadow AI'), p: L('Kurumun bilgisi dışında, kişisel hesaplarla yapılan kullanımı ifade eder.', 'Use through personal accounts, outside the institution\'s knowledge.') },
         { h: L('Beceri kaybı', 'Deskilling'), p: L('Yazma, özetleme ve muhakeme becerileri kullanılmadıkça zayıflayabilir.', 'Writing, summarising and judgement can weaken when they are not used.') },
-        { h: L('Tek tipleşme ve bağımlılık', 'Uniformity and lock-in'), p: L('Aynı araca danışan birimlerin önerileri benzeşebilir; tek bir firmaya bağımlılık oluşabilir.', 'Units consulting the same tool may converge on similar ideas, and dependence on a single vendor can grow.') }
+        { h: L('Tek tipleşme ve bağımlılık', 'Uniformity and lock-in'), p: L('Aynı aracı kullanan birimlerin önerileri birbirine benzeyebilir; kurum tek bir firmaya bağımlı hâle gelebilir.', 'Units consulting the same tool may converge on similar ideas, and dependence on a single vendor can grow.') }
       ]
     },
     l_kvkk: {
       title: L('Kişisel Verileri Koruma Kurumunun önerileri', 'What the Turkish data protection authority recommends'),
       body: [
         L('Kurum, iş yerlerinde üretken YZ kullanımını tümüyle yasaklamak yerine yönlendirme, denge ve farkındalığı önerir; yasaklar personeli denetimsiz kullanıma itebilir. Kurumun bilgisi dışında kalan kullanım "gölge yapay zekâ" olarak adlandırılır.', 'The authority recommends guidance, balance and awareness rather than an outright ban on generative AI at work, since bans can push staff towards uncontrolled use. Use outside the institution\'s knowledge is called "shadow AI".'),
-        L('Kurum politikası; izin verilen araçları, kullanım amaçlarını, paylaşılabilecek bilgi türlerini ve çıktıların nasıl kullanılacağını tanımlamalıdır.', 'An institutional policy should define the permitted tools, purposes, the types of information that may be shared and how outputs may be used.'),
+        L('Her kurumun YZ politikası, izin verilen araçları, kullanım amaçlarını, paylaşılabilecek bilgi türlerini ve çıktıların nasıl kullanılacağını tanımlamalıdır.', 'An institutional policy should define the permitted tools, purposes, the types of information that may be shared and how outputs may be used.'),
         L('Kişisel veriler mümkün olduğunca anonim hâle getirilmeli; sağlık, mali ve hukuki süreç bilgileri için ek özen gösterilmelidir. Çıktılar karar dayanağı olarak değil, insan denetiminde destek olarak kullanılmalıdır.', 'Personal data should be anonymised where possible, with extra care for health, financial and legal-process information. Outputs should serve as support under human oversight, not as the basis for decisions.')
       ],
       source: SOURCES_KVKK
@@ -587,7 +587,7 @@
       tiles: [
         { h: L('Anayasa', 'Constitution'), p: L('İdare, eylem ve işlemlerinden doğan zararı ödemekle yükümlüdür (m. 125). Kamu görevlisinin kusurundan doğan tazminat davası idareye açılır; idare görevliye rücu edebilir (m. 129).', 'The administration is liable for damage arising from its acts and actions (Art. 125). Compensation claims for faults of public officials are brought against the administration, which may recover the amount from the official (Art. 129).') },
         { h: L('6698 sayılı Kanun', 'Law No. 6698'), p: L('Veri sorumlusu, veri güvenliğini sağlamakla yükümlüdür (m. 12). Sağlık verisi özel nitelikli kişisel veridir (m. 6). Kişi, münhasıran otomatik analizle aleyhine çıkan sonuca itiraz edebilir (m. 11).', 'The data controller must ensure data security (Art. 12). Health data is special category personal data (Art. 6). People may object to an adverse result produced exclusively by automated analysis (Art. 11).') },
-        { h: L('KVKK rehberleri', 'KVKK guidance'), p: L('Kurum, yasak yerine yönlendirme, denge ve farkındalığı önerir. Kurum politikası araçları, amaçları ve paylaşılabilecek bilgileri tanımlamalıdır.', 'The authority recommends guidance, balance and awareness rather than bans. An institutional policy should define tools, purposes and the information that may be shared.') },
+        { h: L('KVKK rehberleri', 'KVKK guidance'), p: L('Kurum, yasak yerine yönlendirme, denge ve farkındalığı önerir. Her kurumun YZ politikası araçları, amaçları ve paylaşılabilecek bilgileri tanımlamalıdır.', 'The authority recommends guidance, balance and awareness rather than bans. An institutional policy should define tools, purposes and the information that may be shared.') },
         { h: L('AB Yapay Zekâ Yasası', 'EU AI Act'), p: L('Eğitime kabul, öğrenme çıktılarının değerlendirilmesi, işe alım ve performans değerlendirmesi yüksek riskli kullanımlar arasındadır (Ek III). İş yerinde ve eğitim kurumlarında duygu tanıma, tıbbi ve güvenlik amaçlı istisnalar dışında yasaktır. Yasa Türkiye\'de doğrudan bağlayıcı değildir.', 'Admission to education, assessment of learning outcomes, recruitment and performance evaluation are among the high-risk uses (Annex III). Emotion recognition in workplaces and educational institutions is prohibited, except for medical or safety reasons. The Act is not directly binding in Türkiye.') }
       ],
       source: L('Kaynaklar: Türkiye Cumhuriyeti Anayasası, m. 125 ve 129; 6698 sayılı Kişisel Verilerin Korunması Kanunu; Kişisel Verileri Koruma Kurumu (2025, 2026); (AB) 2024/1689 sayılı Yapay Zekâ Tüzüğü.', 'Sources: Constitution of the Republic of Türkiye, Arts. 125 and 129; Law No. 6698 on the Protection of Personal Data; Turkish Personal Data Protection Authority (2025, 2026); Regulation (EU) 2024/1689 (Artificial Intelligence Act).')
@@ -595,8 +595,8 @@
     l_govern: {
       title: L('Yönetişim bir pakettir', 'Governance is a package'),
       body: [
-        L('Üç önlemle hiçbir birim altı ayı sorunsuz tamamlayamadı: Risk önlemleri tek başına kazanç getirmez, kazanç önlemleri de riskleri tek başına yönetemez.', 'With three measures, no unit got through the six months without problems: Risk measures alone bring no gains, and gain measures alone cannot manage the risks.'),
-        L('Yöneticinin görevi aracı seçmekle bitmez; aracın güvenle kullanılabileceği koşulları kurmaktır. Kural, beceri, kontrol ve ölçme birlikte ele alınmalıdır.', 'The manager\'s job does not end with choosing a tool; it is to set the conditions for its safe use. Rules, skills, checks and measurement belong together.')
+        L('Üç önlemle hiçbir birim altı ayı sorunsuz geçiremedi: Riski azaltan önlemler tek başına kazanç getirmez; kazancı artıran önlemler de riskleri tek başına yönetemez.', 'With three measures, no unit got through the six months without problems: Risk measures alone bring no gains, and gain measures alone cannot manage the risks.'),
+        L('Yöneticinin görevi aracı seçmekle bitmez; asıl görev, aracın güvenle kullanılabileceği koşulları oluşturmaktır. Kural, beceri, kontrol ve ölçme birlikte ele alınmalıdır.', 'The manager\'s job does not end with choosing a tool; it is to set the conditions for its safe use. Rules, skills, checks and measurement belong together.')
       ],
       widget: { kind: 'govmatrix' }
     },

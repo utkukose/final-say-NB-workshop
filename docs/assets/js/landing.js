@@ -6,11 +6,11 @@
   I.init();
   const app = document.getElementById('app');
   const DESC = L(
-    'Üretken yapay zekânın yönetsel süreçlerdeki katkısı, sınırları ve sorumluluk boyutu için hazırlanmış canlı bir eğitim uygulamasıdır. Katılımcılar telefonlarıyla masaya oturur ve yönetim işlerini katkı ile risk açısından bir haritaya yerleştirir. Kalem adlı deterministik üretken YZ simülatörünün önerilerinin kararlarını nasıl etkilediğini kendi verileriyle görür, bir krizde sorumluluğu paylaştırır ve seçtikleri yönetişim önlemlerinin altı aylık sonuçlarını projeksiyonda izler.',
+    'Son Karar, üretken yapay zekânın yönetsel süreçlerdeki katkısını, sınırlarını ve sorumluluk boyutunu ele alan canlı bir eğitim uygulamasıdır. Katılımcılar telefonlarıyla masaya oturur ve yönetim işlerini katkı ile risk açısından bir haritaya yerleştirir. Ardından Kalem adlı deterministik üretken YZ simülatörünün önerilerinin kararlarını nasıl etkilediğini kendi verileri üzerinden görürler. Bir krizde sorumluluğu paylaştırır, seçtikleri yönetişim önlemlerinin altı aylık sonuçlarını da projeksiyonda izlerler.',
     'A live training application on the contribution, limits and accountability of generative AI in administrative processes. Participants take a seat at the table with their phones and place management tasks on a map of contribution and risk. They see in their own data how the suggestions of Kalem, a deterministic generative AI simulator, shape their decisions, share out responsibility in a crisis and watch the six-month consequences of the governance measures they choose on the projector.'
   );
   const ACTIONS = [
-    ['present.html', C.UI.present, L('Projeksiyon ekranı; canlı bir oda açar', 'Projector screen; opens a live room')],
+    ['present.html', C.UI.present, L('Projeksiyon ekranında açılır ve canlı bir oda oluşturur', 'Projector screen; opens a live room')],
     ['join.html', C.UI.joinRoom, L('Telefonla katılım', 'Join from a phone')],
     ['solo.html', C.UI.solo, L('Kalem atölyesi, görev haritası ve maskeleme', 'Kalem lab, task map and masking')]
   ];

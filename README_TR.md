@@ -79,15 +79,15 @@ Atölye, akademik yöneticiler (dekan, enstitü ve yüksekokul müdürleri, böl
 
 ## Öğrenme çıktıları
 
-Atölyenin sonunda katılımcıların, üretken YZ modelinin metni nasıl ürettiğini ve akıcı bir metnin neden yine de yanlış olabileceğini açıklaması beklenmektedir. Katılımcılar, yönetsel işleri üretken YZ'nin katkısına ve taşıdığı riske göre konumlandırabilmeli ve bu konumu gerekçelendirebilmelidir. Katılımcılar ayrıca kendi kararlarında otomasyon yanlılığını ve YZ desteğinin pürüzlü sınırını tanıyabilmelidir. Son olarak katılımcılar, sorumluluğun neden insanlarda ve kurumda kaldığını açıklayabilmeli, kazanç ile riski dengeleyen yönetişim önlemlerini seçebilmelidir.
+Atölyenin sonunda katılımcıların, üretken YZ modelinin metni nasıl ürettiğini ve akıcı bir metnin neden yine de yanlış olabileceğini açıklaması beklenmektedir. Katılımcılar, yönetsel işleri üretken YZ'nin katkısına ve taşıdığı riske göre konumlandırabilmeli ve bu konumu gerekçelendirebilmelidir. Katılımcılar ayrıca kendi kararlarında otomasyon yanlılığını ve YZ desteğinin girintili çıkıntılı sınırını tanıyabilmelidir. Son olarak katılımcılar, sorumluluğun neden insanlarda ve kurumda kaldığını açıklayabilmeli, kazanç ile riski dengeleyen yönetişim önlemlerini seçebilmelidir.
 
 ## Oturumun akışı
 
 | Bölüm | Etkinlik | Projeksiyondaki canlı veri | Dakika |
 |---|---|---|---|
 | Açılış | Kapak, QR kodla katılım, yönetim haritası (ilk yerleştirme) | İki takım sırasındaki karakterler, salonun ortalamaları ve dağılımıyla harita | 12 |
-| Kullanım | Üretken YZ nasıl yazar, tek istem ve beş seed değeri, yönetimin işlevlerinde üretken YZ, hız ve kalite kanıtları, Kalem iş başında, avantajlar ve bedeller | Token olasılıkları, bir yazının beş sürümü, Kalem'in taslağı ve hataları | 28 |
-| Sınırlar | Kalem'in önerisi (altı soru), pürüzlü sınır ve otomasyon yanlılığı, dezavantajlar ve riskler, kişisel verilerin korunması, ara | Her soruya verilen yanıtlar, öneriyle ve önerisiz doğru yanıt oranları, aradaki skor tablosu | 32 |
+| Kullanım | Üretken YZ nasıl yazar, tek istem ve beş seed değeri, yönetim işlevlerinde üretken YZ, hız ve kalite kanıtları, Kalem iş başında, avantajlar ve bedeller | Token olasılıkları, bir yazının beş sürümü, Kalem'in taslağı ve hataları | 28 |
+| Sınırlar | Kalem'in önerisi (altı soru), girintili çıkıntılı sınır ve otomasyon yanlılığı, dezavantajlar ve riskler, kişisel verilerin korunması, ara | Her soruya verilen yanıtlar, öneriyle ve önerisiz doğru yanıt oranları, aradaki puan tablosu | 32 |
 | Sorumluluk | Olay kartı ve sorumluluğun paylaşımı, hukuki çerçeve, altı ay sonra, bir paket olarak yönetişim | Taraflara göre ortalama sorumluluk, her takımın önlemleri, iki takımın aydan aya sonuçları | 30 |
 | Kapanış | Yönetim haritası (ikinci yerleştirme), yöneticinin kontrol listesi, sonuçlar, teşekkür | İlk haritadan ikinciye oklar, final kürsüsü, rollerin karşılaştırması, profiller | 18 |
 
@@ -107,7 +107,7 @@ Her katılımcı, Kalem'in önerisini altı sorunun üçünde görür: Kalem'in 
 
 ## Kalem: deterministik üretken YZ simülatörü
 
-Kalem her belgeyi bir plandan yazar. Simülatör, her cümle için birbiriyle yarışan seçenekler arasında seçim yapar: Örneğin ekteki yönergeden alınmış bir dayanak ile olası görünen ama uydurma bir madde birbiriyle yarışır. Her seçeneğin ağırlığı isteme bağlıdır. Tarih, sayı ve madde numarası gibi kritik token'lar için Kalem, sıcaklığın biçimlendirdiği bir olasılık dağılımından örnekleme yapar. Bütün rastgele seçimler, seed değeriyle başlatılan bir sözde rastgele sayı üretecinden gelir. Dil seçimi yalnızca metnin son ifadesini etkiler. Bu nedenle bir belgenin Türkçe ve İngilizce sürümleri aynı cümlelerde aynı hataları içerir.
+Kalem her belgeyi bir plandan yazar. Simülatör, her cümle için birbiriyle yarışan seçenekler arasında seçim yapar: Örneğin ekteki yönergeden alınmış bir dayanak ile olası görünen ama uydurma bir madde birbiriyle yarışır. Her seçeneğin ağırlığı isteme bağlıdır. Tarih, sayı ve madde numarası gibi kritik token'lar için Kalem, sıcaklık değerine göre biçimlenen bir olasılık dağılımından örnekleme yapar. Bütün rastgele seçimler, seed değeriyle başlatılan bir sözde rastgele sayı üretecinden gelir. Dil seçimi yalnızca cümlelerin dilini belirler, planı değiştirmez. Bu nedenle bir belgenin Türkçe ve İngilizce sürümleri aynı cümlelerde aynı hataları içerir.
 
 | Hata türü | Olasılığı artıran durum | Olasılığı azaltan durum |
 |---|---|---|
@@ -115,7 +115,7 @@ Kalem her belgeyi bir plandan yazar. Simülatör, her cümle için birbiriyle ya
 | Sayı ya da tarih hatası | Yüksek sıcaklık | Düşük sıcaklık |
 | Eskimiş bilgi | Kaynak metnin verilmemesi | Kaynak metnin isteme eklenmesi |
 | Kişisel ya da sağlık verisi ifşası | Personel tablosunun tamamının verilmesi | Maskeleme ve yalnızca gerekli bilginin istenmesi |
-| Vekil değişkenler üzerinden önyargı | Adalet talimatının olmaması | Değerlendirmenin ilan ölçütleriyle sınırlanması |
+| Vekil değişkenler üzerinden önyargı | Ayrımcılığa karşı bir talimatın bulunmaması | Değerlendirmenin ilan ölçütleriyle sınırlanması |
 | Dalkavukluk | Yöneticinin görüşünün isteme eklenmesi | İstemde görüş bulunmaması |
 | İstem enjeksiyonu | E-postanın önlem alınmadan özetlenmesi | E-postanın veri olarak işaretlenmesi ve içindeki talimatların yasaklanması (risk yine sürer) |
 | Dayanaksız kesinlik | İkna edici üslup, yüksek sıcaklık | Resmî üslup, emin olunmayan bilginin belirtilmesinin istenmesi |
@@ -128,7 +128,7 @@ Beş senaryo birlikte, her dilde 1,36 milyonu aşkın farklı metne olanak verme
 - `server/` klasörü küçük bir FastAPI uygulamasını içerir. Bu uygulama, projeksiyonu ve telefonları WebSocket ile birbirine bağlar ve aynı web uygulamasını sunar.
 - Sorular, görseller ve altı aylık simülasyonun kuralları tek bir içerik dosyasında tutulur. Projeksiyon kuralları açıklama adımında sunucuya gönderir. Sunucu ve tarayıcı aynı değerlendirme işlevini çalıştırır ve bu eşitlik, üç önlemin 56 olası seçiminin tamamında sınanmıştır.
 - Akademik ve idari yöneticilerin karşılaştırması, iki grupta da en az beş katılımcı olduğunda gösterilir. Böylece hiç kimse tek başına öne çıkarılmaz.
-- Salonun haritası yanıt süresi kapandıktan sonra açılır. Böylece erken yerleştirmeler diğer katılımcıları yönlendirmez.
+- Salonun haritası, yanıt süresi sona erdikten sonra açılır. Böylece erken yerleştirmeler diğer katılımcıları yönlendirmez.
 - Ad, e-posta ya da parola istenmez. Katılımcılara *Dikkatli Mühür 27* gibi rastgele takma adlar verilir. Canlı sunucu yanıtları yalnızca bellekte tutar ve bir odayı oluşturulmasından on saat sonra siler.
 - Sunucu, geri sayım bittiğinde kısa bir tolerans süresinin ardından yanıt adımını kapatır.
 - Ses efektleri tarayıcıda sentezlenir. Herhangi bir ses dosyası yüklenmez.

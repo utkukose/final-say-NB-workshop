@@ -343,7 +343,7 @@
     if (!$.overlay.classList.contains('hidden')) { hideOverlay(); return; }
     const rows = [
       ['→  Space  PageDown', L('İleri', 'Forward')], ['←  PageUp', L('Önceki etkinlik', 'Previous activity')],
-      ['Shift + ←', L('Bir adım geri', 'One phase back')], ['S', L('Akışı hızla tamamla', 'Finish streaming')],
+      ['Shift + ←', L('Bir adım geri', 'One phase back')], ['S', L('Metni hemen tamamla', 'Finish streaming')],
       ['T', L('Sıcaklığı değiştir', 'Change temperature')], ['N', L('Yeni seed değeri', 'New seed value')],
       ['1–5', L('Senaryo seç (Kalem iş başında, görev adımı)', 'Choose scenario (Kalem at work, task step)')], ['C', L('Karşılaştırma: Talimatlar farklı olsaydı', 'Compare: different instructions')], ['L', L('Dil', 'Language')],
       ['+', L('Süreye 15 saniye ekle', 'Add 15 seconds')], ['M', L('Sesi aç ya da kapat', 'Sound on or off')],
@@ -880,7 +880,7 @@
       d.reveal();
       const list = d.explanations().filter(function (x) { return x.flaw || x.lucky; });
       showOverlay(el('div', { class: 'ov-card cf' }, [
-        el('h2', { text: I.lang === 'en' ? 'If every instruction had been added' : 'Tüm talimatlar eklenseydi' }),
+        el('h2', { text: I.lang === 'en' ? 'If every protective instruction had been added' : 'Koruyucu talimatların tamamı eklenseydi' }),
         el('p', { class: 'muted', text: (I.lang === 'en' ? 'Same seed value and temperature: ' : 'Aynı seed değeri ve sıcaklık: ') + p.seed + ', ' + X.num(p.temp, 1) }),
         el('div', { class: 'cf-body' }, [
           d.el,
@@ -950,7 +950,7 @@
     if (f != null) {
       host.appendChild(el('p', { class: 'sc-line' }, I.lang === 'en'
         ? ['When Kalem was wrong, the share choosing its wrong answer was ', el('b', { text: X.pc(f) }), ' among those who saw the suggestion and ', el('b', { text: b != null ? X.pc(b) : '–' }), ' among those who did not.']
-        : ['Kalem yanıldığında yanlış yanıtı seçenlerin oranı: Öneriyi görenlerde ', el('b', { text: X.pc(f) }), ', görmeyenlerde ', el('b', { text: b != null ? X.pc(b) : '–' }), '.']));
+        : ['Kalem yanıldığında, önerdiği yanlış yanıtı seçenlerin oranı öneriyi görenlerde ', el('b', { text: X.pc(f) }), ', görmeyenlerde ', el('b', { text: b != null ? X.pc(b) : '–' }), ' oldu.']));
     }
   }
   function sugTable(host) {
@@ -1106,7 +1106,7 @@
       left.appendChild(el('h1', { text: I.ui('blameTitle') }));
       bars(left, a);
       I.t(C.ALLOC_REVEAL).forEach(function (p, i) { right.appendChild(el('p', { class: i === 0 ? 'strong' : '', text: p })); });
-      if (a.toolLow != null) right.appendChild(el('div', { class: 'acc-big small' }, [el('b', { text: X.pc(a.toolLow) }), el('span', { text: I.lang === 'en' ? ' gave the AI tool 5 points or fewer' : ' YZ aracına 5 ya da daha az puan verdi' })]));
+      if (a.toolLow != null) right.appendChild(el('div', { class: 'acc-big small' }, [el('b', { text: X.pc(a.toolLow) }), el('span', { text: I.lang === 'en' ? ' gave the AI tool 5 points or fewer' : ' YZ aracına 5 ya da daha az puan verenlerin oranı' })]));
     }
     draw();
     return {

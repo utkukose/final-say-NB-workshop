@@ -104,7 +104,7 @@
     const en = I.lang === 'en';
     if (id.indexOf(':q') > 0) return d.ok ? (I.ui('correct') + '   ' + X.num(d.el, 1) + ' ' + I.ui('secs')) : I.ui('wrong');
     if (d.placed != null) return I.ui('mapDone');
-    if (d.tool != null) return d.tool <= 5 ? (en ? 'You kept the responsibility with people.' : 'Sorumluluğu insanlarda tuttunuz.') : (en ? 'You gave the AI tool ' + d.tool + ' points.' : 'YZ aracına ' + d.tool + ' puan verdiniz.');
+    if (d.tool != null) return d.tool <= 5 ? (en ? 'You kept the responsibility with people.' : 'Sorumluluğu insanlarda bıraktınız.') : (en ? 'You gave the AI tool ' + d.tool + ' points.' : 'YZ aracına ' + d.tool + ' puan verdiniz.');
     if (d.overall != null) return I.ui('govYours') + ': ' + d.overall + ' / 100';
     return '';
   }
@@ -119,7 +119,7 @@
         el('span', { text: I.ui('rank') + ' ' + m.rank + ' / ' + m.n }),
         moved ? el('b', { class: moved > 0 ? 'up' : 'down', text: (moved > 0 ? '▲' : '▼') + Math.abs(moved) }) : null
       ]) : null,
-      m.streak >= 2 ? el('div', { class: 'mo-streak', text: m.streak + ' ' + I.ui('streakLine') }) : null
+      m.streak >= 2 ? el('div', { class: 'mo-streak', text: I.ui('streakLine').replace('{n}', m.streak) }) : null
     ];
     queue({ cls: pts > 0 ? 'good' : (pts < 0 ? 'bad' : 'zero'), body: body, buzz: pts > 0 ? [30, 50, 30] : 60 });
     (m.newBadges || []).forEach(function (b) {
@@ -563,7 +563,7 @@
       el('h3', { text: I.ui('compassExp') }),
       el('p', { text: exp.n ? (en
         ? exp.acc + ' of ' + exp.n + ' answers correct. Wrong suggestions followed: ' + (exp.fw || 0) + ' of ' + (exp.sw || 0) + '.'
-        : exp.n + ' sorudan ' + exp.acc + ' doğru yanıt. Uyulan yanlış öneri: ' + (exp.fw || 0) + ' / ' + (exp.sw || 0) + '.') : '–' }),
+        : 'Doğru yanıt: ' + exp.acc + ' / ' + exp.n + '. Uyulan yanlış öneri: ' + (exp.fw || 0) + ' / ' + (exp.sw || 0) + '.') : '–' }),
       f.gov ? el('h3', { text: I.ui('compassGov') }) : null,
       f.gov ? el('p', { text: f.gov.picks.map(measureLabel).join(', ') + '   (' + I.ui('govOverall') + ': ' + f.gov.overall + ' / 100)' }) : null,
       el('h3', { text: I.t(C.LECTURES.l_check.title) }),
