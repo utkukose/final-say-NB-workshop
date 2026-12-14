@@ -35,7 +35,7 @@ IEEE Senior Member, ACM Professional Member
 
 Final Say is a two-hour, in-person workshop for academic and administrative managers. It asks three questions about generative artificial intelligence (AI) in administrative work. What can it contribute to management? Where are its limits and disadvantages? Who is responsible for the result, and how should a unit govern its use?
 
-The lecture and the activities run in this application. Participants join with their phones by scanning a QR code, choose their role (academic or administrative manager) and receive a character generated from their pseudonym. The characters take seats in two mixed teams, Burgundy and Charcoal, and each role is split evenly between the teams as people join. Apart from joining, phones are used five times in two hours. Every activity is short and visual, so the time goes to the discussion rather than to reading.
+The lecture and the activities run in this application. Participants join with their phones by scanning a QR code, choose their role (academic or administrative manager) and receive a character generated from their pseudonym. The characters take seats in two mixed teams, Burgundy and Black, and each role is split evenly between the teams as people join. Apart from joining, phones are used five times in two hours. Every activity is short and visual, so the time goes to the discussion rather than to reading.
 
 **Management map.** At the start, each participant places eight management tasks on a map of contribution and risk. The projector shows the room's averages and spread. At the end, the same map is filled in again and arrows show how each task moved.
 

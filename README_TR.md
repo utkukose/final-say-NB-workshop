@@ -35,7 +35,7 @@ IEEE Senior Member, ACM Professional Member
 
 Son Karar, akademik ve idari yöneticiler için hazırlanmış iki saatlik, yüz yüze bir atölyedir. Atölye, üretken yapay zekânın (YZ) yönetsel işlerdeki yeri hakkında üç soruyu ele almaktadır: Üretken YZ yönetime ne katkı sağlar? Sınırları ve dezavantajları nelerdir? Sonucun sorumluluğu kimdedir ve bir birim bu kullanımı nasıl yönetmelidir?
 
-Konu anlatımı ve etkinlikler bu uygulama üzerinden yürütülür. Katılımcılar telefonlarıyla QR kodu okutarak oturuma katılır, rollerini (akademik ya da idari yönetici) seçer ve takma adlarından üretilen bir karakter alır. Karakterler, Bordo ve Antrasit adlı iki karma takıma yerleşir. Her rol, katılım sırasında iki takıma dengeli olarak dağıtılır. Katılım dışında telefonlar iki saat içinde yalnızca beş kez kullanılır. Her etkinlik kısa ve görseldir; böylece zaman okumaya değil, tartışmaya ayrılır.
+Konu anlatımı ve etkinlikler bu uygulama üzerinden yürütülür. Katılımcılar telefonlarıyla QR kodu okutarak oturuma katılır, rollerini (akademik ya da idari yönetici) seçer ve takma adlarından üretilen bir karakter alır. Karakterler, Bordo ve Siyah adlı iki karma takıma yerleşir. Her rol, katılım sırasında iki takıma dengeli olarak dağıtılır. Katılım dışında telefonlar iki saat içinde yalnızca beş kez kullanılır. Her etkinlik kısa ve görseldir; böylece zaman okumaya değil, tartışmaya ayrılır.
 
 **Yönetim haritası.** Oturumun başında her katılımcı sekiz yönetim işini katkı ve risk eksenli bir haritaya yerleştirir. Projeksiyon, salonun ortalamalarını ve dağılımını gösterir. Oturumun sonunda aynı harita yeniden doldurulur ve her işin nereye kaydığı oklarla görünür.
 

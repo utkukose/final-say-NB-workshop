@@ -33,7 +33,7 @@
     'M9 3h6l-1.2 5.5L17 12H7l3.2-3.5z M12 12v9'
   ];
   const TINTS = ['#2f6f8f', '#6d4fa3', '#9b4a44', '#3f7f4e', '#8a6b1f', '#26737a', '#7d4672', '#4a5f96'];
-  const TEAM_RING = { m: '#9e2335', s: '#2f353b' };
+  const TEAM_RING = { m: '#9e2335', s: '#1f2226' };
 
   /* Characters (Personas by Draftbit through DiceBear). Every pseudonym gets its own look:
      a wide range of skin tones, hair styles and colours, glasses and beards, plus a share of

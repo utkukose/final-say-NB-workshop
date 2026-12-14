@@ -647,7 +647,7 @@ body.landing, body.solo { font-size: 18px; }
 /* =================================================================== */
 /* game layer: pawns, timer, podium, tug of war, moments               */
 /* =================================================================== */
-:root { --team-m: #9e2335; --team-s: #2f353b; --win: #1f8a4c; --lose: #c02b3a; }
+:root { --team-m: #9e2335; --team-s: #1f2226; --win: #1f8a4c; --lose: #c02b3a; }
 svg.pawn { display: block; flex: none; }
 
 /* countdown ring on the projector */
