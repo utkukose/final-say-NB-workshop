@@ -4,7 +4,7 @@
 
 **Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk atölyesi**
 
-**Hizmet İçi Eğitim Programı (Eğitim No. 2026-38), Personel Daire Başkanlığı, Süleyman Demirel Üniversitesi, Isparta, Türkiye**
+**Hizmet içi eğitim (Eğitim No. 2026-38), Liderlik ve Girişimcilik Uygulama ve Araştırma Merkezi, Süleyman Demirel Üniversitesi, Isparta, Türkiye**
 
 *Projeksiyon ve telefonlarla yürütülen canlı bir oturum: Yöneticilerden oluşan salon, üretken YZ'nin nerede katkı sağladığını ve nerede zarar verebileceğini haritalar, deterministik bir üretken YZ simülatörünün önerilerine duyduğu güveni kendi verisiyle sınar, bir krizde sorumluluğu paylaştırır ve altı aylık yönetişim sürecini izler*
 
@@ -37,7 +37,7 @@ IEEE Senior Member, ACM Professional Member
 
 Son Karar, akademik ve idari yöneticiler için hazırlanmış iki saatlik, yüz yüze bir atölyedir. Atölye, üretken yapay zekânın (YZ) yönetsel işlerdeki yeri hakkında üç soruyu ele almaktadır: Üretken YZ yönetime ne katkı sağlar? Sınırları ve dezavantajları nelerdir? Sonucun sorumluluğu kimdedir ve bir birim bu kullanımı nasıl yönetmelidir?
 
-Atölye, Süleyman Demirel Üniversitesi Personel Daire Başkanlığı Hizmet İçi Eğitim Programı kapsamında düzenlenen "Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk Eğitimi" (Eğitim No. 2026-38) için hazırlanmıştır. Eğitim, yönetici pozisyonundaki akademik ve idari personele yöneliktir. Eğitimi, üniversitenin Yapay Zeka Uygulama ve Araştırma Merkezi (YAZEM / AIARC) Kurucu Müdürü Prof. Dr. Utku Kose vermektedir. Eğitimin tarihi 15 Aralık 2026'dır.
+Atölye, Süleyman Demirel Üniversitesi Liderlik ve Girişimcilik Uygulama ve Araştırma Merkezinin düzenlediği ve ev sahipliği yaptığı "Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk Eğitimi" (Eğitim No. 2026-38) için hazırlanmıştır. Eğitim, yönetici pozisyonundaki akademik ve idari personele yöneliktir. Eğitimi, üniversitenin Yapay Zeka Uygulama ve Araştırma Merkezi (YAZEM / AIARC) Kurucu Müdürü Prof. Dr. Utku Kose vermektedir. Eğitimin tarihi 15 Aralık 2026'dır.
 
 Konu anlatımı ve etkinlikler bu uygulama üzerinden yürütülür. Katılımcılar telefonlarıyla QR kodu okutarak oturuma katılır, rollerini (akademik ya da idari yönetici) seçer ve takma adlarından üretilen bir karakter alır. Karakterler, Bordo ve Siyah adlı iki karma takıma yerleşir. Her rol, katılım sırasında iki takıma dengeli olarak dağıtılır. Katılım dışında telefonlar iki saat içinde yalnızca beş kez kullanılır. Her etkinlik kısa ve görseldir; böylece zaman okumaya değil, tartışmaya ayrılır.
 
@@ -195,4 +195,4 @@ IEEE Senior Member, ACM Professional Member
 
 ## Teşekkür
 
-Bu atölye ve uygulaması, Süleyman Demirel Üniversitesi Personel Daire Başkanlığı Hizmet İçi Eğitim Programı kapsamında 15 Aralık 2026 tarihinde düzenlenen 2026-38 numaralı eğitim için hazırlanmıştır. Eğitimi, yazar üniversitenin Yapay Zeka Uygulama ve Araştırma Merkezi (YAZEM / AIARC) ile birlikte vermektedir. Yazar, eğitimi düzenleyen Personel Daire Başkanlığına ve yanıtları ile kararlarıyla atölyeye canlı verisini kazandıran katılımcılara teşekkür eder.
+Bu atölye ve uygulaması, Süleyman Demirel Üniversitesi Liderlik ve Girişimcilik Uygulama ve Araştırma Merkezinin 15 Aralık 2026 tarihinde düzenlediği ve ev sahipliği yaptığı 2026-38 numaralı hizmet içi eğitim için hazırlanmıştır. Eğitimi, üniversitenin Yapay Zeka Uygulama ve Araştırma Merkezi (YAZEM / AIARC) Kurucu Müdürü olan yazar vermektedir. Yazar, eğitimi düzenleyen Liderlik ve Girişimcilik Uygulama ve Araştırma Merkezine ve yanıtları ile kararlarıyla atölyeye canlı verisini kazandıran katılımcılara teşekkür eder.

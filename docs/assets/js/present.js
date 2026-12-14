@@ -492,13 +492,15 @@
 
   function coverHost() {
     return el('div', { class: 'cover-host' }, [
-      el('b', { text: I.t(C.APP.org) }), el('span', { class: 'ch-prog', text: I.t(C.APP.programme) }), el('span', { text: I.t(C.APP.date) })
+      el('span', { class: 'cw-role', text: I.ui('organizedBy') }),
+      el('b', { text: I.t(C.APP.org) }), el('span', { class: 'ch-prog', text: I.t(C.APP.organizer) }), el('span', { text: I.t(C.APP.date) })
     ]);
   }
   function coverWho(withWeb) {
     const contact = [el('span', { text: C.APP.email }), el('span', { text: 'ORCID ' + C.APP.orcid })];
     if (withWeb) contact.push(el('span', { text: C.APP.web }));
     return el('div', { class: 'cover-who' }, [
+      el('span', { class: 'cw-role', text: I.ui('trainer') }),
       el('b', { text: C.APP.presenter }), el('span', { class: 'cw-pos', text: I.t(C.APP.position) }),
       el('span', { class: 'cw-contact' }, contact)
     ]);

@@ -133,8 +133,8 @@
   /* ---------- entry ---------- */
   function hostNote() {
     return el('p', { class: 'phost' }, [
-      el('span', { text: I.t(C.APP.host) + ', ' + I.t(C.APP.date) }),
-      el('span', { text: C.APP.presenter + ', ' + I.t(C.APP.center) })
+      el('span', { text: I.ui('organizedBy') + ': ' + I.t(C.APP.host) + ', ' + I.t(C.APP.date) }),
+      el('span', { text: I.ui('trainer') + ': ' + C.APP.presenter + ', ' + I.t(C.APP.center) })
     ]);
   }
 
@@ -581,7 +581,7 @@
       el('ol', { class: 'rules' }, C.RULES.map(function (r) { const s = I.t(r); const k = s.indexOf(':'); return el('li', null, [el('b', { text: s.slice(0, k) }), el('span', { text: s.slice(k + 1) })]); })),
       (f.badges || []).length ? el('div', { class: 'badges' }, f.badges.filter(function (b) { return C.BADGES[b]; }).map(function (b) { return el('span', { class: 'badge', text: I.t(C.BADGES[b]) }); })) : null,
       el('p', { class: 'cp-foot', text: I.t(C.APP.name) + ', ' + I.t(C.APP.host) + ', ' + I.t(C.APP.date) }),
-      el('p', { class: 'cp-foot', text: C.APP.presenter + ', ' + I.t(C.APP.center) + '   ' + C.APP.repo.replace('https://', '') }),
+      el('p', { class: 'cp-foot', text: I.ui('trainer') + ': ' + C.APP.presenter + ', ' + I.t(C.APP.center) + '   ' + C.APP.repo.replace('https://', '') }),
       el('div', { class: 'cp-actions' }, [
         el('button', { type: 'button', class: 'btn primary', onclick: function () { window.print(); }, text: I.ui('print') }),
         el('button', { type: 'button', class: 'btn ghost', onclick: function () { P.showCompass = false; render(); }, text: '←' })

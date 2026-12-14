@@ -27,7 +27,7 @@
       ]),
       el('section', { class: 'land-hero' }, [
         el('div', null, [
-          el('p', { class: 'land-host', text: I.t(C.APP.host) + ', ' + I.t(C.APP.date) }),
+          el('p', { class: 'land-host', text: I.ui('organizedBy') + ': ' + I.t(C.APP.host) + ', ' + I.t(C.APP.date) }),
           el('h1', { text: I.t(C.APP.name) }),
           el('p', { class: 'lead', text: I.t(C.APP.title) + ': ' + I.t(C.APP.subtitle) }),
           el('p', { class: 'cover-tag', text: I.t(C.APP.tagline) }),
@@ -46,7 +46,7 @@
         sampleDoc
       ]),
       el('footer', { class: 'land-foot' }, [
-        el('span', { text: C.APP.presenter + ', ' + I.t(C.APP.position) }),
+        el('span', { text: I.ui('trainer') + ': ' + C.APP.presenter + ', ' + I.t(C.APP.position) }),
         el('a', { href: 'https://orcid.org/' + C.APP.orcid, target: '_blank', rel: 'noopener', text: 'ORCID ' + C.APP.orcid }),
         el('a', { href: 'https://' + C.APP.web, target: '_blank', rel: 'noopener', text: C.APP.web }),
         el('a', { href: C.APP.repo, target: '_blank', rel: 'noopener', text: 'GitHub' }),

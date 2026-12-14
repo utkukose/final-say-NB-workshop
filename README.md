@@ -4,7 +4,7 @@
 
 **Workshop on generative artificial intelligence in administrative processes: use, limits and responsibility**
 
-**In-service Training Program (Training No. 2026-38), Personnel Department, Süleyman Demirel University, Isparta, Türkiye**
+**In-service training (Training No. 2026-38), Leadership and Entrepreneurship Application and Research Center, Süleyman Demirel University, Isparta, Türkiye**
 
 *A live session for the projector and the phones: a room of managers maps where generative AI helps and where it harms, tests its own trust in the suggestions of a deterministic generative AI simulator, shares out responsibility in a crisis and watches six months of governance unfold*
 
@@ -37,7 +37,7 @@ IEEE Senior Member, ACM Professional Member
 
 Final Say is a two-hour, in-person workshop for academic and administrative managers. It asks three questions about generative artificial intelligence (AI) in administrative work. What can it contribute to management? Where are its limits and disadvantages? Who is responsible for the result, and how should a unit govern its use?
 
-The workshop was prepared for Training No. 2026-38 of the in-service training program of Süleyman Demirel University, Isparta, Türkiye. Its Turkish title is "Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk Eğitimi" (Training on Artificial Intelligence in Administrative Processes: Use, Limits and Responsibility). The program is run by the university's Personnel Department (Personel Daire Başkanlığı), and this training is intended for academic and administrative staff in managerial positions. The trainer is Prof. Dr. Utku Kose, Founding Director of the university's Artificial Intelligence Application and Research Center (AIARC / YAZEM). The training date is 15 December 2026.
+The workshop was prepared for Training No. 2026-38 of the in-service training program of Süleyman Demirel University, Isparta, Türkiye. Its Turkish title is "Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk Eğitimi" (Training on Artificial Intelligence in Administrative Processes: Use, Limits and Responsibility). The training is organized and hosted by the university's Leadership and Entrepreneurship Application and Research Center (Liderlik ve Girişimcilik Uygulama ve Araştırma Merkezi) and is intended for academic and administrative staff in managerial positions. The trainer is Prof. Dr. Utku Kose, Founding Director of the university's Artificial Intelligence Application and Research Center (AIARC / YAZEM). The training date is 15 December 2026.
 
 The lecture and the activities run in this application. Participants join with their phones by scanning a QR code, choose their role (academic or administrative manager) and receive a character generated from their pseudonym. The characters take seats in two mixed teams, Burgundy and Black, and each role is split evenly between the teams as people join. Apart from joining, phones are used five times in two hours. Every activity is short and visual, so the time goes to the discussion rather than to reading.
 
@@ -195,4 +195,4 @@ IEEE Senior Member, ACM Professional Member
 
 ## Acknowledgments
 
-This workshop and its application were prepared for Training No. 2026-38 of Süleyman Demirel University, held on 15 December 2026. The training is part of the in-service training program of the university's Personnel Department (Personel Daire Başkanlığı). The author delivers the training together with the university's Artificial Intelligence Application and Research Center (AIARC / YAZEM). The author thanks the Personnel Department for organizing the training and the participants, whose answers and decisions give the workshop its live data.
+This workshop and its application were prepared for Training No. 2026-38 of Süleyman Demirel University, held on 15 December 2026. The training is organized and hosted by the university's Leadership and Entrepreneurship Application and Research Center (Liderlik ve Girişimcilik Uygulama ve Araştırma Merkezi). The trainer is the author, Founding Director of the university's Artificial Intelligence Application and Research Center (AIARC / YAZEM). The author thanks the Leadership and Entrepreneurship Application and Research Center for organizing the training and the participants, whose answers and decisions give the workshop its live data.

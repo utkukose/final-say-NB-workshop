@@ -157,6 +157,7 @@ body.presenter #app { height: 100vh; display: grid; grid-template-rows: auto 1fr
 .cover-who { display: flex; flex-direction: column; gap: 0.15em; margin-top: 2em; color: var(--chalk-2); }
 .cover-who b { color: var(--chalk); font-size: 1.15em; }
 .cover-who .cw-pos { color: var(--chalk); }
+.cover-host .cw-role, .cover-who .cw-role { font-size: 0.78em; font-weight: 700; color: var(--chalk-2); }
 .cover-who .cw-contact { display: flex; flex-wrap: wrap; gap: 0 1.4em; }
 
 /* join stage */
