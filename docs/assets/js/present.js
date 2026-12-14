@@ -640,7 +640,7 @@
     const S2 = G.svg;
     const g = S2('svg', { viewBox: '0 0 1000 1000', class: 'mapsvg', role: 'img' });
     g.appendChild(S2('defs', {}, [S2('marker', { id: 'mapArrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' },
-      [S2('path', { d: 'M1 1L9 5L1 9z', fill: '#e8e8e8' })])]));
+      [S2('path', { d: 'M1 1L9 5L1 9z', fill: '#3e444b' })])]));
     [['tl', 0, 0], ['tr', 500, 0], ['bl', 0, 500], ['br', 500, 500]].forEach(function (q) {
       g.appendChild(S2('rect', { x: q[1], y: q[2], width: 500, height: 500, class: 'mq ' + q[0] }));
     });

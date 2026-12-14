@@ -33,7 +33,7 @@
     'M9 3h6l-1.2 5.5L17 12H7l3.2-3.5z M12 12v9'
   ];
   const TINTS = ['#2f6f8f', '#6d4fa3', '#9b4a44', '#3f7f4e', '#8a6b1f', '#26737a', '#7d4672', '#4a5f96'];
-  const TEAM_RING = { m: '#d23a48', s: '#f2f2f2' };
+  const TEAM_RING = { m: '#9e2335', s: '#2f353b' };
 
   /* Characters (Personas by Draftbit through DiceBear). Every pseudonym gets its own look:
      a wide range of skin tones, hair styles and colours, glasses and beards, plus a share of
@@ -108,7 +108,7 @@
     const c = C.CAST[id];
     if (!c) return null;
     return el('div', { class: 'cast' + (opts.cls ? ' ' + opts.cls : '') }, [
-      face(c.look, '#bdbdbd', 'cast-face'),
+      face(c.look, '#a7adb3', 'cast-face'),
       el('div', { class: 'cast-body' }, [
         el('div', { class: 'cast-name' }, [el('b', { text: I.t(c.name) }), el('span', { text: I.t(c.role) })]),
         line ? el('p', { class: 'bubble', text: I.t(line) }) : null
@@ -296,7 +296,7 @@
     const dpr = Math.min(2, root.devicePixelRatio || 1);
     const W = cv.width = Math.round(root.innerWidth * dpr), H = cv.height = Math.round(root.innerHeight * dpr);
     const cx = cv.getContext('2d');
-    const cols = ['#c8313f', '#ffffff', '#9a9a9a', '#e8606c', '#3d3d3d', '#d9d9d9'];
+    const cols = ['#b4232f', '#7d1424', '#9aa1a8', '#e8606c', '#2f353b', '#c9ced3'];
     const parts = [];
     for (let i = 0; i < 160; i++) {
       parts.push({ x: W * (0.2 + 0.6 * Math.random()), y: H * 0.35 + Math.random() * H * 0.1, vx: (Math.random() - 0.5) * 18 * dpr,

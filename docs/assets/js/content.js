@@ -74,8 +74,8 @@
 
   /* Two mixed teams, filled at join time so that each role is split evenly between them. */
   const TEAMS = {
-    m: { label: L('Kırmızı Takım', 'Red team'), short: L('Kırmızı', 'Red') },
-    s: { label: L('Beyaz Takım', 'White team'), short: L('Beyaz', 'White') }
+    m: { label: L('Bordo Takım', 'Burgundy team'), short: L('Bordo', 'Burgundy') },
+    s: { label: L('Antrasit Takım', 'Charcoal team'), short: L('Antrasit', 'Charcoal') }
   };
 
   const SECTIONS = {
