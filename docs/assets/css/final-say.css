@@ -1300,3 +1300,21 @@ svg.pawn { display: block; flex: none; }
 
 .end-btn { font-size: 0.8em; padding: 0.5em 1.1em; opacity: 0.75; }
 .end-btn:hover, .end-btn:focus-visible { opacity: 1; }
+
+/* presenter on a phone or a narrow window: one column, a wrapping top bar and readable text */
+.brand-name { white-space: nowrap; }
+@media (max-width: 760px) {
+  body.presenter { font-size: 14px; }
+  body.presenter #app { height: 100vh; height: 100dvh; }
+  .bar { grid-template-columns: auto 1fr; gap: 0.35em 0.9em; padding: 0.5em 0.9em; }
+  .bar .status { grid-column: 1 / -1; flex-wrap: wrap; white-space: normal; gap: 0.3em 0.9em; }
+  .where-title, .st-split, .st-clock { display: none; }
+  .stage-host { padding: 1em 1em 0.8em; overflow-x: auto; }
+  .stage { height: auto; min-height: 100%; }
+  .cover, .endstage { grid-template-columns: 1fr; grid-template-rows: auto; align-content: start; gap: 1.4em; padding: 0; }
+  .cover-side { justify-self: center; }
+  .cover-title { font-size: 2.4em; }
+  .endstage h1 { font-size: 2.8em; }
+  .prog { padding: 0.4em 0.9em 0.5em; }
+  .joinstage { grid-template-columns: 1fr; }
+}
