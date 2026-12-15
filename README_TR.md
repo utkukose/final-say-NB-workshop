@@ -1,12 +1,14 @@
 <div align="center">
 
+<img src="docs/assets/img/aiarc-logo.png" alt="SDÜ AIARC / YAZEM" height="72">
+
 # Son Karar (Final Say)
 
 **Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk atölyesi**
 
 **Hizmet içi eğitim (Eğitim No. 2026-38), Liderlik ve Girişimcilik Uygulama ve Araştırma Merkezi, Süleyman Demirel Üniversitesi, Isparta, Türkiye**
 
-*Projeksiyon ve telefonlarla yürütülen canlı bir oturum: Yöneticilerden oluşan salon, üretken YZ'nin nerede katkı sağladığını ve nerede zarar verebileceğini haritalar, deterministik bir üretken YZ simülatörünün önerilerine duyduğu güveni kendi verisiyle sınar, bir krizde sorumluluğu paylaştırır ve altı aylık yönetişim sürecini izler*
+*Projeksiyon ve telefonlarla yürütülen canlı bir oturum: Akademik ve idari personelden oluşan salon, üretken YZ'nin nerede katkı sağladığını ve nerede zarar verebileceğini haritalar, deterministik bir üretken YZ simülatörünün önerilerine duyduğu güveni kendi verisiyle sınar, bir krizde sorumluluğu paylaştırır ve altı aylık yönetişim sürecini izler*
 
 ![İlk sürüm](https://img.shields.io/badge/ilk%20s%C3%BCr%C3%BCm-Aral%C4%B1k%202026-566A73)
 ![Biçim](https://img.shields.io/badge/bi%C3%A7im-2%20saatlik%20canl%C4%B1%20at%C3%B6lye-1F5F8B)
@@ -16,6 +18,8 @@
 ![Kod](https://img.shields.io/badge/kod-MIT-555555)
 
 **Bu atölye, alandaki güncel gelişmelere göre güncellenmektedir. İlk sürüm: Aralık 2026.**
+
+**Geliştiren: SDÜ AIARC / YAZEM** (Süleyman Demirel Üniversitesi Yapay Zeka Uygulama ve Araştırma Merkezi)
 
 **Prof. Dr. Utku Kose**
 
@@ -35,11 +39,11 @@ IEEE Senior Member, ACM Professional Member
 
 ## Atölye hakkında
 
-Son Karar, akademik ve idari yöneticiler için hazırlanmış iki saatlik, yüz yüze bir atölyedir. Atölye, üretken yapay zekânın (YZ) yönetsel işlerdeki yeri hakkında üç soruyu ele almaktadır: Üretken YZ yönetime ne katkı sağlar? Sınırları ve dezavantajları nelerdir? Sonucun sorumluluğu kimdedir ve bir birim bu kullanımı nasıl yönetmelidir?
+Son Karar, akademik ve idari yöneticiler ile personel için hazırlanmış iki saatlik, yüz yüze bir atölyedir. Atölye, üretken yapay zekânın (YZ) yönetsel işlerdeki yeri hakkında üç soruyu ele almaktadır: Üretken YZ yönetime ne katkı sağlar? Sınırları ve dezavantajları nelerdir? Sonucun sorumluluğu kimdedir ve bir birim bu kullanımı nasıl yönetmelidir?
 
-Atölye, Süleyman Demirel Üniversitesi Liderlik ve Girişimcilik Uygulama ve Araştırma Merkezinin düzenlediği ve ev sahipliği yaptığı "Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk Eğitimi" (Eğitim No. 2026-38) için hazırlanmıştır. Eğitim, yönetici pozisyonundaki akademik ve idari personele yöneliktir. Eğitimi, üniversitenin Yapay Zeka Uygulama ve Araştırma Merkezi (YAZEM / AIARC) Kurucu Müdürü Prof. Dr. Utku Kose vermektedir. Eğitimin tarihi 15 Aralık 2026'dır.
+Atölye, Süleyman Demirel Üniversitesi Liderlik ve Girişimcilik Uygulama ve Araştırma Merkezinin düzenlediği ve ev sahipliği yaptığı "Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk Eğitimi" (Eğitim No. 2026-38) için hazırlanmıştır. Eğitim, ağırlıklı olarak yönetici pozisyonundaki akademik ve idari personele yöneliktir. Yönetici görevi bulunmayan personel de eğitime katılabilir. Eğitimi, üniversitenin Yapay Zeka Uygulama ve Araştırma Merkezi (YAZEM / AIARC) Kurucu Müdürü Prof. Dr. Utku Kose vermektedir. Eğitimin tarihi 15 Aralık 2026'dır.
 
-Konu anlatımı ve etkinlikler bu uygulama üzerinden yürütülür. Katılımcılar telefonlarıyla QR kodu okutarak oturuma katılır, rollerini (akademik ya da idari yönetici) seçer ve takma adlarından üretilen bir karakter alır. Karakterler, Bordo ve Siyah adlı iki karma takıma yerleşir. Her rol, katılım sırasında iki takıma dengeli olarak dağıtılır. Katılım dışında telefonlar iki saat içinde yalnızca beş kez kullanılır. Her etkinlik kısa ve görseldir; böylece zaman okumaya değil, tartışmaya ayrılır.
+Konu anlatımı ve etkinlikler bu uygulama üzerinden yürütülür. Katılımcılar telefonlarıyla QR kodu okutarak oturuma katılır ve görevlerini seçer: Akademik yönetici, akademik personel, idari yönetici ya da idari personel. Ardından bir görünen ad yazar ve bir avatar seçer. Adını boş bırakan katılımcıya otomatik bir takma ad verilir. Karakterler, Bordo ve Siyah adlı iki karma takıma yerleşir. Akademik ve idari katılımcılar katılım sırasında iki takıma dengeli olarak dağıtılır. Yöneticiler ve personel de her grubun içinde iki takıma yayılır. Katılım dışında telefonlar iki saat içinde yalnızca beş kez kullanılır. Her etkinlik kısa ve görseldir; böylece zaman okumaya değil, tartışmaya ayrılır.
 
 **Yönetim haritası.** Oturumun başında her katılımcı sekiz yönetim işini katkı ve risk eksenli bir haritaya yerleştirir. Projeksiyon, salonun ortalamalarını ve dağılımını gösterir. Oturumun sonunda aynı harita yeniden doldurulur ve her işin nereye kaydığı oklarla görünür.
 
@@ -71,16 +75,18 @@ Aşağıdaki ekranlar, 61 sentetik katılımcıyla yapılan bir provadan alınm�
 | ![Salonun deneyi](screenshots/tr/presenter-experiment.jpg) **Salonun deneyi.** Yazman haklıyken ve yanılırken doğru yanıt oranları ile yanlış öneriye uyanların payı. | ![Riskler](screenshots/tr/presenter-risks.jpg) **Dezavantajlar ve riskler.** Halüsinasyondan tek bir firmaya bağımlılığa kadar bir yönetim birimi için sekiz risk. |
 | ![Olay kartı](screenshots/tr/presenter-event-card.jpg) **Olay kartı.** Yazı kontrol edilmeden gönderilmiştir. Adaylar, var olmayan bir maddeye ve yanlış son tarihe itiraz eder. | ![Hata kimin](screenshots/tr/presenter-responsibility.jpg) **Hata kimin?** Salonun ortalama sorumluluk payları ve hukuki durum yan yana. |
 | ![Önlemler](screenshots/tr/presenter-measures.jpg) **Önlem seçimi.** Sekiz yönetişim önlemi ve iki takımın canlı seçimleri. | ![Altı ay sonra](screenshots/tr/presenter-six-months.jpg) **Altı ay sonra.** Her takımın önlemleri aynı altı olayla karşılaşır; göstergeler ve genel sonuç ardından gelir. |
-| ![Harita kaydı](screenshots/tr/presenter-map-shift.jpg) **İki saat sonra.** Oklar, salonun her işe bakışının oturum boyunca nasıl değiştiğini gösterir. | ![Sonuçlar](screenshots/tr/presenter-results.jpg) **Final kürsüsü.** Sıralama, iki takım, akademik ve idari yöneticilerin karşılaştırması ve salonun profili. |
+| ![Harita kaydı](screenshots/tr/presenter-map-shift.jpg) **İki saat sonra.** Oklar, salonun her işe bakışının oturum boyunca nasıl değiştiğini gösterir. | ![Sonuçlar](screenshots/tr/presenter-results.jpg) **Final kürsüsü.** Sıralama, iki takım, akademik ve idari katılımcıların karşılaştırması ve salonun profili. |
 
-| | | | |
-|---|---|---|---|
-| ![Telefonda harita](screenshots/tr/phone-map.jpg) | ![Telefonda öneri](screenshots/tr/phone-suggestion.jpg) | ![Telefonda önlemler](screenshots/tr/phone-measures.jpg) | ![Telefonda sonuç](screenshots/tr/phone-results.jpg) |
-| Haritaya iş yerleştirme | Yazman'ın önerisiyle bir soru | Üç önlemin seçimi | Profil ve rozetler |
+| | | |
+|---|---|---|
+| ![Telefonda görev seçimi](screenshots/tr/phone-role.jpg) | ![Telefonda ad ve avatar](screenshots/tr/phone-profile.jpg) | ![Telefonda harita](screenshots/tr/phone-map.jpg) |
+| Görev seçimi | Ad ve avatar seçimi | Haritaya iş yerleştirme |
+| ![Telefonda öneri](screenshots/tr/phone-suggestion.jpg) | ![Telefonda önlemler](screenshots/tr/phone-measures.jpg) | ![Telefonda sonuç](screenshots/tr/phone-results.jpg) |
+| Yazman'ın önerisiyle bir soru | Üç önlemin seçimi | Profil ve rozetler |
 
 ## Atölye kimler için
 
-Atölye, akademik yöneticiler (dekan, enstitü ve yüksekokul müdürleri, bölüm başkanları) ile idari yöneticiler (daire başkanları, fakülte sekreterleri, şube müdürleri) için tasarlanmıştır. Atölye için teknik bir ön bilgi gerekmez. Katılım için kameralı bir telefon ve bir web tarayıcısı yeterlidir.
+Atölye, akademik yöneticiler (dekan, enstitü ve yüksekokul müdürleri, bölüm başkanları) ile idari yöneticiler (daire başkanları, fakülte sekreterleri, şube müdürleri) için tasarlanmıştır. Yönetici görevi bulunmayan akademik ve idari personel de atölyeye katılabilir ve katılım sırasında personel seçeneklerini işaretler. Atölye için teknik bir ön bilgi gerekmez. Katılım için kameralı bir telefon ve bir web tarayıcısı yeterlidir.
 
 ## Öğrenme çıktıları
 
@@ -132,9 +138,9 @@ Beş senaryo birlikte, her dilde 1,36 milyonu aşkın farklı metne olanak verme
 - `docs/` klasörü web uygulamasını içerir. Uygulama düz HTML, CSS ve JavaScript ile yazılmıştır ve GitHub Pages üzerinden yayımlanır.
 - `server/` klasörü küçük bir FastAPI uygulamasını içerir. Bu uygulama, projeksiyonu ve telefonları WebSocket ile birbirine bağlar ve aynı web uygulamasını sunar.
 - Sorular, görseller ve altı aylık simülasyonun kuralları tek bir içerik dosyasında tutulur. Projeksiyon kuralları açıklama adımında sunucuya gönderir. Sunucu ve tarayıcı aynı değerlendirme işlevini çalıştırır ve bu eşitlik, üç önlemin 56 olası seçiminin tamamında sınanmıştır.
-- Akademik ve idari yöneticilerin karşılaştırması, iki grupta da en az beş katılımcı olduğunda gösterilir. Böylece hiç kimse tek başına öne çıkarılmaz.
+- Akademik ve idari katılımcıların karşılaştırması, iki grupta da en az beş katılımcı olduğunda gösterilir. Böylece hiç kimse tek başına öne çıkarılmaz.
 - Salonun haritası, yanıt süresi sona erdikten sonra açılır. Böylece erken yerleştirmeler diğer katılımcıları yönlendirmez.
-- Ad, e-posta ya da parola istenmez. Katılımcılara *Dikkatli Mühür 27* gibi rastgele takma adlar verilir. Canlı sunucu yanıtları yalnızca bellekte tutar ve bir odayı oluşturulmasından on saat sonra siler.
+- E-posta ya da parola istenmez. Görünen ad isteğe bağlıdır ve takma ad olabilir. Adını boş bırakan katılımcılara *Dikkatli Mühür 27* gibi rastgele takma adlar verilir. Eğitmen, `A` tuşuyla katılımcıların seçtiği adların yerine bu takma adları istediği anda gösterebilir. Canlı sunucu yanıtları yalnızca bellekte tutar ve bir odayı oluşturulmasından on saat sonra siler.
 - Sunucu, geri sayım bittiğinde kısa bir tolerans süresinin ardından yanıt adımını kapatır.
 - Ses efektleri tarayıcıda sentezlenir. Herhangi bir ses dosyası yüklenmez.
 - Canlı sunucuya erişilemezse projeksiyon çevrimdışı salon moduna geçer ve salon el kaldırarak yanıt verir.
@@ -142,7 +148,7 @@ Beş senaryo birlikte, her dilde 1,36 milyonu aşkın farklı metne olanak verme
 ## Uygulamanın çalıştırılması
 
 - **Tarayıcıda tek başına:** [solo.html](https://utkukose.github.io/final-say-NB-workshop/solo.html) sayfası, sunucu gerektirmeden Yazman atölyesini, bir görev haritasını ve maskeleme alıştırmasını sunar.
-- **Canlı oturum:** Sunum bilgisayarında `present.html` sayfasını açınız ve projeksiyona yansıtınız. Üst çubukta oda kodu yer alır. Katılımcılar QR kodu okutur ya da `join.html` sayfasını açıp kodu yazar. Oturum klavyeyle yönetilir. `→`, `Boşluk` ya da `PageDown` tuşu bir sonraki adıma geçer. `←` ya da `PageUp` tuşu önceki etkinliğe, `Shift + ←` ise bir adım geriye döner. Bu nedenle sunum kumandası da kullanılabilir. `S` tuşu yazım akışını hemen tamamlar. Üretken YZ nasıl yazar? bölümünde her kavram `→` tuşuyla açılır. Bu bölümde ve gösterimlerde `T` tuşu sıcaklığı, `N` tuşu seed değerini değiştirir. Beş seed değeri bölümünde `1` ile `5` arasındaki tuşlar ilgili sürümü tam boyutta açar. Yazman iş başında bölümünün görev adımında `1` ile `5` arasındaki tuşlar senaryoyu seçer; açıklama adımında ise `C` tuşu karşı olgusal karşılaştırmayı açar. `+` tuşu geri sayıma 15 saniye ekler, `M` tuşu sesi açar ya da kapatır. `Q` tuşu katılım kodunu gösterir, `L` tuşu dili değiştirir, `F` tuşu tam ekrana geçer, `H` tuşu tuşların listesini açar ve `X` tuşu odayı sıfırlar. Çevrimdışı modda eğitmen, Altı ay sonra bölümünde salonun seçtiği üç önleme tıklar.
+- **Canlı oturum:** Sunum bilgisayarında `present.html` sayfasını açınız ve projeksiyona yansıtınız. Üst çubukta oda kodu yer alır. Katılımcılar QR kodu okutur ya da `join.html` sayfasını açıp kodu yazar. Oturum klavyeyle yönetilir. `→`, `Boşluk` ya da `PageDown` tuşu bir sonraki adıma geçer. `←` ya da `PageUp` tuşu bir adım geriye, `Shift + ←` ise önceki etkinliğe döner. Bu nedenle sunum kumandası da kullanılabilir. `S` tuşu yazım akışını hemen tamamlar. Üretken YZ nasıl yazar? bölümünde her kavram `→` tuşuyla açılır. Bu bölümde ve gösterimlerde `T` tuşu sıcaklığı, `N` tuşu seed değerini değiştirir. Beş seed değeri bölümünde `1` ile `5` arasındaki tuşlar ilgili sürümü tam boyutta açar. Yazman iş başında bölümünün görev adımında `1` ile `5` arasındaki tuşlar senaryoyu seçer; açıklama adımında ise `C` tuşu karşı olgusal karşılaştırmayı açar. `+` tuşu geri sayıma 15 saniye ekler, `M` tuşu sesi açar ya da kapatır. `A` tuşu katılımcıların seçtiği adları gizler ya da gösterir. `Q` tuşu katılım kodunu gösterir, `L` tuşu dili değiştirir, `F` tuşu tam ekrana geçer, `H` tuşu tuşların listesini açar ve `X` tuşu odayı sıfırlar. Çevrimdışı modda eğitmen, Altı ay sonra bölümünde salonun seçtiği üç önleme tıklar.
 - **Sunucu:** `docker compose up -d --build` komutu sunucuyu `127.0.0.1:8091` adresinde başlatır. Ters vekil sunucu (reverse proxy) bunu HTTPS ile yayımlar. Ayrıntılar için [deploy/DEPLOY.md](deploy/DEPLOY.md) dosyasına bakınız.
 - **Yerel deneme:** `pip install -r server/requirements.txt` ve `python -m uvicorn server.app:app --port 8091` komutlarından sonra `http://localhost:8091/present.html` adresini açınız.
 - **Prova:** `python tools/loadtest.py --base http://localhost:8091 --room <kod> --n 60` komutu sentetik katılımcılar ekler. Sentetik yanıtlar hiçbir zaman gerçek veri olarak bir dinleyiciye sunulmamalıdır.
@@ -153,7 +159,7 @@ Kose, U. (2026). *Final Say (Son Karar): A live, gamified workshop on generative
 
 ## Lisans
 
-Karakterler, DiceBear ile Draftbit'in CC BY 4.0 lisanslı Personas tasarımlarından üretilmektedir. Kod MIT Lisansı (`LICENSE`), atölye içeriği ise Creative Commons Atıf 4.0 Uluslararası Lisansı (`LICENSE-CONTENT`) ile yayımlanmaktadır. Üçüncü taraf bileşenler ve lisansları `THIRD_PARTY_NOTICES.md` dosyasında listelenmiştir.
+Karakterler, DiceBear ile Draftbit'in CC BY 4.0 lisanslı Personas tasarımlarından üretilmektedir. Kod MIT Lisansı (`LICENSE`), atölye içeriği ise Creative Commons Atıf 4.0 Uluslararası Lisansı (`LICENSE-CONTENT`) ile yayımlanmaktadır. Üçüncü taraf bileşenler ve lisansları `THIRD_PARTY_NOTICES.md` dosyasında listelenmiştir. SDÜ AIARC / YAZEM logosu (`docs/assets/img/aiarc-logo.png`) merkeze aittir ve bu lisansların kapsamında değildir.
 
 ## Bu sayfada atıf yapılan kaynaklar
 

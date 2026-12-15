@@ -1,12 +1,14 @@
 <div align="center">
 
+<img src="docs/assets/img/aiarc-logo.png" alt="SDÜ AIARC / YAZEM" height="72">
+
 # Final Say (Son Karar)
 
 **Workshop on generative artificial intelligence in administrative processes: use, limits and responsibility**
 
 **In-service training (Training No. 2026-38), Leadership and Entrepreneurship Application and Research Center, Süleyman Demirel University, Isparta, Türkiye**
 
-*A live session for the projector and the phones: a room of managers maps where generative AI helps and where it harms, tests its own trust in the suggestions of a deterministic generative AI simulator, shares out responsibility in a crisis and watches six months of governance unfold*
+*A live session for the projector and the phones: a room of academic and administrative staff maps where generative AI helps and where it harms, tests its own trust in the suggestions of a deterministic generative AI simulator, shares out responsibility in a crisis and watches six months of governance unfold*
 
 ![First version](https://img.shields.io/badge/first%20version-December%202026-566A73)
 ![Format](https://img.shields.io/badge/format-2--hour%20live%20workshop-1F5F8B)
@@ -16,6 +18,8 @@
 ![Code](https://img.shields.io/badge/code-MIT-555555)
 
 **This workshop is updated in line with current developments in the field. First version: December 2026.**
+
+**Developed by SDÜ AIARC / YAZEM** (Artificial Intelligence Application and Research Center, Süleyman Demirel University)
 
 **Prof. Dr. Utku Kose**
 
@@ -35,11 +39,11 @@ IEEE Senior Member, ACM Professional Member
 
 ## About the workshop
 
-Final Say is a two-hour, in-person workshop for academic and administrative managers. It asks three questions about generative artificial intelligence (AI) in administrative work. What can it contribute to management? Where are its limits and disadvantages? Who is responsible for the result, and how should a unit govern its use?
+Final Say is a two-hour, in-person workshop for academic and administrative managers and staff. It asks three questions about generative artificial intelligence (AI) in administrative work. What can it contribute to management? Where are its limits and disadvantages? Who is responsible for the result, and how should a unit govern its use?
 
-The workshop was prepared for Training No. 2026-38 of the in-service training program of Süleyman Demirel University, Isparta, Türkiye. Its Turkish title is "Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk Eğitimi" (Training on Artificial Intelligence in Administrative Processes: Use, Limits and Responsibility). The training is organized and hosted by the university's Leadership and Entrepreneurship Application and Research Center (Liderlik ve Girişimcilik Uygulama ve Araştırma Merkezi) and is intended for academic and administrative staff in managerial positions. The trainer is Prof. Dr. Utku Kose, Founding Director of the university's Artificial Intelligence Application and Research Center (AIARC / YAZEM). The training date is 15 December 2026.
+The workshop was prepared for Training No. 2026-38 of the in-service training program of Süleyman Demirel University, Isparta, Türkiye. Its Turkish title is "Yönetsel Süreçlerde Yapay Zekâ: Kullanım, Sınırlar ve Sorumluluk Eğitimi" (Training on Artificial Intelligence in Administrative Processes: Use, Limits and Responsibility). The training is organized and hosted by the university's Leadership and Entrepreneurship Application and Research Center (Liderlik ve Girişimcilik Uygulama ve Araştırma Merkezi) and is intended mainly for academic and administrative staff in managerial positions. Staff without managerial duties can take part as well. The trainer is Prof. Dr. Utku Kose, Founding Director of the university's Artificial Intelligence Application and Research Center (AIARC / YAZEM). The training date is 15 December 2026.
 
-The lecture and the activities run in this application. Participants join with their phones by scanning a QR code, choose their role (academic or administrative manager) and receive a character generated from their pseudonym. The characters take seats in two mixed teams, Burgundy and Black, and each role is split evenly between the teams as people join. Apart from joining, phones are used five times in two hours. Every activity is short and visual, so the time goes to the discussion rather than to reading.
+The lecture and the activities run in this application. Participants join with their phones by scanning a QR code and choose their role: academic manager, academic staff, administrative manager or administrative staff. They then enter a display name and pick an avatar. A participant who leaves the name empty receives an automatic nickname. The characters take seats in two mixed teams, Burgundy and Black. Academic and administrative participants are split evenly between the teams as people join, and managers and staff are spread within each group. Apart from joining, phones are used five times in two hours. Every activity is short and visual, so the time goes to the discussion rather than to reading.
 
 **Management map.** At the start, each participant places eight management tasks on a map of contribution and risk. The projector shows the room's averages and spread. At the end, the same map is filled in again and arrows show how each task moved.
 
@@ -63,7 +67,7 @@ The screens below come from a rehearsal with 61 synthetic participants. Syntheti
 
 | | |
 |---|---|
-| ![Joining](screenshots/en/presenter-join.jpg) **Taking a seat.** Each participant chooses a role and receives a character. The characters drop into two mixed teams that split each role evenly. | ![Management map](screenshots/en/presenter-map.jpg) **Management map.** Eight tasks placed by contribution and risk. Grey dots are individual placements; labels mark the room's averages. |
+| ![Joining](screenshots/en/presenter-join.jpg) **Taking a seat.** Each participant chooses a role, a name and an avatar. The characters drop into two mixed teams that split each group evenly. | ![Management map](screenshots/en/presenter-map.jpg) **Management map.** Eight tasks placed by contribution and risk. Grey dots are individual placements; labels mark the room's averages. |
 | ![How Yazman writes](screenshots/en/presenter-kalem-intro.jpg) **How Yazman writes.** Six steps explain the prompt and context, tokens, probabilities, temperature, the seed value and the writing loop. Here, a sentence is split into tokens. | ![Sampling](screenshots/en/presenter-draw.jpg) **Sampling and the seed value.** The next token is drawn according to the probabilities. The same seed value always gives the same draw. |
 | ![One prompt, five versions](screenshots/en/presenter-seeds.jpg) **One prompt, five versions.** Each version opens at full size with the sentences that differ from version 1 and its errors. A table then compares all five. | ![Evidence](screenshots/en/presenter-evidence.jpg) **Evidence.** Speed and quality gains from three studies, and the warning that gains are not the same for every task. |
 | ![Yazman at work](screenshots/en/presenter-kalem-at-work.jpg) **Yazman at work.** Yazman drafts an official letter on the projector, and the reveal explains each risky sentence. | ![Advantages and costs](screenshots/en/presenter-advantages.jpg) **Advantages and costs.** What the unit gains and what it pays, summed up as net gain. |
@@ -71,16 +75,18 @@ The screens below come from a rehearsal with 61 synthetic participants. Syntheti
 | ![The room's experiment](screenshots/en/presenter-experiment.jpg) **The room's experiment.** Accuracy when Yazman was right and when it was wrong, with the share that followed the wrong suggestion. | ![Risks](screenshots/en/presenter-risks.jpg) **Disadvantages and risks.** Eight risks for an administrative unit, from hallucination to dependence on a single vendor. |
 | ![Event card](screenshots/en/presenter-event-card.jpg) **Event card.** The letter went out unchecked, and applicants object to a non-existent article and a wrong deadline. | ![Whose fault is it](screenshots/en/presenter-responsibility.jpg) **Whose fault is it?** The room's average shares of responsibility next to the legal position. |
 | ![Measures](screenshots/en/presenter-measures.jpg) **Choosing measures.** Eight governance measures with the live choices of the two teams. | ![Six months later](screenshots/en/presenter-six-months.jpg) **Six months later.** Each team's measures meet the same six events; the indicators and the overall result follow. |
-| ![The map moved](screenshots/en/presenter-map-shift.jpg) **Two hours later.** Arrows show how the room's view of each task changed during the session. | ![Results](screenshots/en/presenter-results.jpg) **Final podium.** The ranking, the two teams, academic and administrative managers compared, and the profile of the room. |
+| ![The map moved](screenshots/en/presenter-map-shift.jpg) **Two hours later.** Arrows show how the room's view of each task changed during the session. | ![Results](screenshots/en/presenter-results.jpg) **Final podium.** The ranking, the two teams, academic and administrative participants compared, and the profile of the room. |
 
-| | | | |
-|---|---|---|---|
-| ![Phone map](screenshots/en/phone-map.jpg) | ![Phone suggestion](screenshots/en/phone-suggestion.jpg) | ![Phone measures](screenshots/en/phone-measures.jpg) | ![Phone results](screenshots/en/phone-results.jpg) |
-| Placing tasks on the map | A question with Yazman's suggestion | Choosing three measures | Profile and badges |
+| | | |
+|---|---|---|
+| ![Phone role](screenshots/en/phone-role.jpg) | ![Phone profile](screenshots/en/phone-profile.jpg) | ![Phone map](screenshots/en/phone-map.jpg) |
+| Choosing a role | Choosing a name and an avatar | Placing tasks on the map |
+| ![Phone suggestion](screenshots/en/phone-suggestion.jpg) | ![Phone measures](screenshots/en/phone-measures.jpg) | ![Phone results](screenshots/en/phone-results.jpg) |
+| A question with Yazman's suggestion | Choosing three measures | Profile and badges |
 
 ## Who the workshop is for
 
-The workshop is designed for academic managers (deans, directors, heads of department) and administrative managers (heads of administrative departments, faculty secretaries, branch managers). No technical background is assumed. A phone with a camera and a web browser is enough to take part.
+The workshop is designed for academic managers (deans, directors, heads of department) and administrative managers (heads of administrative departments, faculty secretaries, branch managers). Academic and administrative staff without managerial duties can also take part. They choose the staff options when joining. No technical background is assumed. A phone with a camera and a web browser is enough to take part.
 
 ## Learning outcomes
 
@@ -132,9 +138,9 @@ The five scenarios together allow more than 1.36 million distinct texts in each 
 - `docs/` holds the web application. It is plain HTML, CSS and JavaScript and is published with GitHub Pages.
 - `server/` holds a small FastAPI application. It connects the projector and the phones through WebSockets and serves the same web application.
 - The questions, the visuals and the rules of the six-month simulation are kept in one content file. The projector sends the rules with the reveal; the server and the browser run the same evaluator, which is checked for all 56 possible choices of three measures.
-- Comparisons between academic and administrative managers appear only when both groups have at least five participants, so that no one is singled out.
+- Comparisons between academic and administrative participants appear only when both groups have at least five participants, so that no one is singled out.
 - The room's map is revealed only after the answer window closes, so that early placements do not steer the others.
-- No name, e-mail address or password is requested. Participants receive random pseudonyms such as *Careful Seal 27*. The server keeps answers only in memory and forgets a room ten hours after it was created.
+- No e-mail address or password is requested. A display name is optional and can be a nickname. Participants who leave it empty receive a random nickname such as *Careful Seal 27*. The presenter can replace all chosen names with these nicknames at any time with the `A` key. The server keeps answers only in memory and forgets a room ten hours after it was created.
 - The server closes each answer window when its countdown ends, with a short grace period.
 - Sound effects are synthesised in the browser. No audio file is loaded.
 - If the live server cannot be reached, the projector switches to an offline room mode and the room answers by show of hands.
@@ -142,7 +148,7 @@ The five scenarios together allow more than 1.36 million distinct texts in each 
 ## Running the materials
 
 - **Alone, in the browser:** [solo.html](https://utkukose.github.io/final-say-NB-workshop/solo.html) offers the Yazman lab, a task map and a masking exercise without a server.
-- **Live session:** open `present.html` on the presenter's computer and project it. The top bar shows the room code. Participants scan the QR code or open `join.html` and type the code. The session is run from the keyboard. `→`, `Space` or `PageDown` moves forward, `←` or `PageUp` returns to the previous activity and `Shift + ←` goes back one step. A presentation clicker therefore works as well. `S` completes the streaming at once. In How generative AI writes, each concept opens with `→`. There and in the demonstrations, `T` changes the temperature and `N` changes the seed value. With the five seed values, keys `1` to `5` open a version at full size. On the task step of Yazman at work, keys `1` to `5` choose the scenario, and after its reveal, `C` opens the counterfactual comparison. `+` adds 15 seconds to the countdown and `M` turns the sound on or off. `Q` shows the join code, `L` switches the language, `F` toggles full screen, `H` lists the keys and `X` resets the room. In offline mode, the presenter clicks the three measures the room chose in Six months later.
+- **Live session:** open `present.html` on the presenter's computer and project it. The top bar shows the room code. Participants scan the QR code or open `join.html` and type the code. The session is run from the keyboard. `→`, `Space` or `PageDown` moves forward, `←` or `PageUp` goes back one step and `Shift + ←` returns to the previous activity. A presentation clicker therefore works as well. `S` completes the streaming at once. In How generative AI writes, each concept opens with `→`. There and in the demonstrations, `T` changes the temperature and `N` changes the seed value. With the five seed values, keys `1` to `5` open a version at full size. On the task step of Yazman at work, keys `1` to `5` choose the scenario, and after its reveal, `C` opens the counterfactual comparison. `+` adds 15 seconds to the countdown and `M` turns the sound on or off. `A` hides or shows the names chosen by participants. `Q` shows the join code, `L` switches the language, `F` toggles full screen, `H` lists the keys and `X` resets the room. In offline mode, the presenter clicks the three measures the room chose in Six months later.
 - **Server:** `docker compose up -d --build` starts the server on `127.0.0.1:8091`. A reverse proxy publishes it over HTTPS. See [deploy/DEPLOY.md](deploy/DEPLOY.md).
 - **Local test:** `pip install -r server/requirements.txt` and `python -m uvicorn server.app:app --port 8091`, then open `http://localhost:8091/present.html`.
 - **Rehearsal:** `python tools/loadtest.py --base http://localhost:8091 --room <code> --n 60` adds synthetic participants. Synthetic answers must never be presented to an audience as real data.
@@ -153,7 +159,7 @@ Kose, U. (2026). *Final Say (Son Karar): A live, gamified workshop on generative
 
 ## License
 
-The characters are generated with DiceBear from the Personas designs by Draftbit, licensed under CC BY 4.0. The code is released under the MIT License (`LICENSE`). The workshop content is released under the Creative Commons Attribution 4.0 International License (`LICENSE-CONTENT`). Third-party components and their licenses are listed in `THIRD_PARTY_NOTICES.md`.
+The characters are generated with DiceBear from the Personas designs by Draftbit, licensed under CC BY 4.0. The code is released under the MIT License (`LICENSE`). The workshop content is released under the Creative Commons Attribution 4.0 International License (`LICENSE-CONTENT`). Third-party components and their licenses are listed in `THIRD_PARTY_NOTICES.md`. The SDÜ AIARC / YAZEM logo (`docs/assets/img/aiarc-logo.png`) belongs to the center and is not covered by these licenses.
 
 ## References cited on this page
 

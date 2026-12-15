@@ -84,8 +84,15 @@ def answer(stage, group, me):
     return None
 
 
+NAMES = ["Ayşe", "Mehmet", "Zeynep", "Ahmet", "Elif", "Mustafa", "Fatma", "Emre", "Merve", "Burak",
+         "Selin", "Can", "Derya", "Hakan", "Gül", "Kerem", "Esra", "Murat", "Seda", "Okan"]
+
+
 async def person(base, room, idx, stats):
     group = "a" if random.random() < 0.45 else "i"
+    lvl = "y" if random.random() < 0.5 else "p"
+    name = (random.choice(NAMES) + " " + random.choice("ABCDEFGHKLMNOPRSTUVYZ") + ".") if random.random() < 0.6 else ""
+    av = random.randrange(1000000) if random.random() < 0.75 else None
     url = base.replace("http", "ws", 1) + f"/ws?room={room}&role=participant"
     origin = base
     try:
@@ -95,7 +102,7 @@ async def person(base, room, idx, stats):
             async for raw in ws:
                 m = json.loads(raw)
                 if m.get("t") == "hello":
-                    await ws.send(json.dumps({"t": "join", "group": group}))
+                    await ws.send(json.dumps({"t": "join", "group": group, "lvl": lvl, "name": name, "av": av}))
                 elif m.get("t") == "you":
                     stats["joined"] += 1
                 elif m.get("t") == "stage":

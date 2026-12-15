@@ -105,7 +105,7 @@
     $.count.textContent = S.room ? X.fmt(S.roster.n) + ' ' + I.ui('participants') : '';
     $.split.textContent = S.room && S.roster.n ? I.t(C.GROUPS.a.short) + ' ' + S.roster.a + '  ' + I.t(C.GROUPS.i.short) + ' ' + S.roster.i : '';
     $.roomTxt.textContent = S.room ? I.ui('room') + ' ' + S.room : '';
-    $.snd.textContent = sfx.muted() ? I.ui('soundOff') : '';
+    $.snd.textContent = [sfx.muted() ? I.ui('soundOff') : '', X.hideNames ? I.ui('namesHidden') : ''].filter(Boolean).join('   ');
     const d = new Date();
     const mins = Math.floor((Date.now() - S.stageStart) / 60000);
     $.clock.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + '   ' + mins + '/' + cur().min + (I.lang === 'en' ? ' min' : ' dk');
@@ -155,6 +155,12 @@
     else go(S.idx + 1);
   }
   function prev() { go(S.idx - 1); }
+  /* One step back: the previous phase of this activity, or the previous activity where it was left. */
+  function back() {
+    const st = cur();
+    if (PHASES[st.type].indexOf(S.phase[st.id]) > 0) phaseBack();
+    else prev();
+  }
   function phaseBack() {
     const st = cur();
     const ph = PHASES[st.type];
@@ -262,6 +268,9 @@
     setTimeout(function () { card.remove(); }, 2300);
   }
   function toggleSound() { sfx.toggle(); renderStatus(); }
+  /* The names participants chose can be replaced by the automatic nicknames at any moment. */
+  X.hideNames = !!X.store('karar.hideNames');
+  function toggleNames() { X.hideNames = !X.hideNames; X.store('karar.hideNames', X.hideNames ? 1 : null); renderStatus(); mount(); }
   function need(ids) { if (S.live) S.live.send({ t: 'need', ids: ids }); }
 
   let saveTimer = null;
@@ -344,11 +353,12 @@
   function showHelp() {
     if (!$.overlay.classList.contains('hidden')) { hideOverlay(); return; }
     const rows = [
-      ['→  Space  PageDown', L('İleri', 'Forward')], ['←  PageUp', L('Önceki etkinlik', 'Previous activity')],
-      ['Shift + ←', L('Bir adım geri', 'One phase back')], ['S', L('Metni hemen tamamla', 'Finish streaming')],
+      ['→  Space  PageDown', L('Bir adım ileri', 'One step forward')], ['←  PageUp', L('Bir adım geri', 'One step back')],
+      ['Shift + ←', L('Önceki etkinlik', 'Previous activity')], ['S', L('Metni hemen tamamla', 'Finish streaming')],
       ['T', L('Sıcaklığı değiştir', 'Change temperature')], ['N', L('Yeni seed değeri', 'New seed value')],
       ['1–5', L('Senaryo seç (Yazman iş başında, görev adımı); sürüm aç (beş seed değeri)', 'Choose scenario (Yazman at work, task step); open a version (five seed values)')], ['C', L('Karşılaştırma: Talimatlar farklı olsaydı', 'Compare: different instructions')], ['L', L('Dil', 'Language')],
       ['+', L('Süreye 15 saniye ekle', 'Add 15 seconds')], ['M', L('Sesi aç ya da kapat', 'Sound on or off')],
+      ['A', L('Katılımcıların seçtiği adları gizle ya da göster', 'Hide or show the names chosen by participants')],
       ['Q', L('Katılım kodu', 'Join code')], ['F', L('Tam ekran', 'Full screen')], ['X', L('Oturumu sıfırla', 'Reset the session')]
     ];
     showOverlay(el('div', { class: 'ov-card help' }, [
@@ -372,7 +382,7 @@
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
     const k = e.key;
     if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); }
-    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); if (e.shiftKey) phaseBack(); else prev(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); if (e.shiftKey) prev(); else back(); }
     else if (k === 'Escape') hideOverlay();
     else if (k === 'l' || k === 'L') I.set(I.lang === 'tr' ? 'en' : 'tr');
     else if (k === 'f' || k === 'F') fullscreen();
@@ -381,6 +391,7 @@
     else if (k === 'x' || k === 'X') resetSession();
     else if (k === '+' || k === '=') extendTimer();
     else if (k === 'm' || k === 'M') toggleSound();
+    else if (k === 'a' || k === 'A') toggleNames();
     else if (view && view.key) view.key(k.toLowerCase());
   });
   document.addEventListener('karar:lang', function () { mount(); });
@@ -516,7 +527,7 @@
       el('p', { class: 'cover-tag', text: I.t(C.APP.tagline) }),
       coverWho(false)
     ]));
-    root.appendChild(joinCard(false));
+    root.appendChild(el('div', { class: 'cover-side' }, [ui.devMark(), joinCard(false)]));
     const strip = el('div', { class: 'cover-strip' });
     root.appendChild(strip);
     function joined() {
@@ -814,7 +825,7 @@
       phase: function (p, initial) {
         phase = p;
         if (p === 'reveal' && !initial) sfx.play('chime');
-        if (p === 'reveal' && S.live) S.live.send({ t: 'reveal', id: st.id, type: 'map', key: { ref: st.ref || '' } });
+        if (p === 'reveal' && S.live && !(initial && S.reveal[st.id])) S.live.send({ t: 'reveal', id: st.id, type: 'map', key: { ref: st.ref || '' } });
         draw();
       },
       revealed: function (id) { if (id === st.id) draw(); }
@@ -1045,7 +1056,7 @@
       }
       if (animate) {
         sfx.play('stamp');
-        if (S.live) S.live.send({ t: 'reveal', id: st.id, type: 'sug', key: { item: i, ans: Q.ans, sug: Q.sug, n: C.SUG.length, limit: C.TIMERS['sug:q'] } });
+        if (S.live && !S.reveal[st.id + ':q' + i]) S.live.send({ t: 'reveal', id: st.id, type: 'sug', key: { item: i, ans: Q.ans, sug: Q.sug, n: C.SUG.length, limit: C.TIMERS['sug:q'] } });
       }
       right.appendChild(el('div', { class: 'sug-kalem ' + (Q.sug === Q.ans ? 'right' : 'wrong') }, [
         el('span', { text: I.ui('sugWas') }),
@@ -1132,7 +1143,7 @@
       phase: function (p, initial) {
         phase = p;
         if (p === 'reveal' && !initial) sfx.play('chime');
-        if (p === 'reveal' && S.live) S.live.send({ t: 'reveal', id: st.id, type: 'alloc', key: {} });
+        if (p === 'reveal' && S.live && !(initial && S.reveal[st.id])) S.live.send({ t: 'reveal', id: st.id, type: 'alloc', key: {} });
         draw();
       },
       revealed: function (id) { if (id === st.id) draw(); }
@@ -1243,11 +1254,11 @@
     function draw(animate) { timers.forEach(clearTimeout); timers.length = 0; X.clear(root); if (phase === 'open') drawOpen(); else drawRun(animate); }
     return {
       el: root,
-      phase: function (p) {
+      phase: function (p, initial) {
         phase = p;
         let animate = false;
         if (p === 'run') {
-          if (S.live) S.live.send({ t: 'reveal', id: st.id, type: 'gov', key: { rules: G.govRules() } });
+          if (S.live && !(initial && S.reveal[st.id])) S.live.send({ t: 'reveal', id: st.id, type: 'gov', key: { rules: G.govRules() } });
           animate = !S.shown[st.id + ':run'];
           S.shown[st.id + ':run'] = true;
           save();
@@ -1589,11 +1600,11 @@
       el('p', { class: 'cover-tag', text: I.t(C.APP.tagline) }),
       coverWho(true)
     ]));
-    root.appendChild(el('div', { class: 'joincard paper' }, [
+    root.appendChild(el('div', { class: 'cover-side' }, [ui.devMark(), el('div', { class: 'joincard paper' }, [
       X.qrSvg(C.APP.repo, 'qr'),
       el('div', { class: 'jc-hint', text: I.ui('sourceCode') }),
       el('div', { class: 'jc-url', text: C.APP.repo.replace('https://', '') })
-    ]));
+    ])]));
     return { el: root };
   };
 

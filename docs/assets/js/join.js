@@ -134,7 +134,8 @@
   function hostNote() {
     return el('p', { class: 'phost' }, [
       el('span', { text: I.ui('organizedBy') + ': ' + I.t(C.APP.host) + ', ' + I.t(C.APP.date) }),
-      el('span', { text: I.ui('trainer') + ': ' + C.APP.presenter + ', ' + I.t(C.APP.center) })
+      el('span', { text: I.ui('trainer') + ': ' + C.APP.presenter + ', ' + I.t(C.APP.center) }),
+      ui.devMark('small')
     ]);
   }
 
@@ -159,16 +160,72 @@
     setTimeout(function () { input.focus(); }, 50);
   }
 
-  function groupScreen() {
-    const pick = function (g) { P.group = g; buzz(); connect(); };
+  /* Joining takes two steps: the role, then the display name and the avatar. */
+  const NAME_MAX = 20, AV_N = 12;
+  function roleScreen() {
+    P.step = 'role';
+    const pick = function (r) { P.role = r; P.group = r.g; buzz(); profileScreen(); };
     frame([
       el('p', { class: 'kicker', text: I.ui('room') + ' ' + P.room }),
-      el('h1', { text: I.ui('chooseGroup') }),
-      el('button', { type: 'button', class: 'gbtn ga', onclick: function () { pick('a'); } }, [el('b', { text: I.t(C.GROUPS.a.label) }), el('span', { text: I.t(C.GROUPS.a.hint) })]),
-      el('button', { type: 'button', class: 'gbtn gi', onclick: function () { pick('i'); } }, [el('b', { text: I.t(C.GROUPS.i.label) }), el('span', { text: I.t(C.GROUPS.i.hint) })]),
+      el('h1', { text: I.ui('chooseGroup') })
+    ].concat(C.ROLES.map(function (r) {
+      return el('button', { type: 'button', class: 'gbtn g' + r.g, data: { role: r.id }, onclick: function () { pick(r); } },
+        [el('b', { text: I.t(r.label) }), el('span', { text: I.t(r.hint) })]);
+    }), [
       el('p', { class: 'muted', text: I.ui('noData') }),
       hostNote()
-    ], { cls: 'center' });
+    ]), { cls: 'center' });
+  }
+
+  function newSeeds() {
+    const a = new Uint32Array(AV_N);
+    try { crypto.getRandomValues(a); } catch (e) { for (let i = 0; i < AV_N; i++) a[i] = Math.floor(Math.random() * 4294967295); }
+    return Array.prototype.map.call(a, function (v) { return v % 1000000; });
+  }
+
+  function profileScreen() {
+    if (!P.role) { roleScreen(); return; }
+    P.step = 'profile';
+    const D = P.draft || (P.draft = { name: '', seeds: newSeeds(), av: null });
+    if (D.seeds.indexOf(D.av) < 0) D.av = D.seeds[0];
+    const input = el('input', { type: 'text', class: 'name-in', maxlength: String(NAME_MAX), autocomplete: 'off', autocapitalize: 'words',
+      spellcheck: 'false', enterkeyhint: 'done', placeholder: I.ui('namePh'), 'aria-label': I.ui('nameLabel') });
+    input.value = D.name;
+    input.addEventListener('input', function () { D.name = input.value; });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') input.blur(); });
+    const grid = el('div', { class: 'av-grid', role: 'radiogroup', 'aria-label': I.ui('avatarLabel') });
+    function fill() {
+      X.clear(grid);
+      D.seeds.forEach(function (sd) {
+        const on = sd === D.av;
+        grid.appendChild(el('button', { type: 'button', class: 'av-opt' + (on ? ' on' : ''), role: 'radio', 'aria-checked': on ? 'true' : 'false',
+          onclick: function () { D.av = sd; buzz(8); fill(); } }, G.pawn({ av: sd }, 'av-pawn')));
+      });
+    }
+    fill();
+    const go = function () {
+      D.name = input.value;
+      P.profile = { name: D.name.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX), av: D.av };
+      buzz();
+      if (P.live && P.state === 'online') sendJoin(); else connect();
+      frame([el('p', { class: 'muted', text: '…' })], { cls: 'center' });
+    };
+    frame([
+      el('p', { class: 'kicker', text: I.ui('room') + ' ' + P.room + ', ' + I.t(P.role.label) }),
+      el('h1', { text: I.ui('profileTitle') }),
+      el('label', { class: 'fld' }, [el('span', { class: 'fld-k', text: I.ui('nameLabel') }), input]),
+      el('p', { class: 'muted small fld-hint', text: I.ui('nameHint') }),
+      el('div', { class: 'fld' }, [el('span', { class: 'fld-k', text: I.ui('avatarLabel') }), grid,
+        el('button', { type: 'button', class: 'btn ghost av-more', onclick: function () { D.seeds = newSeeds(); D.av = D.seeds[0]; fill(); }, text: I.ui('moreAvatars') })]),
+      el('button', { type: 'button', class: 'btn primary wide join-go', onclick: go, text: I.ui('join') }),
+      el('button', { type: 'button', class: 'btn ghost wide', onclick: roleScreen, text: I.ui('changeRole') }),
+      hostNote()
+    ]);
+  }
+
+  function sendJoin() {
+    const pr = P.profile || { name: '', av: null };
+    P.live.send({ t: 'join', group: P.group, lvl: P.role ? P.role.lvl : 'y', name: pr.name, av: pr.av });
   }
 
   function start() {
@@ -177,8 +234,8 @@
     if (pid) { connect(pid); return; }
     X.api('/api/rooms/' + P.room).then(function (info) {
       if (!info.exists) { P.room = ''; P.toast = I.lang === 'en' ? 'Room not found.' : 'Oda bulunamadı.'; codeScreen(); return; }
-      groupScreen();
-    }).catch(function () { groupScreen(); });
+      roleScreen();
+    }).catch(function () { roleScreen(); });
   }
 
   function connect(pid) {
@@ -194,8 +251,8 @@
   function onMsg(m) {
     switch (m.t) {
       case 'hello':
-        if (!P.me && P.group) P.live.send({ t: 'join', group: P.group });
-        if (!P.group) groupScreen();
+        if (!P.me && P.group && P.profile) sendJoin();
+        else if (!P.me) { if (P.group && P.role) profileScreen(); else roleScreen(); }
         break;
       case 'you': {
         const first = !P.me;
@@ -581,7 +638,7 @@
       el('ol', { class: 'rules' }, C.RULES.map(function (r) { const s = I.t(r); const k = s.indexOf(':'); return el('li', null, [el('b', { text: s.slice(0, k) }), el('span', { text: s.slice(k + 1) })]); })),
       (f.badges || []).length ? el('div', { class: 'badges' }, f.badges.filter(function (b) { return C.BADGES[b]; }).map(function (b) { return el('span', { class: 'badge', text: I.t(C.BADGES[b]) }); })) : null,
       el('p', { class: 'cp-foot', text: I.t(C.APP.name) + ', ' + I.t(C.APP.host) + ', ' + I.t(C.APP.date) }),
-      el('p', { class: 'cp-foot', text: I.ui('trainer') + ': ' + C.APP.presenter + ', ' + I.t(C.APP.center) + '   ' + C.APP.repo.replace('https://', '') }),
+      el('p', { class: 'cp-foot', text: I.ui('trainer') + ': ' + C.APP.presenter + ', ' + I.t(C.APP.center) + '   ' + I.ui('developedBy') + ': ' + C.APP.developer + '   ' + C.APP.repo.replace('https://', '') }),
       el('div', { class: 'cp-actions' }, [
         el('button', { type: 'button', class: 'btn primary', onclick: function () { window.print(); }, text: I.ui('print') }),
         el('button', { type: 'button', class: 'btn ghost', onclick: function () { P.showCompass = false; render(); }, text: '←' })
@@ -589,6 +646,10 @@
     ]));
   }
 
-  document.addEventListener('karar:lang', function () { if (P.me) render(); else if (P.room) groupScreen(); else codeScreen(); });
+  document.addEventListener('karar:lang', function () {
+    if (P.me) render();
+    else if (P.room && !P.profile) { if (P.step === 'profile') profileScreen(); else roleScreen(); }
+    else if (!P.room) codeScreen();
+  });
   start();
 })();

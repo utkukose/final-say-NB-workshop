@@ -284,6 +284,14 @@
     return box;
   }
 
+  /* The developer credit with the AIARC / YAZEM logo. */
+  function devMark(cls) {
+    return el('span', { class: 'devmark' + (cls ? ' ' + cls : '') }, [
+      el('img', { class: 'dm-logo', src: C.APP.devLogo, alt: C.APP.developer, width: '420', height: '157' }),
+      el('span', { class: 'dm-text' }, [el('span', { class: 'cw-role', text: I.ui('developedBy') }), el('b', { text: C.APP.developer })])
+    ]);
+  }
+
   function logo(cls) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 100 48');
@@ -401,6 +409,6 @@
     ]);
   }
 
-  X.ui = { DocView: DocView, ProbPanel: ProbPanel, stream: stream, hbar: hbar, groupPair: groupPair, sourcesBox: sourcesBox, logo: logo,
+  X.ui = { DocView: DocView, ProbPanel: ProbPanel, stream: stream, hbar: hbar, groupPair: groupPair, sourcesBox: sourcesBox, logo: logo, devMark: devMark,
     expItem: expItem, seedVersions: seedVersions, seedGrid: seedGrid, seedFocus: seedFocus, seedTable: seedTable };
 })(window);

@@ -3,8 +3,8 @@ Son Karar / Final Say: live session server.
 
 A small FastAPI application that connects the projector screen and the
 participants' phones over WebSockets. It keeps everything in
-memory, asks for no personal data and forgets a room a few hours after it was
-created. The static web application in ../docs is served from the same process,
+memory, asks for no e-mail address or password and forgets a room a few hours
+after it was created. A display name is optional and may be a nickname. The static web application in ../docs is served from the same process,
 so the server can also run on its own without GitHub Pages.
 
 Prof. Dr. Utku Kose, 2026.
@@ -18,6 +18,7 @@ import random
 import secrets
 import statistics
 import time
+import unicodedata
 from contextlib import asynccontextmanager
 from typing import Any, Dict, List, Optional
 
@@ -35,6 +36,8 @@ ORIGINS = [o.strip() for o in os.environ.get(
 ROOM_TTL = int(os.environ.get("KARAR_ROOM_TTL", str(10 * 3600)))
 MAX_PARTICIPANTS = int(os.environ.get("KARAR_MAX_PARTICIPANTS", "400"))
 MAX_MESSAGE = 16 * 1024
+NAME_MAX = 20
+AVATAR_MAX = 999999
 FLUSH_EVERY = 0.25
 GRACE = 3.0
 STREAK_BADGE = 5
@@ -48,11 +51,15 @@ GOV_BADGE = 60
 # --------------------------------------------------------------------------- #
 
 class Participant:
-    def __init__(self, pid: str, group: str, adj: int, noun: int, num: int, team: str = "m"):
+    def __init__(self, pid: str, group: str, adj: int, noun: int, num: int, team: str = "m",
+                 lvl: str = "y", name: str = "", av: Optional[int] = None):
         self.pid = pid
         self.group = group
+        self.lvl = lvl
         self.team = team
         self.adj, self.noun, self.num = adj, noun, num
+        self.name = name
+        self.av = av
         self.ws: Optional[WebSocket] = None
         self.answers: Dict[str, Any] = {}
         self.points: Dict[str, int] = {}
@@ -77,13 +84,14 @@ class Participant:
 
     def me(self, n: Optional[int] = None) -> Dict[str, Any]:
         return {
-            "t": "you", "pid": self.pid, "group": self.group, "team": self.team, "adj": self.adj, "noun": self.noun,
-            "num": self.num, "score": self.score, "badges": self.badge_list(),
+            "t": "you", "pid": self.pid, "group": self.group, "lvl": self.lvl, "team": self.team, "adj": self.adj,
+            "noun": self.noun, "num": self.num, "name": self.name, "av": self.av, "score": self.score, "badges": self.badge_list(),
             "answers": self.answers, "results": self.results, "rank": self.rank, "n": n,
         }
 
     def pawn(self) -> Dict[str, Any]:
-        return {"adj": self.adj, "noun": self.noun, "num": self.num, "group": self.group, "team": self.team}
+        return {"adj": self.adj, "noun": self.noun, "num": self.num, "name": self.name, "av": self.av,
+                "group": self.group, "team": self.team}
 
     def allow(self) -> bool:
         now = time.time()
@@ -129,13 +137,28 @@ class Room:
         m = sum(1 for p in self.people.values() if p.team == "m")
         return {"t": "roster", "n": len(self.people), "a": a, "i": i, "m": m, "s": len(self.people) - m, "online": online}
 
-    def assign_team(self, group: str) -> str:
-        """Teams are balanced by role: each role is split as evenly as possible between the two teams."""
+    def assign_team(self, group: str, lvl: str = "y") -> str:
+        """Teams are balanced by group: academic and administrative participants are split as evenly as
+        possible between the two teams, and within each group managers and staff are spread as well."""
         def key(t):
             same = sum(1 for p in self.people.values() if p.team == t and p.group == group)
+            role = sum(1 for p in self.people.values() if p.team == t and p.group == group and p.lvl == lvl)
             total = sum(1 for p in self.people.values() if p.team == t)
-            return (same, total, random.random())
+            return (same, role, total, random.random())
         return min(("m", "s"), key=key)
+
+    def unique_name(self, name: str) -> str:
+        """A chosen name is kept as typed; a name already in the room gets a number."""
+        if not name:
+            return ""
+        taken = {p.name.casefold() for p in self.people.values() if p.name}
+        if name.casefold() not in taken:
+            return name
+        for k in range(2, 100):
+            cand = f"{name[:NAME_MAX - 3].rstrip()} {k}"
+            if cand.casefold() not in taken:
+                return cand
+        return ""
 
 
 ROOMS: Dict[str, Room] = {}
@@ -793,6 +816,21 @@ async def presenter_loop(ws: WebSocket, room: Room):
             room.presenters.remove(ws)
 
 
+def clean_name(raw: Any) -> str:
+    """Display names: printable characters only, single spaces, at most NAME_MAX characters."""
+    if not isinstance(raw, str):
+        return ""
+    s = unicodedata.normalize("NFC", raw[:200])
+    s = "".join(ch for ch in s if unicodedata.category(ch)[0] != "C")
+    return " ".join(s.split())[:NAME_MAX].strip()
+
+
+def clean_avatar(raw: Any) -> Optional[int]:
+    if isinstance(raw, bool) or not isinstance(raw, int) or not 0 <= raw <= AVATAR_MAX:
+        return None
+    return raw
+
+
 def make_pseudonym(room: Room):
     used = {(p.adj, p.noun, p.num) for p in room.people.values()}
     rnd = random.SystemRandom()
@@ -871,8 +909,11 @@ async def participant_loop(ws: WebSocket, room: Room, pid: str):
                     await send(ws, {"t": "error", "code": "full"})
                     continue
                 group = "a" if msg.get("group") == "a" else "i"
+                lvl = "p" if msg.get("lvl") == "p" else "y"
                 adj, noun, num = make_pseudonym(room)
-                me = Participant(secrets.token_urlsafe(12), group, adj, noun, num, room.assign_team(group))
+                me = Participant(secrets.token_urlsafe(12), group, adj, noun, num, room.assign_team(group, lvl),
+                                 lvl=lvl, name=room.unique_name(clean_name(msg.get("name"))),
+                                 av=clean_avatar(msg.get("av")))
                 me.ws = ws
                 room.people[me.pid] = me
                 room.roster_dirty = True

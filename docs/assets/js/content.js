@@ -25,15 +25,27 @@
     orcid: '0000-0002-9652-6415',
     web: 'utkukose.com',
     repo: 'https://github.com/utkukose/final-say-NB-workshop',
+    developer: 'SDÜ AIARC / YAZEM',
+    devLogo: 'assets/img/aiarc-logo.png',
     university: L('Göller Bölgesi Üniversitesi', 'Göller Bölgesi University')
   };
 
+  /* Comparisons use two groups. Managers and staff of a group are counted together. */
   const GROUPS = {
-    a: { label: L('Akademik yönetici', 'Academic manager'), short: L('Akademik', 'Academic'),
-      hint: L('Dekan, enstitü ya da yüksekokul müdürü, bölüm başkanı ve yardımcıları', 'Deans, directors of schools and institutes, heads of department and their deputies') },
-    i: { label: L('İdari yönetici', 'Administrative manager'), short: L('İdari', 'Administrative'),
-      hint: L('Daire başkanı, fakülte sekreteri, şube müdürü ve diğer idari yöneticiler', 'Heads of administrative departments, faculty secretaries, branch managers and other administrators') }
+    a: { label: L('Akademik', 'Academic'), short: L('Akademik', 'Academic') },
+    i: { label: L('İdari', 'Administrative'), short: L('İdari', 'Administrative') }
   };
+  /* Roles offered on the phone when joining: g is the group, lvl tells managers (y) from staff (p). */
+  const ROLES = [
+    { id: 'ay', g: 'a', lvl: 'y', label: L('Akademik yönetici', 'Academic manager'),
+      hint: L('Dekan, enstitü ya da yüksekokul müdürü, bölüm başkanı ve yardımcıları', 'Deans, directors of schools and institutes, heads of department and their deputies') },
+    { id: 'ap', g: 'a', lvl: 'p', label: L('Akademik personel', 'Academic staff'),
+      hint: L('Öğretim üyesi, öğretim görevlisi ve araştırma görevlisi', 'Faculty members, lecturers and research assistants') },
+    { id: 'iy', g: 'i', lvl: 'y', label: L('İdari yönetici', 'Administrative manager'),
+      hint: L('Daire başkanı, fakülte sekreteri, şube müdürü ve diğer idari yöneticiler', 'Heads of administrative departments, faculty secretaries, branch managers and other administrators') },
+    { id: 'ip', g: 'i', lvl: 'p', label: L('İdari personel', 'Administrative staff'),
+      hint: L('Şef, memur, bilgisayar işletmeni, teknisyen ve diğer idari personel', 'Section chiefs, officers, clerks, technicians and other administrative staff') }
+  ];
 
   /* The cast: fictional people of Göller Bölgesi Üniversitesi and Yazman itself. Looks are fixed so
      that the same person always appears the same way. */
@@ -99,9 +111,18 @@
     joinOr: L('ya da adrese gidip oda kodunu yazınız', 'or open the address and enter the room code'),
     room: L('Oda', 'Room'),
     participants: L('katılımcı', 'participants'),
-    noData: L('Ad, e-posta ya da parola istenmez. Veriler yalnızca oturum boyunca bellekte tutulur.', 'No name, e-mail or password is requested. Data stays in memory only for the session.'),
+    noData: L('E-posta ya da parola istenmez. Görünen ad olarak takma ad kullanabilirsiniz. Veriler yalnızca oturum boyunca bellekte tutulur.', 'No e-mail or password is requested. You can use a nickname as your display name. Data stays in memory only for the session.'),
     chooseGroup: L('Görevinizi seçiniz', 'Choose your role'),
-    youAre: L('Takma adınız', 'Your pseudonym'),
+    profileTitle: L('Adınızı ve avatarınızı seçiniz', 'Choose your name and avatar'),
+    nameLabel: L('Görünen ad', 'Display name'),
+    namePh: L('Örneğin Ayşe K.', 'For example Ayşe K.'),
+    nameHint: L('Bu ad, sunum ekranında görünür. Boş bırakırsanız size otomatik bir takma ad verilir.', 'This name appears on the presentation screen. If you leave it empty, you get an automatic nickname.'),
+    avatarLabel: L('Avatar', 'Avatar'),
+    moreAvatars: L('Başka avatarlar göster', 'Show other avatars'),
+    changeRole: L('Görevi değiştir', 'Change role'),
+    namesHidden: L('Adlar gizli', 'Names hidden'),
+    developedBy: L('Geliştiren', 'Developed by'),
+    youAre: L('Görünen adınız', 'Your display name'),
     enterCode: L('Oda kodunu yazınız', 'Enter the room code'),
     join: L('Katıl', 'Join'),
     watch: L('Sunum ekranını izleyiniz.', 'Please watch the main screen.'),
@@ -235,8 +256,8 @@
     yourAnswer: L('Yanıtınız', 'Your answer'),
     youAreIn: L('Masadaki yeriniz hazır.', 'Your seat at the table is ready.'),
     yourTeam: L('Takımınız', 'Your team'),
-    teamNote: L('Takımlar katılım sırasında oluşturulur: Akademik ve idari yöneticiler iki takıma dengeli olarak dağıtılır.', 'Teams form as people join: Academic and administrative managers are split evenly between the two teams.'),
-    rolesTitle: L('Akademik ve idari yöneticiler', 'Academic and administrative managers'),
+    teamNote: L('Takımlar katılım sırasında oluşturulur: Akademik ve idari katılımcılar iki takıma dengeli olarak dağıtılır.', 'Teams form as people join: Academic and administrative participants are split evenly between the two teams.'),
+    rolesTitle: L('Akademik ve idari katılımcılar', 'Academic and administrative participants'),
     rolesHidden: L('Karşılaştırma, iki grupta da en az beş katılımcı olduğunda gösterilir.', 'The comparison appears when both groups have at least five participants.'),
     accShort: L('doğru yanıt', 'correct answers'),
     accRate: L('Doğru yanıt oranı', 'Share of correct answers'),
@@ -726,7 +747,7 @@
   const TIMERS = { map: 150, 'sug:q': 30, alloc: 90, gov: 90 };
 
   root.KARAR_CONTENT = {
-    L: L, APP: APP, GROUPS: GROUPS, TEAMS: TEAMS, CAST: CAST, SECTIONS: SECTIONS, UI: UI, CARDS: CARDS, MASK: MASK,
+    L: L, APP: APP, GROUPS: GROUPS, ROLES: ROLES, TEAMS: TEAMS, CAST: CAST, SECTIONS: SECTIONS, UI: UI, CARDS: CARDS, MASK: MASK,
     CRISES: CRISES, ACTORS: ACTORS, ALLOC_REVEAL: ALLOC_REVEAL, PROFILES: PROFILES, BADGES: BADGES, RULES: RULES,
     PSEUDO: PSEUDO, LECTURES: LECTURES, STAGES: STAGES, SOURCES_KVKK: SOURCES_KVKK, MAP: MAP, SUG: SUG, GOV: GOV, TIMERS: TIMERS
   };

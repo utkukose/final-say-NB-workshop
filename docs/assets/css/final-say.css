@@ -500,6 +500,18 @@ body.participant { font-size: 16px; min-height: 100vh; }
 .gbtn span { font-size: 0.82em; color: var(--chalk-2); }
 .gbtn.ga { border-color: var(--ga-dark); }
 .gbtn.gi { border-color: var(--gi-dark); }
+.fld { display: flex; flex-direction: column; gap: 0.45em; margin-top: 1.1em; }
+.fld-k { font-weight: 700; font-size: 0.9em; }
+.fld-hint { margin-top: 0.45em; }
+.name-in { font: inherit; font-size: 1.15em; width: 100%; padding: 0.7em 0.8em; border-radius: 8px; border: 2px solid var(--felt-line); background: var(--felt-2); color: var(--chalk); }
+.name-in:focus { outline: none; border-color: var(--brass); }
+.av-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55em; }
+.av-opt { padding: 0.3em; border-radius: 12px; border: 2px solid var(--felt-line); background: var(--felt-2); line-height: 0; }
+.av-opt.on { border-color: var(--brass); background: rgba(180, 35, 47, 0.08); box-shadow: inset 0 0 0 2px var(--brass); }
+.av-opt:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.av-opt .av-pawn { display: block; width: 100%; height: auto; }
+.av-more { align-self: flex-start; padding: 0.55em 0.9em; font-size: 0.9em; }
+.join-go { margin-top: 1.3em; }
 .watch { display: flex; gap: 0.5em; margin-bottom: 1em; }
 .watch-dot { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--brass); animation: dots 1.4s infinite; }
 .watch-dot:nth-child(2) { animation-delay: 0.2s; }
@@ -833,6 +845,13 @@ svg.pawn { display: block; flex: none; }
 .cover { position: relative; }
 .cover-strip { grid-column: 1 / -1; display: flex; align-items: center; gap: 1em; min-width: 0; padding-bottom: 0.4em; }
 .cover-strip:empty { display: none; }
+.cover-side { display: flex; flex-direction: column; align-items: center; gap: 1.1em; }
+.devmark { display: flex; align-items: center; gap: 0.8em; }
+.devmark .dm-logo { height: 3.6em; width: auto; flex: none; }
+.devmark .dm-text { display: flex; flex-direction: column; line-height: 1.25; }
+.devmark .dm-text b { font-size: 0.95em; }
+.devmark.small { gap: 0.6em; margin-top: 0.35em; }
+.devmark.small .dm-logo { height: 2.6em; }
 .cs-pawns { display: flex; gap: 5px; flex-wrap: nowrap; overflow: hidden; }
 .cs-pawns svg.pawn { width: 2.3em; height: 2.3em; }
 .cs-n { color: var(--chalk-2); white-space: nowrap; font-weight: 700; }

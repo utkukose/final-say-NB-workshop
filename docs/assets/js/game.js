@@ -55,7 +55,8 @@
   };
   const BACKS = ['8e1b2b', 'b8323f', '3d3d3d', '5c5c5c', '7f7f7f', 'a6a6a6', 'cfcfcf', '6b1420'];
   function lookFor(p) {
-    const key = p ? (p.adj + '-' + p.noun + '-' + p.num) : 'guest';
+    const chosen = !!p && typeof p.av === 'number';
+    const key = chosen ? 'av-' + p.av : (p ? (p.adj + '-' + p.noun + '-' + p.num) : 'guest');
     const r = X.K.rng(X.seedFor('pawn', key));
     const pick = function (a) { return a[Math.floor(r() * a.length) % a.length]; };
     const odd = r() < 0.15;
@@ -71,7 +72,7 @@
       nose: pick(LOOK.nose),
       body: pick(LOOK.body),
       cloth: pick(LOOK.cloth),
-      back: BACKS[((p && p.adj) || 0) % BACKS.length]
+      back: BACKS[(chosen ? p.av : ((p && p.adj) || 0)) % BACKS.length]
     };
   }
   const avatarCache = {};

@@ -68,8 +68,10 @@
   }
   function num(n, d) { const s = Number(n).toFixed(d || 0); return I.lang === 'tr' ? s.replace('.', ',') : s; }
 
+  /* The name a participant chose, or the automatic nickname when none was chosen or names are hidden. */
   function pseudo(p) {
     if (!p) return '';
+    if (p.name && !(root.KARAR && root.KARAR.hideNames)) return p.name;
     return I.t(C.PSEUDO.adj[p.adj % C.PSEUDO.adj.length]) + ' ' + I.t(C.PSEUDO.noun[p.noun % C.PSEUDO.noun.length]) + ' ' + p.num;
   }
 
@@ -204,7 +206,7 @@
   function rolesOK() { return roles.a >= roles.min && roles.i >= roles.min; }
 
   root.KARAR = {
-    roles: roles, rolesOK: rolesOK,
+    roles: roles, rolesOK: rolesOK, hideNames: false,
     C: C, K: K, I: I, el: el, clear: clear, pct: pct, fmt: fmt, pc: pc, shares: shares, num: num, pseudo: pseudo, liveBase: liveBase,
     joinUrl: joinUrl, shortJoin: shortJoin, appBase: appBase, onPages: onPages, qrSvg: qrSvg,
     Live: Live, api: api, store: store, seedFor: seedFor

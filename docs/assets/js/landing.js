@@ -31,7 +31,8 @@
           el('h1', { text: I.t(C.APP.name) }),
           el('p', { class: 'lead', text: I.t(C.APP.title) + ': ' + I.t(C.APP.subtitle) }),
           el('p', { class: 'cover-tag', text: I.t(C.APP.tagline) }),
-          el('p', { text: I.t(DESC) })
+          el('p', { text: I.t(DESC) }),
+          ui.devMark()
         ]),
         el('div', { class: 'land-actions' }, ACTIONS.map(function (a, i) {
           return el('a', { class: 'btn' + (i === 0 ? ' primary' : ''), href: a[0] }, [I.t(a[1]), el('span', { text: I.t(a[2]) })]);
@@ -49,6 +50,7 @@
         el('span', { text: I.ui('trainer') + ': ' + C.APP.presenter + ', ' + I.t(C.APP.position) }),
         el('a', { href: 'https://orcid.org/' + C.APP.orcid, target: '_blank', rel: 'noopener', text: 'ORCID ' + C.APP.orcid }),
         el('a', { href: 'https://' + C.APP.web, target: '_blank', rel: 'noopener', text: C.APP.web }),
+        el('span', { text: I.ui('developedBy') + ': ' + C.APP.developer }),
         el('a', { href: C.APP.repo, target: '_blank', rel: 'noopener', text: 'GitHub' }),
         el('span', { text: I.lang === 'en' ? 'All institutions, people and numbers in the scenarios are fictional.' : 'Senaryolardaki kurum, kişi ve numaralar kurgusaldır.' })
       ])
