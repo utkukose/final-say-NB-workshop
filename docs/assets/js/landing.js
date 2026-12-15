@@ -9,11 +9,13 @@
     'Son Karar, üretken yapay zekânın yönetsel süreçlerdeki katkısını, sınırlarını ve sorumluluk boyutunu ele alan canlı bir eğitim uygulamasıdır. Katılımcılar telefonlarıyla masaya oturur ve yönetim işlerini katkı ile risk açısından bir haritaya yerleştirir. Ardından Yazman adlı deterministik üretken YZ simülatörünün önerilerinin kararlarını nasıl etkilediğini kendi verileri üzerinden görürler. Bir krizde sorumluluğu paylaştırır, seçtikleri yönetişim önlemlerinin altı aylık sonuçlarını da projeksiyonda izlerler.',
     'A live training application on the contribution, limits and accountability of generative AI in administrative processes. Participants take a seat at the table with their phones and place management tasks on a map of contribution and risk. They see in their own data how the suggestions of Yazman, a deterministic generative AI simulator, shape their decisions, share out responsibility in a crisis and watch the six-month consequences of the governance measures they choose on the projector.'
   );
+  const saved = (function () { try { return !!X.store('karar.presenter'); } catch (e) { return false; } })();
   const ACTIONS = [
-    ['present.html', C.UI.present, L('Projeksiyon ekranında açılır ve canlı bir oda oluşturur', 'Projector screen; opens a live room')],
+    ['present.html?new=1', C.UI.newSession, L('Projeksiyon ekranında açılır ve yeni bir oda oluşturur', 'Projector screen; opens a new live room')]
+  ].concat(saved ? [['present.html', C.UI.resumeSession, L('Bu bilgisayarda açık kalan oturuma devam eder', 'Continues the session left open on this computer')]] : []).concat([
     ['join.html', C.UI.joinRoom, L('Telefonla katılım', 'Join from a phone')],
     ['solo.html', C.UI.solo, L('Yazman atölyesi, görev haritası ve maskeleme', 'Yazman lab, task map and masking')]
-  ];
+  ]);
   let ctl = null;
   function render() {
     if (ctl) ctl.skip();

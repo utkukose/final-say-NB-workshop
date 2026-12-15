@@ -655,6 +655,15 @@ async def flusher():
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", "POST"], allow_headers=["*"])
 
 
+@app.middleware("http")
+async def revalidate_static(request, call_next):
+    """Browsers check pages and assets again on every load, so an update reaches every phone at once."""
+    response = await call_next(request)
+    if not request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 def new_code() -> str:
     rnd = random.SystemRandom()
     for _ in range(2000):

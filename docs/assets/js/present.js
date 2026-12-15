@@ -359,6 +359,7 @@
       ['1–5', L('Senaryo seç (Yazman iş başında, görev adımı); sürüm aç (beş seed değeri)', 'Choose scenario (Yazman at work, task step); open a version (five seed values)')], ['C', L('Karşılaştırma: Talimatlar farklı olsaydı', 'Compare: different instructions')], ['L', L('Dil', 'Language')],
       ['+', L('Süreye 15 saniye ekle', 'Add 15 seconds')], ['M', L('Sesi aç ya da kapat', 'Sound on or off')],
       ['A', L('Katılımcıların seçtiği adları gizle ya da göster', 'Hide or show the names chosen by participants')],
+      ['E', L('Oturumu bitir ve yeni oturum aç', 'End the session and open a new one')],
       ['Q', L('Katılım kodu', 'Join code')], ['F', L('Tam ekran', 'Full screen')], ['X', L('Oturumu sıfırla', 'Reset the session')]
     ];
     showOverlay(el('div', { class: 'ov-card help' }, [
@@ -369,6 +370,12 @@
   function fullscreen() {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
     else document.exitFullscreen && document.exitFullscreen();
+  }
+  /* Ends the room on this computer and opens a new one with a new code. */
+  function endSession() {
+    if (!window.confirm(I.ui('endConfirm'))) return;
+    try { X.store('karar.presenter', null); if (S.room) X.store('karar.state.' + S.room, null); } catch (e) { /* storage unavailable */ }
+    location.href = 'present.html?new=1&lang=' + I.lang;
   }
   function resetSession() {
     const msg = I.lang === 'en' ? 'Reset all answers and scores in this room?' : 'Bu odadaki tüm yanıtlar ve puanlar sıfırlansın mı?';
@@ -392,6 +399,7 @@
     else if (k === '+' || k === '=') extendTimer();
     else if (k === 'm' || k === 'M') toggleSound();
     else if (k === 'a' || k === 'A') toggleNames();
+    else if (k === 'e' || k === 'E') endSession();
     else if (view && view.key) view.key(k.toLowerCase());
   });
   document.addEventListener('karar:lang', function () { mount(); });
@@ -1604,7 +1612,7 @@
       X.qrSvg(C.APP.repo, 'qr'),
       el('div', { class: 'jc-hint', text: I.ui('sourceCode') }),
       el('div', { class: 'jc-url', text: C.APP.repo.replace('https://', '') })
-    ])]));
+    ]), el('button', { type: 'button', class: 'btn ghost end-btn', onclick: endSession, text: I.ui('endSession') })]));
     return { el: root };
   };
 

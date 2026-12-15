@@ -144,7 +144,7 @@ body.presenter #app { height: 100vh; display: grid; grid-template-rows: auto 1fr
 .jc-off { font-weight: 700; }
 
 /* cover */
-.cover { display: grid; grid-template-columns: 1fr auto; grid-template-rows: minmax(0, 1fr) auto; align-items: center; gap: 0.6em 3em; padding: 0 1em; }
+.cover { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto; align-items: center; gap: 0.6em 3em; padding: 0 1em; }
 .cover-mark { display: flex; align-items: center; gap: 0.6em; color: var(--brass); margin-bottom: 1.6em; }
 .cover-mark .logo { width: 5.6em; height: 2.3em; }
 .cover-app { font-weight: 800; font-size: 1.6em; color: var(--chalk); }
@@ -1297,3 +1297,6 @@ svg.pawn { display: block; flex: none; }
   .tok { animation: none; }
   .hb-fill, .draw-needle { transition: none; }
 }
+
+.end-btn { font-size: 0.8em; padding: 0.5em 1.1em; opacity: 0.75; }
+.end-btn:hover, .end-btn:focus-visible { opacity: 1; }
