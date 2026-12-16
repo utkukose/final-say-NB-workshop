@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="docs/assets/img/aiarc-logo.png" alt="SDÜ AIARC / YAZEM" height="72">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/img/aiarc-logo-dark.png">
+  <img src="docs/assets/img/aiarc-logo.png" alt="SDÜ AIARC / YAZEM" height="72">
+</picture>
 
 # Son Karar (Final Say)
 
@@ -161,7 +164,7 @@ Kose, U. (2026). *Final Say (Son Karar): A live, gamified workshop on generative
 
 ## Lisans
 
-Karakterler, DiceBear ile Draftbit'in CC BY 4.0 lisanslı Personas tasarımlarından üretilmektedir. Kod MIT Lisansı (`LICENSE`), atölye içeriği ise Creative Commons Atıf 4.0 Uluslararası Lisansı (`LICENSE-CONTENT`) ile yayımlanmaktadır. Üçüncü taraf bileşenler ve lisansları `THIRD_PARTY_NOTICES.md` dosyasında listelenmiştir. SDÜ AIARC / YAZEM logosu (`docs/assets/img/aiarc-logo.png`) merkeze aittir ve bu lisansların kapsamında değildir.
+Karakterler, DiceBear ile Draftbit'in CC BY 4.0 lisanslı Personas tasarımlarından üretilmektedir. Kod MIT Lisansı (`LICENSE`), atölye içeriği ise Creative Commons Atıf 4.0 Uluslararası Lisansı (`LICENSE-CONTENT`) ile yayımlanmaktadır. Üçüncü taraf bileşenler ve lisansları `THIRD_PARTY_NOTICES.md` dosyasında listelenmiştir. SDÜ AIARC / YAZEM logosu (`docs/assets/img/aiarc-logo.png` ve koyu tema sürümü `docs/assets/img/aiarc-logo-dark.png`) merkeze aittir ve bu lisansların kapsamında değildir.
 
 ## Bu sayfada atıf yapılan kaynaklar
 

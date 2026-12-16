@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="docs/assets/img/aiarc-logo.png" alt="SDÜ AIARC / YAZEM" height="72">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/img/aiarc-logo-dark.png">
+  <img src="docs/assets/img/aiarc-logo.png" alt="SDÜ AIARC / YAZEM" height="72">
+</picture>
 
 # Final Say (Son Karar)
 
@@ -161,7 +164,7 @@ Kose, U. (2026). *Final Say (Son Karar): A live, gamified workshop on generative
 
 ## License
 
-The characters are generated with DiceBear from the Personas designs by Draftbit, licensed under CC BY 4.0. The code is released under the MIT License (`LICENSE`). The workshop content is released under the Creative Commons Attribution 4.0 International License (`LICENSE-CONTENT`). Third-party components and their licenses are listed in `THIRD_PARTY_NOTICES.md`. The SDÜ AIARC / YAZEM logo (`docs/assets/img/aiarc-logo.png`) belongs to the center and is not covered by these licenses.
+The characters are generated with DiceBear from the Personas designs by Draftbit, licensed under CC BY 4.0. The code is released under the MIT License (`LICENSE`). The workshop content is released under the Creative Commons Attribution 4.0 International License (`LICENSE-CONTENT`). Third-party components and their licenses are listed in `THIRD_PARTY_NOTICES.md`. The SDÜ AIARC / YAZEM logo (`docs/assets/img/aiarc-logo.png` and its dark-theme version `docs/assets/img/aiarc-logo-dark.png`) belongs to the center and is not covered by these licenses.
 
 ## References cited on this page
 
