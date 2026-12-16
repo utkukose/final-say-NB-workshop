@@ -520,27 +520,33 @@
         el('p', { class: 'kicker', text: I.ui('govTitle') }),
         el('h1', { text: I.ui('govWait') }),
         loc.g.length ? el('div', { class: 'gpicked' }, loc.g.map(function (id) { return el('span', { text: measureLabel(id) }); })) : el('p', { class: 'muted', text: I.ui('noAnswer') }),
-        r ? el('div', { class: 'govme' }, [el('span', { text: I.ui('govYours') }), el('b', { text: r.data.overall + ' / 100' })]) : null,
+        r ? el('div', { class: 'govme' }, [el('span', { text: I.ui('govYours') }), el('b', { text: r.data.overall + ' / 100' })])
+          : (loc.g.length ? el('p', { class: 'muted', text: I.ui('govCounted') }) : null),
         r ? pointsBox(st.id) : null
       ], { cls: 'center' });
       return;
     }
     const closed = st.phase !== 'open' || timeUp();
     const full = loc.g.length >= C.GOV.pick;
-    P.pending = function () { if (!P.local[sentKey(st.id, 'open')] && loc.g.length === C.GOV.pick) { send(st.id, { g: loc.g }); P.local[sentKey(st.id, 'open')] = true; } };
+    P.pending = function () { flush(st.id); };
     frame([
       el('p', { class: 'kicker', text: I.ui('govTitle') }),
       el('h1', { class: 'q', text: I.ui('govHelp') }),
       el('div', { class: 'glist' }, C.GOV.measures.map(function (m) {
         const on = loc.g.indexOf(m.id) >= 0;
         return el('button', { type: 'button', class: 'gopt' + (on ? ' on' : ''), disabled: closed || (!on && full) ? true : null,
-          onclick: function () { const k = loc.g.indexOf(m.id); if (k >= 0) loc.g.splice(k, 1); else if (loc.g.length < C.GOV.pick) loc.g.push(m.id); render(); } },
+          onclick: function () {
+            const k = loc.g.indexOf(m.id);
+            if (k >= 0) loc.g.splice(k, 1); else if (loc.g.length < C.GOV.pick) loc.g.push(m.id);
+            sendSoon(st.id, { g: loc.g.slice() });
+            P.local[sentKey(st.id)] = true;
+            buzz(8);
+            render();
+          } },
           [el('b', { text: I.t(m.t) }), el('span', { text: I.t(m.d) })]);
       })),
       el('div', { class: 'remain' + (full ? ' full' : '') }, [el('span', { text: I.ui('govChosen') }), el('b', { text: loc.g.length + ' / ' + C.GOV.pick })]),
-      el('button', { type: 'button', class: 'btn primary wide', disabled: full && !closed ? null : true,
-        onclick: function () { send(st.id, { g: loc.g }); P.local[sentKey(st.id, 'open')] = true; render(); }, text: I.ui('send') }),
-      sentNote(st.id)
+      P.local[sentKey(st.id)] && loc.g.length ? el('p', { class: 'sentnote', text: I.ui('govSaved') }) : el('p', { class: 'muted small', text: I.ui('govAuto') })
     ]);
   };
 

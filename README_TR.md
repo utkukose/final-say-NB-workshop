@@ -51,7 +51,7 @@ Konu anlatımı ve etkinlikler bu uygulama üzerinden yürütülür. Katılımc�
 
 **Hata kimin?** Bir olay kartı, Yazman'ın hazırladığı bir yazının kontrol edilmeden imzalandığını bildirir. Yazıda var olmayan bir madde ve yanlış bir son tarih bulunmaktadır. Katılımcılar 100 sorumluluk puanını YZ aracı, firma, bilgi işlem birimi, personel, imzalayan yönetici ve kurum arasında paylaştırır. Ardından konu anlatımında, YZ aracına verilen payın hukukta neden karşılığı olmadığı açıklanır [9].
 
-**Altı ay sonra.** Her katılımcı, birimi için üç yönetişim önlemi seçer. Deterministik bir simülasyon, her takımın seçimlerini altı aylık olaylardan geçirir ve kazanılan zamanı, olayları, personel güvenini ve mevzuat uyumunu gösterir. Üç önlemle hiçbir birim altı ayı sorunsuz tamamlayamaz. Bu sonuç, yönetişimin bir paket olduğunu anlatan bölüme geçişi sağlar.
+**Altı ay sonra.** Her katılımcı, birimi için üç yönetişim önlemi seçer. Seçimler yapıldıkça kaydedilir. Süre dolduğunda tamamlanmamış seçimler de takımın önlemlerinin belirlenmesinde dikkate alınır. Deterministik bir simülasyon, her takımın seçimlerini altı aylık olaylardan geçirir ve kazanılan zamanı, olayları, personel güvenini ve mevzuat uyumunu gösterir. Üç önlemle hiçbir birim altı ayı sorunsuz tamamlayamaz. Bu sonuç, yönetişimin bir paket olduğunu anlatan bölüme geçişi sağlar.
 
 Atölye için geliştirilen deterministik üretken YZ simülatörü **Yazman**, oturum boyunca bir karakter olarak sahnededir. Yazman metni projeksiyonda token token yazar, gerçekçi hatalar üretir ve her zaman kendinden emindir. Yazman bir dil modeli kullanmaz ve hiçbir veriyi dışarıya göndermez.
 
@@ -138,9 +138,11 @@ Beş senaryo birlikte, her dilde 1,36 milyonu aşkın farklı metne olanak verme
 - `docs/` klasörü web uygulamasını içerir. Uygulama düz HTML, CSS ve JavaScript ile yazılmıştır ve GitHub Pages üzerinden yayımlanır.
 - `server/` klasörü küçük bir FastAPI uygulamasını içerir. Bu uygulama, projeksiyonu ve telefonları WebSocket ile birbirine bağlar ve aynı web uygulamasını sunar.
 - Sorular, görseller ve altı aylık simülasyonun kuralları tek bir içerik dosyasında tutulur. Projeksiyon kuralları açıklama adımında sunucuya gönderir. Sunucu ve tarayıcı aynı değerlendirme işlevini çalıştırır ve bu eşitlik, üç önlemin 56 olası seçiminin tamamında sınanmıştır.
+- Bir takımın önlemleri, takımda en çok seçilen üç önlemdir. Takım üçten az farklı önlem seçtiyse liste, salonda en çok seçilen önlemlerle tamamlanır.
 - Akademik ve idari katılımcıların karşılaştırması, iki grupta da en az beş katılımcı olduğunda gösterilir. Böylece hiç kimse tek başına öne çıkarılmaz.
 - Salonun haritası, yanıt süresi sona erdikten sonra açılır. Böylece erken yerleştirmeler diğer katılımcıları yönlendirmez.
 - E-posta ya da parola istenmez. Görünen ad isteğe bağlıdır ve takma ad olabilir. Adını boş bırakan katılımcılara *Dikkatli Mühür 27* gibi rastgele takma adlar verilir. Eğitmen, `A` tuşuyla katılımcıların seçtiği adların yerine bu takma adları istediği anda gösterebilir. Canlı sunucu yanıtları yalnızca bellekte tutar ve bir odayı oluşturulmasından on saat sonra siler.
+- `/api/rooms/<kod>/export?key=<sunum anahtarı>` adresinden alınan veri dosyası, odanın toplu sonuçlarını ve iki yönetim haritasına ait anonim bir kaydı içerir. Bu kayıt, her katılımcının başlangıç ve kapanış yerleştirmelerini rastgele bir kodla eşleştirir. Böylece değişim aynı kişiler üzerinden ölçülebilir. Kayıtta ad bulunmaz. Katılımcının grubu ve grup içindeki görevi, ancak her birinde en az beş katılımcı bulunduğunda kayda eklenir. Sunum anahtarı, sunum yapılan bilgisayarın tarayıcısında saklanır.
 - Sunucu, geri sayım bittiğinde kısa bir tolerans süresinin ardından yanıt adımını kapatır.
 - Ses efektleri tarayıcıda sentezlenir. Herhangi bir ses dosyası yüklenmez.
 - Canlı sunucuya erişilemezse projeksiyon çevrimdışı salon moduna geçer ve salon el kaldırarak yanıt verir.

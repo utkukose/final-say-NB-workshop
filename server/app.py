@@ -44,6 +44,7 @@ STREAK_BADGE = 5
 N_ADJ, N_NOUN = 16, 16
 MAP_MIN = 6
 GOV_BADGE = 60
+CELL_MIN = 5
 
 
 # --------------------------------------------------------------------------- #
@@ -60,6 +61,7 @@ class Participant:
         self.adj, self.noun, self.num = adj, noun, num
         self.name = name
         self.av = av
+        self.code = ""
         self.ws: Optional[WebSocket] = None
         self.answers: Dict[str, Any] = {}
         self.points: Dict[str, int] = {}
@@ -123,6 +125,15 @@ class Room:
         self.board_ranks: Dict[str, Dict[str, int]] = {}
         self.board_seq: List[str] = []
         self.sug_keys: Dict[str, Dict[str, int]] = {}
+        self.refs: Dict[str, str] = {}
+
+    def anon_code(self) -> str:
+        """A random code that links a participant's answers in the data export without identifying them."""
+        used = {p.code for p in self.people.values()}
+        while True:
+            code = secrets.token_hex(3)
+            if code not in used:
+                return code
 
     def timer_info(self) -> Optional[Dict[str, Any]]:
         tm, st = self.timer, self.stage
@@ -426,10 +437,16 @@ def gov_run(picks: List[str], rules: Dict[str, Any]) -> Dict[str, Any]:
     return {"overall": rhu(sum(parts) / 4), "parts": parts, "tl": tl, "z": s["z"], "o": s["o"]}
 
 
-def team_picks(counts: Dict[str, int], measures: List[str], k: int) -> List[str]:
+def team_picks(counts: Dict[str, int], measures: List[str], k: int, fill: Optional[Dict[str, int]] = None) -> List[str]:
+    """A team's measures are its k most chosen ones. If the team chose fewer than k different measures,
+    the room's most chosen measures complete the list."""
     order = {m: i for i, m in enumerate(measures)}
-    ranked = sorted((m for m in measures if counts.get(m, 0) > 0), key=lambda m: (-counts.get(m, 0), order[m]))
-    return ranked[:k]
+    def ranked(c: Dict[str, int], skip: List[str]) -> List[str]:
+        return sorted((m for m in measures if c.get(m, 0) > 0 and m not in skip), key=lambda m: (-c.get(m, 0), order[m]))
+    out = ranked(counts, [])[:k]
+    if out and len(out) < k and fill:
+        out += ranked(fill, out)[:k - len(out)]
+    return out
 
 
 def score_gov(room: Room, sid: str, key: Dict[str, Any]) -> Dict[str, Any]:
@@ -449,7 +466,7 @@ def score_gov(room: Room, sid: str, key: Dict[str, Any]) -> Dict[str, Any]:
     agg = agg_gov(room, sid)
     teams = {}
     for tk, tm in agg["teams"].items():
-        picks = team_picks(tm["counts"], rules["measures"], k)
+        picks = team_picks(tm["counts"], rules["measures"], k, agg["counts"])
         teams[tk] = dict(gov_run(picks, rules), picks=picks, n=tm["n"]) if len(picks) == k else {"picks": picks, "n": tm["n"]}
     agg["teamRuns"] = teams
     return agg
@@ -692,6 +709,57 @@ async def room_info(code: str):
     return {"exists": bool(room), "n": len(room.people) if room else 0}
 
 
+def paired_maps(room: Room) -> Dict[str, Any]:
+    """Each participant's placements on every map, under a random code and without names, so that the
+    change between the opening and the closing map can be measured within the same people. The group and
+    the role are included only when every group, and every role within a group, has at least CELL_MIN people."""
+    sids = [sid for sid, typ in room.types.items() if typ == "map"]
+    people = []
+    for p in room.people.values():
+        maps = {}
+        for sid in sids:
+            pl = (p.answers.get(sid) or {}).get("p") or {}
+            if pl:
+                maps[sid] = {tid: list(xy) for tid, xy in pl.items()}
+        if maps:
+            people.append((p, maps))
+    groups: Dict[str, int] = {}
+    cells: Dict[str, int] = {}
+    for p, _ in people:
+        groups[p.group] = groups.get(p.group, 0) + 1
+        cells[p.group + p.lvl] = cells.get(p.group + p.lvl, 0) + 1
+    with_group = bool(groups) and min(groups.values()) >= CELL_MIN
+    with_role = with_group and min(cells.values()) >= CELL_MIN
+    rows = []
+    for p, maps in people:
+        row: Dict[str, Any] = {"k": p.code}
+        if with_group:
+            row["g"] = p.group
+        if with_role:
+            row["lvl"] = p.lvl
+        row["maps"] = maps
+        rows.append(row)
+    rows.sort(key=lambda r: r["k"])
+    changes = []
+    for to, start in room.refs.items():
+        if room.types.get(to) != "map" or room.types.get(start) != "map":
+            continue
+        both = [r for r in rows if start in r["maps"] and to in r["maps"]]
+        tasks: Dict[str, Dict[str, float]] = {}
+        for r in both:
+            for tid, (x2, y2) in r["maps"][to].items():
+                if tid in r["maps"][start]:
+                    x1, y1 = r["maps"][start][tid]
+                    t = tasks.setdefault(tid, {"n": 0, "sx": 0.0, "sy": 0.0})
+                    t["n"] += 1
+                    t["sx"] += x2 - x1
+                    t["sy"] += y2 - y1
+        changes.append({"from": start, "to": to, "n": len(both),
+                        "tasks": {tid: {"n": t["n"], "dx": round(t["sx"] / t["n"], 1), "dy": round(t["sy"] / t["n"], 1)}
+                                  for tid, t in tasks.items()}})
+    return {"stages": sids, "n": len(rows), "group": with_group, "role": with_role, "rows": rows, "changes": changes}
+
+
 @app.get("/api/rooms/{code}/export")
 async def export_room(code: str, key: str = Query(...)):
     room = ROOMS.get(code)
@@ -700,7 +768,8 @@ async def export_room(code: str, key: str = Query(...)):
     stages = {sid: aggregate(room, sid, typ, {"n": 4}) for sid, typ in room.types.items()}
     reveals = {sid: v.get("stats") for sid, v in room.reveal_keys.items()}
     return JSONResponse({"room": code, "created": room.created, "participants": room.roster(),
-                         "stages": stages, "reveals": reveals, "results": results_summary(room)})
+                         "stages": stages, "reveals": reveals, "results": results_summary(room),
+                         "paired": paired_maps(room)})
 
 
 # --------------------------------------------------------------------------- #
@@ -759,6 +828,9 @@ async def presenter_loop(ws: WebSocket, room: Room):
                 room.stage = {"id": str(st["id"])[:24], "type": str(st.get("type", ""))[:12],
                               "phase": str(st.get("phase", ""))[:12], "pub": st.get("pub") or {}}
                 room.types[room.stage["id"]] = room.stage["type"]
+                pub = room.stage["pub"]
+                if isinstance(pub, dict) and pub.get("ref"):
+                    room.refs[room.stage["id"]] = str(pub["ref"])[:24]
                 room.phase_t0.setdefault(room.stage["id"] + ":" + room.stage["phase"], time.time())
                 room.dirty = True
                 await to_people(room, {"t": "stage", "stage": room.stage, "timer": room.timer_info()})
@@ -811,6 +883,7 @@ async def presenter_loop(ws: WebSocket, room: Room):
                     await send(p.ws, p.me(len(room.people)))
                 room.reveal_keys.clear()
                 room.reveal_order.clear(); room.board_ranks.clear(); room.board_seq.clear()
+                room.refs.clear()
                 room.sug_keys.clear(); room.phase_t0.clear()
                 room.timer = None
                 room.dirty = True
@@ -923,6 +996,7 @@ async def participant_loop(ws: WebSocket, room: Room, pid: str):
                 me = Participant(secrets.token_urlsafe(12), group, adj, noun, num, room.assign_team(group, lvl),
                                  lvl=lvl, name=room.unique_name(clean_name(msg.get("name"))),
                                  av=clean_avatar(msg.get("av")))
+                me.code = room.anon_code()
                 me.ws = ws
                 room.people[me.pid] = me
                 room.roster_dirty = True

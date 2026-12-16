@@ -1218,7 +1218,7 @@
       const ag = (S.agg[st.id] || {}).teams || {};
       const out = [];
       ['m', 's'].forEach(function (tk) {
-        const picks = rv && rv.teamRuns && rv.teamRuns[tk] ? rv.teamRuns[tk].picks : G.teamPicks((ag[tk] || {}).counts);
+        const picks = rv && rv.teamRuns && rv.teamRuns[tk] ? rv.teamRuns[tk].picks : G.teamPicks((ag[tk] || {}).counts, (S.agg[st.id] || {}).counts);
         if (picks && picks.length === C.GOV.pick) out.push({ key: tk, label: I.t(C.TEAMS[tk].label), picks: picks });
       });
       return out;

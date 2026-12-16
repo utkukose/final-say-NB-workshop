@@ -312,6 +312,9 @@
     govHours: L('saat/ay', 'h/month'),
     govYours: L('Seçtiğiniz önlemlerle elde edilen sonuç', 'Outcome with your measures'),
     govWait: L('Altı aylık süreç sunum ekranında gösterilmektedir.', 'The units\' six months are on the main screen'),
+    govAuto: L('Seçimleriniz siz seçtikçe kaydedilir.', 'Your choices are saved as you make them.'),
+    govSaved: L('Seçimleriniz kaydedildi. Süre dolana kadar değiştirebilirsiniz.', 'Your choices are saved. You can change them until time runs out.'),
+    govCounted: L('Seçimleriniz takımınızın önlemlerinin belirlenmesinde dikkate alındı.', 'Your choices counted towards your team\'s measures.'),
     govPickManual: L('Çevrimdışı modda salonun seçtiği üç önleme tıklayınız.', 'In offline mode, click the three measures the room chose.'),
     demoTitle: L('Yazman iş başında', 'Yazman at work'),
     compassMap: L('Haritam', 'My map'),
@@ -748,7 +751,7 @@
   ];
 
   /* Answer windows in seconds. The presenter can add 15 seconds with the + key. */
-  const TIMERS = { map: 150, 'sug:q': 30, alloc: 90, gov: 90 };
+  const TIMERS = { map: 150, 'sug:q': 30, alloc: 90, gov: 180 };
 
   root.KARAR_CONTENT = {
     L: L, APP: APP, GROUPS: GROUPS, ROLES: ROLES, TEAMS: TEAMS, CAST: CAST, SECTIONS: SECTIONS, UI: UI, CARDS: CARDS, MASK: MASK,

@@ -285,11 +285,17 @@
       events: R.events.map(function (ev) { return { cases: ev.cases.map(function (c) { return { all: c.all, d: c.d }; }) }; })
     };
   }
-  function teamPicks(counts) {
+  /* A team's three measures: its most chosen ones. If the team chose fewer than three different measures,
+     the room's most chosen measures complete the list, as on the server. */
+  function teamPicks(counts, fill) {
     const ids = C.GOV.measures.map(function (m) { return m.id; });
-    return ids.filter(function (m) { return (counts || {})[m] > 0; })
-      .sort(function (a, b) { return (counts[b] - counts[a]) || (ids.indexOf(a) - ids.indexOf(b)); })
-      .slice(0, C.GOV.pick);
+    function ranked(c, skip) {
+      return ids.filter(function (m) { return (c || {})[m] > 0 && skip.indexOf(m) < 0; })
+        .sort(function (a, b) { return (c[b] - c[a]) || (ids.indexOf(a) - ids.indexOf(b)); });
+    }
+    const out = ranked(counts, []).slice(0, C.GOV.pick);
+    if (out.length && out.length < C.GOV.pick && fill) return out.concat(ranked(fill, out).slice(0, C.GOV.pick - out.length));
+    return out;
   }
 
   /* Confetti burst. */

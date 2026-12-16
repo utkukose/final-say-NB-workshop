@@ -51,7 +51,7 @@ The lecture and the activities run in this application. Participants join with t
 
 **Whose fault is it?** An event card reports that a letter drafted by Yazman was signed without being checked. It cited a non-existent article and gave a wrong deadline. Participants share 100 responsibility points among the AI tool, the vendor, the IT unit, the staff member, the manager who signed and the institution. The lecture then explains why the share given to the tool has no legal standing [9].
 
-**Six months later.** Each participant chooses three governance measures for their unit. A deterministic simulation runs each team's choices through six months of events and shows time saved, incidents, staff trust and compliance. No set of three measures gets through the six months without a problem, which leads to the lecture on governance as a package.
+**Six months later.** Each participant chooses three governance measures for their unit. Choices are saved as they are made. Choices left incomplete when time runs out also count towards the team's measures. A deterministic simulation runs each team's choices through six months of events and shows time saved, incidents, staff trust and compliance. No set of three measures gets through the six months without a problem, which leads to the lecture on governance as a package.
 
 Yazman (Turkish for "scribe"), a deterministic generative AI simulator built for the workshop, appears as a character throughout. It writes on the projector token by token, produces realistic errors and is always sure of itself. Yazman uses no language model and sends no data anywhere.
 
@@ -138,9 +138,11 @@ The five scenarios together allow more than 1.36 million distinct texts in each 
 - `docs/` holds the web application. It is plain HTML, CSS and JavaScript and is published with GitHub Pages.
 - `server/` holds a small FastAPI application. It connects the projector and the phones through WebSockets and serves the same web application.
 - The questions, the visuals and the rules of the six-month simulation are kept in one content file. The projector sends the rules with the reveal; the server and the browser run the same evaluator, which is checked for all 56 possible choices of three measures.
+- A team's measures are its three most chosen ones. If a team chose fewer than three different measures, the room's most chosen measures complete the list.
 - Comparisons between academic and administrative participants appear only when both groups have at least five participants, so that no one is singled out.
 - The room's map is revealed only after the answer window closes, so that early placements do not steer the others.
 - No e-mail address or password is requested. A display name is optional and can be a nickname. Participants who leave it empty receive a random nickname such as *Careful Seal 27*. The presenter can replace all chosen names with these nicknames at any time with the `A` key. The server keeps answers only in memory and forgets a room ten hours after it was created.
+- The data export of a room, `/api/rooms/<code>/export?key=<presenter key>`, holds the aggregate results and an anonymous record of the two management maps. The record links each participant's opening and closing placements under a random code, so that change can be measured within the same people. It contains no names. The participant's group, and the role within the group, are included only when each of them has at least five participants. The presenter key is kept in the presenter's browser.
 - The server closes each answer window when its countdown ends, with a short grace period.
 - Sound effects are synthesised in the browser. No audio file is loaded.
 - If the live server cannot be reached, the projector switches to an offline room mode and the room answers by show of hands.
