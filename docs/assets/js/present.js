@@ -27,7 +27,8 @@
   const S = {
     room: null, key: null, live: null, online: false, idx: 0, phase: {}, agg: {}, reveal: {},
     roster: { n: 0, a: 0, i: 0, online: 0 }, cases: {}, manual: {}, joined: [], summary: null,
-    stageStart: Date.now(), demo: { seed: 1, temp: 0.6 }, how: { seed: 1, temp: 1.0 }, seedsTemp: {}, timers: {}, pawns: [], shown: {}
+    stageStart: Date.now(), demo: { seed: 1, temp: 0.6 }, how: { seed: 1, temp: 1.0 }, seedsTemp: {}, timers: {}, pawns: [], shown: {},
+    ended: null, closing: null
   };
   let view = null;
   const $ = {};
@@ -56,13 +57,14 @@
     $.roomTxt = el('span', { class: 'st-room' });
     $.clock = el('span', { class: 'st-clock' });
     $.snd = el('span', { class: 'st-snd' });
+    $.endBtn = el('button', { type: 'button', class: 'bar-end', onclick: endSession });
     const head = el('header', { class: 'bar' }, [
       el('div', { class: 'brand' }, [ui.logo('logo'), $.brandName]),
       el('div', { class: 'where' }, [$.sec, $.title]),
       el('div', { class: 'status' }, [
         el('span', { class: 'st-live' }, [$.dot, $.liveTxt]),
         el('span', { class: 'st-people' }, [$.count, $.split]),
-        $.roomTxt, $.snd, $.clock
+        $.roomTxt, $.snd, $.clock, $.endBtn
       ])
     ]);
     $.main = el('main', { class: 'stage-host' });
@@ -100,6 +102,16 @@
   }
 
   function renderStatus() {
+    $.endBtn.textContent = I.ui('endSession');
+    $.endBtn.hidden = !!S.ended;
+    if (S.ended) {
+      const t = new Date();
+      $.dot.className = 'live-dot off';
+      $.liveTxt.textContent = I.ui('sessionEnded');
+      $.count.textContent = $.split.textContent = $.roomTxt.textContent = $.snd.textContent = '';
+      $.clock.textContent = String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0');
+      return;
+    }
     $.dot.className = 'live-dot ' + (S.online ? 'on' : (S.room ? 'wait' : 'off'));
     $.liveTxt.textContent = S.online ? I.ui('online') : (S.room ? I.ui('reconnecting').split(';')[0] : I.ui('offline'));
     $.count.textContent = S.room ? X.fmt(S.roster.n) + ' ' + I.ui('participants') : '';
@@ -135,6 +147,7 @@
   /* navigation and sync                                                 */
   /* ------------------------------------------------------------------ */
   function go(i) {
+    if (S.ended) return;
     if (view && view.destroy) view.destroy();
     const from = S.idx;
     S.idx = Math.max(0, Math.min(STAGES.length - 1, i));
@@ -176,6 +189,7 @@
     renderChrome();
   }
   function mount() {
+    if (S.ended) { endedScreen(); return; }
     X.clear($.main);
     const st = cur();
     const make = VIEWS[st.type];
@@ -197,7 +211,7 @@
     }
   }
   function push() {
-    if (!S.live) return;
+    if (!S.live || S.ended) return;
     const st = cur();
     S.live.send({ t: 'stage', stage: { id: st.id, type: st.type, phase: S.phase[st.id], pub: pubFor(st) } });
     if (view && view.needs) S.live.send({ t: 'need', ids: view.needs });
@@ -238,6 +252,7 @@
   }
   let lastSec = null;
   function timerLoop() {
+    if (S.ended) { $.ring.el.classList.add('hidden'); return; }
     const tl = timeLeft();
     $.ring.el.classList.toggle('hidden', !tl);
     if (!tl) { lastSec = null; return; }
@@ -280,6 +295,7 @@
     return { idx: S.idx, phase: S.phase, cases: cases, reveal: S.reveal, manual: S.manual, demo: S.demo, how: S.how, seedsTemp: S.seedsTemp, timers: S.timers, shown: S.shown };
   }
   function save() {
+    if (S.ended) return;
     X.store('karar.state.' + (S.room || 'offline'), snapshot());
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () { if (S.live) S.live.send({ t: 'save', blob: snapshot() }, true); }, 800);
@@ -331,6 +347,9 @@
         S.summary = m.data;
         if (view && view.summary) view.summary();
         break;
+      case 'closed':
+        if (!S.ended) markEnded();
+        break;
       case 'error':
         if (m.code === 'noroom' || m.code === 'badkey') {
           X.store('karar.presenter', null);
@@ -359,7 +378,7 @@
       ['1–5', L('Senaryo seç (Yazman iş başında, görev adımı); sürüm aç (beş seed değeri)', 'Choose scenario (Yazman at work, task step); open a version (five seed values)')], ['C', L('Karşılaştırma: Talimatlar farklı olsaydı', 'Compare: different instructions')], ['L', L('Dil', 'Language')],
       ['+', L('Süreye 15 saniye ekle', 'Add 15 seconds')], ['M', L('Sesi aç ya da kapat', 'Sound on or off')],
       ['A', L('Katılımcıların seçtiği adları gizle ya da göster', 'Hide or show the names chosen by participants')],
-      ['E', L('Oturumu bitir ve yeni oturum aç', 'End the session and open a new one')],
+      ['E', L('Oturumu bitir', 'End the session')],
       ['Q', L('Katılım kodu', 'Join code')], ['F', L('Tam ekran', 'Full screen')], ['X', L('Oturumu sıfırla', 'Reset the session')]
     ];
     showOverlay(el('div', { class: 'ov-card help' }, [
@@ -371,11 +390,65 @@
     if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
     else document.exitFullscreen && document.exitFullscreen();
   }
-  /* Ends the room on this computer and opens a new one with a new code. */
+  /* Ending a session: after confirmation the server closes the room, every phone shows that the session has
+     ended and the room code takes no new participants. This computer forgets the room and its saved state. */
   function endSession() {
-    if (!window.confirm(I.ui('endConfirm'))) return;
-    try { X.store('karar.presenter', null); if (S.room) X.store('karar.state.' + S.room, null); } catch (e) { /* storage unavailable */ }
-    location.href = 'present.html?new=1&lang=' + I.lang;
+    if (S.ended || S.closing) return;
+    const yes = el('button', { type: 'button', class: 'btn primary', onclick: finishSession, text: I.ui('endSession') });
+    const no = el('button', { type: 'button', class: 'btn ghost', onclick: hideOverlay, text: I.ui('cancel') });
+    showOverlay(el('div', { class: 'ov-card confirm', role: 'alertdialog', 'aria-modal': 'true' }, [
+      el('h2', { text: I.ui('endConfirmTitle') }),
+      el('p', { text: I.ui('endConfirm') }),
+      el('div', { class: 'confirm-actions' }, [no, yes])
+    ]));
+    yes.focus();
+  }
+  function finishSession() {
+    hideOverlay();
+    if (S.ended || S.closing) return;
+    if (S.live && S.room) {
+      S.closing = markEnded;
+      S.live.send({ t: 'close' });
+      setTimeout(function () { if (S.closing) S.closing(); }, 3000);
+    } else markEnded();
+  }
+  function markEnded() {
+    const room = S.room, key = S.key;
+    S.closing = null;
+    try { X.store('karar.presenter', null); X.store('karar.state.' + (room || 'offline'), null); } catch (e) { /* storage unavailable */ }
+    if (S.live) {
+      S.live.closed = true;
+      try { if (S.live.ws) S.live.ws.close(); } catch (e) { /* already closed */ }
+    }
+    S.online = false;
+    S.ended = { room: room, key: key };
+    endedScreen();
+  }
+  function endedScreen() {
+    if (view && view.destroy) view.destroy();
+    hideOverlay();
+    const E = S.ended;
+    const base = X.liveBase();
+    const root = el('section', { class: 'stage endedstage' }, [el('div', { class: 'ended-main' }, [
+      el('h1', { text: I.ui('sessionEnded') }),
+      el('p', { class: 'lead', text: E.room ? I.ui('endedRoom').replace('{room}', E.room) : I.ui('endedLocal') }),
+      el('div', { class: 'ended-actions' }, [
+        el('a', { class: 'btn primary', href: 'present.html?new=1&lang=' + I.lang, text: I.ui('newSession') }),
+        el('a', { class: 'btn ghost', href: 'index.html', text: I.ui('home') })
+      ]),
+      E.room && E.key && base ? el('a', { class: 'ended-data', href: base + '/api/rooms/' + encodeURIComponent(E.room) + '/export?key=' + encodeURIComponent(E.key),
+        target: '_blank', rel: 'noopener', text: I.ui('downloadData') }) : null
+    ])]);
+    view = { el: root };
+    X.clear($.main);
+    $.main.appendChild(root);
+    $.brandName.textContent = I.t(C.APP.name);
+    $.sec.textContent = '';
+    $.title.textContent = '';
+    $.prog.classList.add('hidden');
+    $.dock.classList.add('hidden');
+    $.ring.el.classList.add('hidden');
+    renderStatus();
   }
   function resetSession() {
     const msg = I.lang === 'en' ? 'Reset all answers and scores in this room?' : 'Bu odadaki tüm yanıtlar ve puanlar sıfırlansın mı?';
@@ -388,6 +461,12 @@
   document.addEventListener('keydown', function (e) {
     if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
     const k = e.key;
+    if ($.overlay.querySelector('.confirm')) { if (k === 'Escape') hideOverlay(); return; }
+    if (S.ended) {
+      if (k === 'l' || k === 'L') I.set(I.lang === 'tr' ? 'en' : 'tr');
+      else if (k === 'f' || k === 'F') fullscreen();
+      return;
+    }
     if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); }
     else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); if (e.shiftKey) prev(); else back(); }
     else if (k === 'Escape') hideOverlay();

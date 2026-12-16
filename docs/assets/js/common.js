@@ -148,11 +148,12 @@
       try { m = JSON.parse(ev.data); } catch (e) { return; }
       if (m.t === 'pong') return;
       if (m.t === 'error' && (m.code === 'noroom' || m.code === 'badkey')) self.closed = true;
+      if (m.t === 'closed') { self.closed = true; self.ended = true; }
       self.opts.onMessage && self.opts.onMessage(m);
     };
     ws.onclose = function () {
       self.ws = null;
-      if (self.closed) { self.setState('gone'); return; }
+      if (self.closed) { self.setState(self.ended ? 'ended' : 'gone'); return; }
       self.setState('reconnecting');
       self.retry();
     };

@@ -13,7 +13,10 @@
   function head() {
     return el('header', { class: 'land-top' }, [
       el('a', { class: 'brand', href: 'index.html', style: { color: 'inherit', textDecoration: 'none' } }, [ui.logo('logo'), el('span', { class: 'brand-name', text: I.t(C.APP.name) })]),
-      el('button', { type: 'button', class: 'plang', onclick: function () { I.set(I.lang === 'tr' ? 'en' : 'tr'); }, text: I.lang === 'tr' ? 'EN' : 'TR' })
+      el('div', { class: 'top-actions' }, [
+        el('a', { class: 'plang home-link', href: 'index.html', text: '← ' + I.ui('home') }),
+        el('button', { type: 'button', class: 'plang', onclick: function () { I.set(I.lang === 'tr' ? 'en' : 'tr'); }, text: I.lang === 'tr' ? 'EN' : 'TR' })
+      ])
     ]);
   }
 

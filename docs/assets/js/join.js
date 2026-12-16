@@ -35,7 +35,7 @@
       el('button', { type: 'button', class: 'plang', onclick: function () { I.set(I.lang === 'tr' ? 'en' : 'tr'); }, text: I.lang === 'tr' ? 'EN' : 'TR' })
     ]);
     P.timerEl = el('div', { class: 'ptimer hidden' }, [el('span', { class: 'pt-fill' }), el('span', { class: 'pt-txt' })]);
-    const conn = P.state === 'online' || !P.live ? null : el('div', { class: 'pconn', text: P.state === 'gone' ? (I.lang === 'en' ? 'Room not found.' : 'Oda bulunamadı.') : I.ui('reconnecting') });
+    const conn = P.state === 'online' || !P.live || P.ended ? null : el('div', { class: 'pconn', text: P.state === 'gone' ? (I.lang === 'en' ? 'Room not found.' : 'Oda bulunamadı.') : I.ui('reconnecting') });
     const main = el('main', { class: 'pmain' + (opts.cls ? ' ' + opts.cls : '') }, children);
     app.append(head, P.timerEl);
     if (conn) app.append(conn);
@@ -233,6 +233,7 @@
     const pid = X.store('karar.pid.' + P.room);
     if (pid) { connect(pid); return; }
     X.api('/api/rooms/' + P.room).then(function (info) {
+      if (info.closed) { P.ended = true; render(); return; }
       if (!info.exists) { P.room = ''; P.toast = I.lang === 'en' ? 'Room not found.' : 'Oda bulunamadı.'; codeScreen(); return; }
       roleScreen();
     }).catch(function () { roleScreen(); });
@@ -300,6 +301,12 @@
         P.final = m;
         render();
         break;
+      case 'closed':
+        X.store('karar.pid.' + P.room, null);
+        P.ended = true;
+        P.timer = null;
+        render();
+        break;
       case 'error':
         if (m.code === 'noroom') { X.store('karar.pid.' + P.room, null); P.state = 'gone'; render(); }
         if (m.code === 'full') { P.toast = I.lang === 'en' ? 'The room is full.' : 'Oda dolu.'; render(); }
@@ -342,6 +349,7 @@
 
   /* ---------- rendering ---------- */
   function render() {
+    if (P.ended && !P.showCompass) { endedScreen(); return; }
     if (!P.me) {
       if (P.state === 'gone') frame([el('h1', { text: I.lang === 'en' ? 'Room not found.' : 'Oda bulunamadı.' }), el('button', { type: 'button', class: 'btn primary wide', onclick: function () { P.room = ''; codeScreen(); }, text: I.ui('enterCode') })], { cls: 'center' });
       return;
@@ -613,6 +621,18 @@
       hostNote()
     ], { cls: 'center' });
   };
+
+  /* The presenter ended the session: the room is closed and takes no new answers. */
+  function endedScreen() {
+    frame([
+      el('h1', { text: I.ui('sessionEnded') }),
+      P.me ? el('p', { class: 'lead', text: I.ui('thanksJoin') }) : null,
+      P.me && P.final ? el('button', { type: 'button', class: 'btn primary wide', onclick: function () { P.showCompass = true; render(); }, text: I.ui('openCompass') }) : null,
+      P.me ? null : el('button', { type: 'button', class: 'btn primary wide', onclick: function () { P.ended = false; P.live = null; P.room = ''; codeScreen(); }, text: I.ui('enterCode') }),
+      el('a', { class: 'btn ghost wide', href: C.APP.repo, target: '_blank', rel: 'noopener', text: I.ui('sourceCode') }),
+      hostNote()
+    ], { cls: 'center' });
+  }
 
   /* ---------- compass ---------- */
   function compass() {

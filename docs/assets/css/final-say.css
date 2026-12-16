@@ -1301,6 +1301,24 @@ svg.pawn { display: block; flex: none; }
 .end-btn { font-size: 0.8em; padding: 0.5em 1.1em; opacity: 0.75; }
 .end-btn:hover, .end-btn:focus-visible { opacity: 1; }
 
+/* ending a session: the button in the top bar, the confirmation and the screen that follows */
+.bar-end { margin-left: 0.2em; padding: 0.2em 0.8em; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: var(--r); background: transparent; color: #fff; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.bar-end:hover, .bar-end:focus-visible { background: rgba(255, 255, 255, 0.14); }
+.bar-end[hidden] { display: none; }
+.ov-card.confirm { width: min(90vw, 32em); }
+.ov-card.confirm h2 { margin: 0 0 0.5em; }
+.ov-card.confirm p { margin: 0 0 1.3em; color: var(--chalk-2); line-height: 1.45; }
+.confirm-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.7em; }
+.endedstage { display: grid; place-items: center; text-align: center; }
+.ended-main { max-width: 40em; padding: 1.5em 1em; }
+.ended-main h1 { font-size: 3.4em; margin: 0 0 0.35em; }
+.ended-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8em; margin: 1.6em 0 1.3em; }
+.ended-data { color: var(--chalk-2); font-size: 0.9em; }
+
+/* single-player page: the way back to the start page */
+.top-actions { display: flex; align-items: center; gap: 0.5em; }
+a.plang { color: inherit; text-decoration: none; }
+
 /* presenter on a phone or a narrow window: one column, a wrapping top bar and readable text */
 .brand-name { white-space: nowrap; }
 @media (max-width: 760px) {
@@ -1315,6 +1333,7 @@ svg.pawn { display: block; flex: none; }
   .cover-side { justify-self: center; }
   .cover-title { font-size: 2.4em; }
   .endstage h1 { font-size: 2.8em; }
+  .ended-main h1 { font-size: 2.4em; }
   .prog { padding: 0.4em 0.9em 0.5em; }
   .joinstage { grid-template-columns: 1fr; }
 }

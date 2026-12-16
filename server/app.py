@@ -126,6 +126,7 @@ class Room:
         self.board_seq: List[str] = []
         self.sug_keys: Dict[str, Dict[str, int]] = {}
         self.refs: Dict[str, str] = {}
+        self.closed = False
 
     def anon_code(self) -> str:
         """A random code that links a participant's answers in the data export without identifying them."""
@@ -733,7 +734,8 @@ async def create_room():
 @app.get("/api/rooms/{code}")
 async def room_info(code: str):
     room = ROOMS.get(code)
-    return {"exists": bool(room), "n": len(room.people) if room else 0}
+    return {"exists": bool(room) and not room.closed, "closed": bool(room) and room.closed,
+            "n": len(room.people) if room else 0}
 
 
 def paired_maps(room: Room) -> Dict[str, Any]:
@@ -825,9 +827,31 @@ async def ws_endpoint(ws: WebSocket, room: str = "", role: str = "participant", 
             await send(ws, {"t": "error", "code": "badkey"})
             await ws.close(code=4401)
             return
+    if rm.closed:
+        await ws.accept()
+        await send(ws, {"t": "closed", "room": rm.code})
+        await ws.close(code=4410)
+        return
+    if role == "presenter":
         await presenter_loop(ws, rm)
     else:
         await participant_loop(ws, rm, pid)
+
+
+async def close_room(room: Room) -> None:
+    """Ends the session. Every screen is told, the phones are disconnected and the room takes no new
+    participants. The answers stay in memory until the room expires, so the data export remains available."""
+    room.closed = True
+    room.timer = None
+    for p in list(room.people.values()):
+        if p.ws is not None:
+            await send(p.ws, {"t": "closed", "room": room.code})
+            try:
+                await p.ws.close(code=4410)
+            except Exception:
+                pass
+    for ws in list(room.presenters):
+        await send(ws, {"t": "closed", "room": room.code})
 
 
 async def presenter_loop(ws: WebSocket, room: Room):
@@ -914,6 +938,8 @@ async def presenter_loop(ws: WebSocket, room: Room):
                 room.sug_keys.clear(); room.phase_t0.clear()
                 room.timer = None
                 room.dirty = True
+            elif t == "close":
+                await close_room(room)
             elif t == "ping":
                 await send(ws, {"t": "pong"})
     except WebSocketDisconnect:
