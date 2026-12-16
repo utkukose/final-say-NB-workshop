@@ -672,6 +672,7 @@
     return out;
   }
   function quadOf(x, y) { return (y >= 50 ? 't' : 'b') + (x >= 50 ? 'r' : 'l'); }
+  const PAIR_MIN = 3;
   function mapSvg(cur, ref, show) {
     const S2 = G.svg;
     const g = S2('svg', { viewBox: '0 0 1000 1000', class: 'mapsvg', role: 'img' });
@@ -780,9 +781,22 @@
       X.clear(root);
       const agg = S.agg[st.id] || { n: 0, tasks: {} };
       const a = phase === 'reveal' && S.reveal[st.id] ? S.reveal[st.id] : agg;
-      const cur = mapStats(a);
+      let cur = mapStats(a);
       const refAgg = second ? (S.reveal[st.ref] || agg.ref || S.agg[st.ref]) : null;
-      const ref = refAgg ? mapStats(refAgg) : null;
+      let ref = refAgg ? mapStats(refAgg) : null;
+      /* With live answers, the start and the end are compared within the participants who placed a task on both maps. */
+      const pair = second && ref && a.pair && a.pair.n >= PAIR_MIN ? a.pair : null;
+      if (pair) {
+        const both = {}, start = {};
+        Object.keys(cur).forEach(function (id) {
+          const t = pair.tasks[id];
+          if (!t) { both[id] = cur[id]; return; }
+          both[id] = Object.assign({}, cur[id], { x: t.x1, y: t.y1 });
+          start[id] = { x: t.x0, y: t.y0, sd: 0, n: t.n, pts: [] };
+        });
+        cur = both;
+        ref = start;
+      }
       const show = phase === 'reveal';
       const board = el('div', { class: 'map-board' }, [
         el('span', { class: 'map-y', text: I.ui('mapY') + ' ↑' }),
@@ -809,6 +823,7 @@
           side.appendChild(el('div', { class: 'map-move' }, [el('b', { text: I.t(t.t) }), el('span', { text: m.txt })]));
         });
         if (!moves.length) side.appendChild(el('p', { class: 'muted', text: '–' }));
+        if (pair) side.appendChild(el('p', { class: 'muted small', text: I.ui('mapPaired').replace('{n}', X.fmt(pair.n)) }));
       } else {
         const split = Object.keys(cur).sort(function (x, y) { return cur[y].sd - cur[x].sd; }).slice(0, 2);
         side.appendChild(el('h3', { text: I.ui('mapSplit') }));

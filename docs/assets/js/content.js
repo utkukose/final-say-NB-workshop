@@ -276,6 +276,7 @@
     placed: L('yerleştirildi', 'placed'),
     mapAgain: L('Aynı harita, iki saat sonra', 'The same map, two hours later'),
     mapShift: L('Yeri en çok değişen işler', 'Tasks that moved most'),
+    mapPaired: L('Başlangıç ve kapanış, iki haritayı da dolduran {n} katılımcı üzerinden karşılaştırılmaktadır.', 'The start and the end are compared for the {n} participants who completed both maps.'),
     mapSplit: L('Görüşlerin en çok ayrıştığı işler', 'Where the room disagreed most'),
     mapDone: L('Haritanız kaydedildi.', 'Your map has been saved.'),
     riskUp: L('risk algısı arttı', 'seen as riskier'),

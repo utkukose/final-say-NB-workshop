@@ -256,6 +256,29 @@ def agg_map(room: Room, sid: str) -> Dict[str, Any]:
     return {"n": n, "tasks": tasks}
 
 
+def pair_map(room: Room, ref: str, sid: str) -> Dict[str, Any]:
+    """Start and end means of each task over the participants who placed it on both maps, so that the
+    comparison is made within the same people when some participants leave before the end."""
+    tasks: Dict[str, Dict[str, float]] = {}
+    n = 0
+    for p in room.people.values():
+        a = (p.answers.get(ref) or {}).get("p") or {}
+        b = (p.answers.get(sid) or {}).get("p") or {}
+        common = [tid for tid in b if tid in a]
+        if not common:
+            continue
+        n += 1
+        for tid in common:
+            t = tasks.setdefault(tid, {"n": 0, "x0": 0.0, "y0": 0.0, "x1": 0.0, "y1": 0.0})
+            t["n"] += 1
+            t["x0"] += a[tid][0]
+            t["y0"] += a[tid][1]
+            t["x1"] += b[tid][0]
+            t["y1"] += b[tid][1]
+    return {"n": n, "tasks": {tid: dict({"n": t["n"]}, **{k: round(t[k] / t["n"], 1) for k in ("x0", "y0", "x1", "y1")})
+                              for tid, t in tasks.items()}}
+
+
 def agg_sug(room: Room, sid: str, i: int, nopts: int = 3) -> Dict[str, Any]:
     out = agg_poll(room, f"{sid}:q{i}", nopts)
     seen = {"saw": [0] * nopts, "not": [0] * nopts}
@@ -297,7 +320,9 @@ def aggregate(room: Room, sid: str, typ: str, pub: Optional[Dict[str, Any]] = No
     if typ == "map":
         out = agg_map(room, sid)
         if pub.get("ref"):
-            out["ref"] = agg_map(room, str(pub["ref"])[:24])
+            ref = str(pub["ref"])[:24]
+            out["ref"] = agg_map(room, ref)
+            out["pair"] = pair_map(room, ref, sid)
         return out
     if typ == "sug":
         return agg_sug(room, sid, phase_index(phase), int(pub.get("n") or 3))
@@ -336,6 +361,8 @@ def score_map(room: Room, sid: str, key: Dict[str, Any]) -> Dict[str, Any]:
         p.results[sid] = {"placed": k, "pts": 5 if ok else 0}
     out = agg_map(room, sid)
     out["done"] = done
+    if ref:
+        out["pair"] = pair_map(room, ref, sid)
     return out
 
 
